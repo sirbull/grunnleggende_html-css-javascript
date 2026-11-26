@@ -4,6 +4,7 @@ export function parseRoute(hash) {
   let parts;
   try { parts = path.split('/').filter(Boolean).map(decodeURIComponent); } catch { return { kind: 'missing' }; }
   if (!parts.length) return { kind: 'home' };
+  if (parts.length === 1 && parts[0] === 'samle-filer') return { kind: 'merge-files' };
   if (parts[0] === 'reference' && parts.length <= 2) return { kind: 'reference', id: parts[1], query: new URLSearchParams(query) };
   if (parts.length === 3) return { kind: 'lesson', section: parts[0], track: parts[1], lesson: parts[2] };
   return { kind: 'missing' };

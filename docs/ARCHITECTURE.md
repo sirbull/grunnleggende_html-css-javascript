@@ -25,6 +25,14 @@ Hash → manifestoppslag → alle leksjoner i seksjonen (Markdown + eksempel) �
 
 Referansemanifestet peker til JSON-filer med komplette oppføringer. Søk indekserer ID, kodeform, aliases, norske fraser, definisjon og keywords; exact code-match rangeres først. Norsk sortering. Detaljer bruker samme oppføring som modalordforklaringen.
 
+## Samle filer
+
+`#/samle-filer` åpner et lokalt innleveringsverktøy fra hovedmenyen. Elevene kan velge én HTML-fil, én CSS-fil og én JavaScript-fil hver for seg, samlet eller med dra-og-slipp. CSS og JavaScript er valgfrie hvis HTML-filen ikke viser til egne kodefiler. Filene leses med `File.text()` og beholdes i minnet på verktøysiden.
+
+`core/file-bundle.js` bruker parse5 til å lese og skrive HTML som data. Filinnholdet settes aldri inn som en levende side, så valg og sammenslåing kjører ingen elevkode og henter ingen ressurser. Modulen lastes først når verktøyet åpnes. Lokale stil- og skriptkoblinger erstattes, mens manglende eller tvetydige kodefiler gir en forståelig melding. Klassiske `defer`-skript flyttes nederst i dokumentet når de bygges inn. Rå avslutningstagger i kildekoden håndteres med innebygde data-URL-er, slik at koden beholdes nøyaktig.
+
+Resultatet lastes ned som én UTF-8-kodet HTML-fil via en Blob-URL. URL-en frigjøres når filer byttes, fjernes eller verktøyet lukkes. Bilder, fonter, andre importerte moduler og eksterne ressurser pakkes ikke inn; dette forklares i verktøyet. Tester åpner den nedlastede kalkulatoren direkte som en lokal fil og kontrollerer både utseende og beregning.
+
 ## Risiko og tiltak
 
 - Markdown: rå HTML er av, resultat sanitiseres, direktiver valideres, fagord behandles bare i tekstnoder utenfor kode/lenker.

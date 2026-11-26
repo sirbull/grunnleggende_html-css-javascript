@@ -31,7 +31,8 @@ async function navigate() {
   }
   document.querySelector('#main-nav').replaceChildren(...manifest.sections.map(section =>
     el('a', { href: route.section === section.id ? routePath(section.id, section.tracks[0].id, section.tracks[0].lessons[0].id) : sectionStart(section), 'aria-current': route.section === section.id ? 'page' : null }, section.title)
-  ), el('a', { href: '#/reference', 'aria-current': route.kind === 'reference' ? 'page' : null }, 'Ordliste / Cheat sheet'));
+  ), el('a', { href: '#/reference', 'aria-current': route.kind === 'reference' ? 'page' : null }, 'Ordliste / Cheat sheet'),
+  el('a', { href: '#/samle-filer', 'aria-current': route.kind === 'merge-files' ? 'page' : null }, 'Samle filer'));
   // Hele seksjonen er allerede på siden: en ny leksjon i samme seksjon er bare et hopp nedover.
   const found = route.kind === 'lesson' ? findLesson(manifest, route) : null;
   if (found && view?.section === found.section.id && view.goTo(found.lesson.id, found.track.id, { focus: true })) return;
@@ -42,7 +43,12 @@ async function navigate() {
   main.setAttribute('aria-busy', 'true');
   try {
     let next;
-    if (route.kind === 'reference') {
+    if (route.kind === 'merge-files') {
+      const { renderFileMerger } = await import('./core/file-merger.js');
+      if (localController.signal.aborted) return;
+      next = { section: null, destroy: renderFileMerger(main, options) };
+      window.scrollTo(0, 0);
+    } else if (route.kind === 'reference') {
       const cleanup = await renderReference(main, route, options);
       next = { section: null, destroy: cleanup || (() => {}) };
       if (route.id) window.scrollTo(0, 0);

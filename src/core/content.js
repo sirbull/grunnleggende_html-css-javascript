@@ -38,11 +38,36 @@ export const markExamples = source => source.replace(/^:::example (html|css|js)$
 // Et steg kan vise sin egen versjon av eksempelet, for eksempel koden med feilen teksten omtaler.
 // En kodeblokk merket «js example» flyttes fra teksten til kodepanelet og erstatter bare den filen,
 // bare i dette steget. Resultatfanen kjører den samme koden, så teksten og panelet viser det samme.
-const STEP_CODE = /^(`{3,})(html|css|js) example\n([\s\S]*?)\n\1[ \t]*$/gm;
+const STEP_CODE = /^(`{3,})(html|css|js) (example|append)(?: ([a-z][a-z0-9-]*))?\n([\s\S]*?)\n\1[ \t]*$/gm;
 export function stepCode(source) {
-  const files = {};
-  const markdown = source.replace(STEP_CODE, (_, fence, language, code) => { files[language] = `${code}\n`; return `:::example ${language}`; });
-  return { markdown, files };
+  const files = {}, additions = {}, targets = {};
+  const markdown = source.replace(STEP_CODE, (_, fence, language, mode, target, code) => {
+    if (language in files || language in additions) throw new Error(`Flere kodeblokker for ${language} i samme steg.`);
+    if (target && (language !== 'html' || mode !== 'append')) throw new Error('Et innsettingspunkt kan bare brukes med html append.');
+    (mode === 'append' ? additions : files)[language] = `${code}\n`;
+    if (target) targets[language] = target;
+    return `:::example ${language}`;
+  });
+  return { markdown, files, additions, targets };
+}
+
+// Arbeidssteg viser bare den nye delen, mens resultatet kjører hele prosjektet så langt.
+export function resolveStepCode(source, previous) {
+  const { markdown, files: replacements, additions, targets } = stepCode(source);
+  const files = { ...previous, ...replacements };
+  for (const [language, code] of Object.entries(additions)) {
+    if (language === 'html') {
+      const marker = `<!-- next ${targets.html || 'section'} -->`;
+      if (files.html.split(marker).length !== 2) throw new Error(`HTML-tillegg trenger én ${marker} i dokumentet.`);
+      const position = files.html.indexOf(marker);
+      const prefix = files.html.slice(files.html.lastIndexOf('\n', position) + 1, position);
+      const indent = /^[ \t]*$/.test(prefix) ? prefix : '';
+      files.html = files.html.replace(marker, () => code.replace(/\n/g, '\n' + indent) + marker);
+    } else {
+      files[language] = files[language].trimEnd() ? `${files[language].trimEnd()}\n\n${code}` : code;
+    }
+  }
+  return { markdown, files, displayFiles: { ...replacements, ...additions }, additions };
 }
 
 export async function getFile(path, signal, json = false) {

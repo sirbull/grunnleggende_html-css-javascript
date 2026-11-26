@@ -44,15 +44,15 @@ function codeBlock(language, source, selector, original) {
 // Kode først, resultatet én fane unna. Én fane per språk eksempelet faktisk bruker, så en
 // eventuell ekstra forklaring (DOM-tre, boksmodell, programflyt) som egen fane til slutt.
 // Resultat og forklaring monteres først når de blir vist.
-export function mountExample({ files, original, primary, step, mountResult, extra, onWorkshop }) {
+export function mountExample({ files, displayFiles = files, original, primary, step, mountResult, extra, onWorkshop }) {
   const id = `example-${++count}`;
-  const languages = ['html', 'css', 'js'].filter(language => (files[language] || '').trim());
+  const languages = ['html', 'css', 'js'].filter(language => (displayFiles[language] || '').trim());
   const start = languages.includes(primary) ? primary : languages[0] || 'result';
   const tabs = {}, panes = {}, mounted = {};
   for (const language of languages) {
     // Kort synlig navn; skjermlesere hører «HTML-kode», som skiller fanen fra kodeverkstedets «HTML».
     tabs[language] = el('button', { type: 'button', role: 'tab', 'aria-label': `${names[language]}-kode` }, names[language]);
-    panes[language] = el('div', { class: 'example-pane' }, codeBlock(language, files[language], step.highlight, original?.[language]));
+    panes[language] = el('div', { class: 'example-pane' }, codeBlock(language, displayFiles[language], step.highlight, original?.[language]));
   }
   tabs.result = el('button', { type: 'button', role: 'tab' }, 'Resultat');
   panes.result = el('div', { class: 'example-pane example-result' });

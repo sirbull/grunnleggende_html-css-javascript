@@ -52,11 +52,19 @@ Leksjons-ID-er må være unike på tvers av hele kurset, ikke bare innenfor ett 
 
 `minutes` er valgfri og faller tilbake til 5.
 
+`codeVersion` er valgfri og gir kodeverkstedet en egen lagringsnøkkel for denne utgaven av eksempelet. Bruk feltet når en vesentlig kodeendring gjør eldre lagrede utkast uforenlige, for eksempel etter nye id-er og funksjonsnavn. Gamle utkast blir liggende i nettleserens lagring; nye verksteder starter med den oppdaterte eksempelkoden.
+
 `previousTracks` er en valgfri liste med tidligere nivå-ID-er for en leksjon som er flyttet. Den bevarer gamle bokmerker og leseposisjoner; navigasjonen bruker alltid gjeldende nivå.
 
 For JavaScript følger vi [progresjonsreglene](JAVASCRIPT_PROGRESSION.md): programmeringsbegreper og konsoll først, deretter arbeid med nettsiden.
 
 ## Markdown-filen
+
+### Språk og arbeidsmengde i kodeeksempler
+
+Nye og reviderte kodeeksempler skal bruke engelske navn på variabler, parametere, funksjoner, klasser, id-er og data-attributter. Kommentarer skrives også på engelsk. Veiledningsteksten til elevene er på norsk. Bruk for eksempel `number`, `result` og `calculate`, og forklar betydningen på norsk.
+
+Gi hvert steg ett tydelig mål. Sikt mot 5–20 kodelinjer, og del videre når et steg trenger mer enn omtrent 24 linjer. Del ved hele HTML-grupper, CSS-regler eller små funksjoner slik at eksempelet fortsatt kan kjøres etter hvert steg. Be eleven forutsi en verdi, forklare et valg eller gjøre en liten endring før neste del. Unngå steg som bare ber eleven kopiere en komplett fil.
 
 Hele teksten må ligge inne i lesesteg. Tekst utenfor et steg er en feil, ikke en stilltiende utelatelse.
 
@@ -128,6 +136,31 @@ console.log(prs);
 Blokken flyttes ut av teksten og erstatter `script.js` i kodepanelet og resultatet, bare i dette steget. `html example` og `css example` virker på samme måte. Linjene som skiller seg fra originalen, markeres. Kodeverkstedet åpner fortsatt leksjonens originalkode, så skriv «prøv selv» når leseren skal gjøre endringen.
 
 Skriv teksten i presens om det som vises («Her står …», «Åpne **Resultat**»), ikke som en instruks om å endre koden først. Hvis teksten beskriver en feilmelding, skal feilen faktisk komme når stegets kode kjøres.
+
+### Bygg et prosjekt i små deler
+
+Sett `"progressive": true` på leksjonen i manifestet. Da starter arbeidsstegene med tre tomme filer. En blokk merket `html example`, `css example` eller `js example` erstatter den aktuelle filen. En blokk merket `css append` eller `js append` legger koden nederst i filen:
+
+````markdown
+:::step {"id":"grid"}
+## Legg til fire kolonner
+
+Legg denne regelen nederst i `style.css`. Åpne **Resultat** og se at tastene får fire kolonner.
+
+```css append
+.taster {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+```
+:::
+````
+
+Panelet viser bare den nye delen. **Resultat** kjører alle delene som er lagt til hittil. **Prøv selv** åpner de tre filene fra dette steget, med egen lagring per steg. Leksjonens knapp helt nederst åpner fortsatt det komplette prosjektet.
+
+`html append` setter inn HTML ved kommentaren `<!-- next section -->`. Dokumentet må ha nøyaktig én slik kommentar. Kommentaren blir stående som innsettingspunkt for neste steg. Et navngitt punkt kan brukes for en mindre del: `html append keys` setter inn koden ved `<!-- next keys -->`. Dette lar for eksempel én rad med knapper bygges om gangen inni et ferdig `div`-element. Fortell leseren hvor koden skal settes inn, og vis bare én kodeblokk per språk i hvert steg.
+
+Et introduksjonssteg kan bruke `"complete": true, "previewOnly": true` for å vise det ferdige resultatet uten å vise hele koden. Dette steget påvirker ikke arbeidsstegene. `"previewOnly": true` alene viser resultatet av arbeidet så langt. Hold hvert kodetillegg lite, med et konkret mål og en kontroll leseren kan utføre før neste steg.
 
 ### Steg uten kodepanel
 

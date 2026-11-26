@@ -10,189 +10,115 @@ body {
   background: #e8edf2;
 }
 
-.verksted {
-  --bakgrunn: #17212e;
-  --flate: #263241;
-  --tast: #344254;
-  --tekst: #f4f7fb;
-  --dempet: #b9c6d7;
-  --oransje: #ffab42;
-  --rod: #ff8a92;
-  --gronn: #43dfb6;
-  --skygge: #101925;
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.calculator {
+  --background: #17212e;
+  --surface: #263241;
+  --key: #344254;
+  --text: #f4f7fb;
+  --muted: #b9c6d7;
+  --orange: #ffab42;
+  --red: #ff8a92;
+  --green: #43dfb6;
+  --shadow: #101925;
+}
+
+.calculator {
   width: 100%;
   max-width: 410px;
   margin: 0 auto;
   padding: 24px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 28px;
-  background: var(--bakgrunn);
-  color: var(--tekst);
+  background: var(--background);
+  color: var(--text);
   box-shadow: 0 20px 45px rgba(23, 33, 46, 0.15);
-}
-
-.verksted[data-tema="lys"] {
-  --bakgrunn: #ffffff;
-  --flate: #eaf0f5;
-  --tast: #f2f5f8;
-  --tekst: #202e3e;
-  --dempet: #4d6075;
-  --oransje: #ffb449;
-  --rod: #ff9da3;
-  --gronn: #59deb7;
-  --skygge: #c4cfda;
-}
-
-.topptekst p {
-  margin: 8px 0 20px;
-  color: var(--dempet);
-  font-size: 0.85rem;
-}
-
-.topptekst .etikett {
-  margin: 0 0 12px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.tittellinje {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-h1 {
-  margin: 0;
-  font-size: 1.5rem;
-  letter-spacing: -0.04em;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.temaknapp {
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid var(--dempet);
-  border-radius: 99px;
-  background: transparent;
-  color: var(--tekst);
-  font-size: 0.75rem;
 }
 
 .display {
   padding: 18px;
-  border: 1px solid var(--skygge);
+  border: 1px solid var(--shadow);
   border-radius: 18px;
-  background: var(--flate);
-  box-shadow: inset 3px 3px 9px var(--skygge);
+  background: var(--surface);
+  box-shadow: inset 3px 3px 9px var(--shadow);
   text-align: right;
   overflow-wrap: anywhere;
 }
 
-#regnestykke {
+#expression {
   min-height: 1.5em;
   margin: 0 0 8px;
-  color: var(--dempet);
+  color: var(--muted);
   font-size: 0.85rem;
 }
 
-#resultat {
+#result {
   display: block;
   font-size: 2rem;
-  font-variant-numeric: tabular-nums;
   line-height: 1.2;
 }
 
-.melding {
+.message {
   min-height: 1.5em;
   margin: 10px 0;
-  color: var(--tekst);
+  color: var(--text);
   font-size: 0.8rem;
 }
 
-.taster {
+.keys {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }
 
-.taster button {
+.keys button {
   min-width: 0;
   min-height: 56px;
   padding: 12px 4px;
-  border: 1px solid var(--flate);
+  border: 1px solid var(--surface);
   border-radius: 16px;
-  background: var(--tast);
-  color: var(--tekst);
-  box-shadow: 0 4px 0 var(--skygge), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: var(--key);
+  color: var(--text);
+  box-shadow: 0 4px 0 var(--shadow);
   font-size: 1.15rem;
   font-weight: 600;
-  transition: transform 120ms, box-shadow 120ms, filter 120ms;
 }
 
-.taster .operator {
-  background: var(--oransje);
+.keys .operator {
+  background: var(--orange);
   color: #231b0e;
 }
 
-.taster .slett {
-  background: var(--rod);
+.keys .clear {
+  background: var(--red);
   color: #30151b;
 }
 
-.taster .er-lik {
-  background: var(--gronn);
+.keys .equals {
+  background: var(--green);
   color: #102c23;
 }
 
-.taster button:hover {
-  filter: brightness(1.08);
-}
-
-.taster button:active {
+.keys button:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--skygge);
+  box-shadow: 0 1px 0 var(--shadow);
 }
 
-.taster [aria-pressed="true"] {
-  border: 3px solid var(--tekst);
+.keys [aria-pressed="true"] {
+  border: 3px solid var(--text);
 }
 
 button:focus-visible {
-  outline: 3px solid var(--tekst);
+  outline: 3px solid var(--text);
   outline-offset: 4px;
 }
 
-.hjelp {
-  margin-top: 24px;
-  color: var(--dempet);
-  font-size: 0.75rem;
-}
-
-.hjelp p {
-  margin: 8px 0 0;
-}
-
 @media (max-width: 400px) {
-  .verksted {
+  .calculator {
     padding: 16px;
-  }
-
-  h1 {
-    font-size: 1.2rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .taster button {
-    transition: none;
   }
 }

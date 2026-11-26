@@ -1,6 +1,6 @@
 import { readFile, access } from 'node:fs/promises';
 import { resolve, relative } from 'node:path';
-import { parseSteps, stepCode } from '../src/core/content.js';
+import { parseSteps, stepCode, resolveStepCode } from '../src/core/content.js';
 const root = resolve('public');
 function file(path) { const absolute = resolve(root, path); if (relative(root, absolute).startsWith('..')) throw new Error(`Utenfor public: ${path}`); return absolute; }
 const json = async path => JSON.parse(await readFile(file(path), 'utf8'));
@@ -22,9 +22,15 @@ for (const section of manifest.sections) for (const track of section.tracks) for
   if (lessonIds.has(lesson.id)) throw new Error(`Duplisert leksjons-ID ${lesson.id}`); lessonIds.add(lesson.id);
   const source = await readFile(file(lesson.content), 'utf8');
   const steps = parseSteps(source);
+  const original = Object.fromEntries(await Promise.all([['html','index.html'],['css','style.css'],['js','script.js']].map(async ([language, name]) => [language, await readFile(file(`${lesson.example}/${name}`), 'utf8')])));
+  let built = { html: '', css: '', js: '' };
   for (const step of steps) {
     if (!/^## /m.test(step.markdown)) throw new Error(`${lesson.id}/${step.id}: mangler overskrift`);
-    if (step.example === false && Object.keys(stepCode(step.markdown).files).length) throw new Error(`${lesson.id}/${step.id}: egen eksempelkode i et steg uten kodepanel`);
+    const code = stepCode(step.markdown);
+    if (step.example === false && Object.keys({ ...code.files, ...code.additions }).length) throw new Error(`${lesson.id}/${step.id}: egen eksempelkode i et steg uten kodepanel`);
+    if (!lesson.progressive && Object.keys(code.additions).length) throw new Error(`${lesson.id}/${step.id}: append krever progressive i leksjonen`);
+    const resolved = resolveStepCode(step.markdown, lesson.progressive && !step.complete ? built : original);
+    if (lesson.progressive && !step.complete) built = resolved.files;
     for (const match of step.markdown.matchAll(/\[\[([a-z0-9-]+)/g)) if (!ids.has(match[1])) throw new Error(`${lesson.id}: ukjent fagord ${match[1]}`);
   }
   await Promise.all(['index.html','style.css','script.js'].map(name => access(file(`${lesson.example}/${name}`))));

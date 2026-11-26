@@ -1,317 +1,248 @@
-﻿const verksted = document.querySelector('.verksted');
-const resultat = document.querySelector('#resultat');
-const regnestykke = document.querySelector('#regnestykke');
-const melding = document.querySelector('#melding');
-const knapper = document.querySelectorAll('.taster button');
-const operatorKnapper = document.querySelectorAll('[data-operator]');
-const temaknapp = document.querySelector('.temaknapp');
+const result = document.querySelector('#result');
+const expression = document.querySelector('#expression');
+const message = document.querySelector('#message');
+const buttons = document.querySelectorAll('.keys button');
+const operatorButtons = document.querySelectorAll('[data-operator]');
 
-// Tekst mens vi skriver, tall når vi regner.
-let inntasting = '0';
-let lagretTall = null;
+// Keep text while typing; use numbers when calculating.
+let input = '0';
+let storedNumber = null;
 let operator = null;
-let venterPaTall = false;
-let historikk = '';
-let harFeil = false;
+let waitingForNumber = false;
+let expressionText = '';
+let hasError = false;
 
-function visTall(tekst) {
-  return String(tekst).replace('.', ',');
+function formatNumber(value) {
+  return String(value).replace('.', ',');
 }
 
-function visOperator(tegn) {
-  if (tegn === '*') {
+function formatOperator(symbol) {
+  if (symbol === '*') {
     return '×';
-  } else if (tegn === '/') {
+  } else if (symbol === '/') {
     return '÷';
-  } else if (tegn === '-') {
+  } else if (symbol === '-') {
     return '−';
   } else {
     return '+';
   }
 }
 
-function oppdaterDisplay() {
-  if (harFeil) {
-    resultat.textContent = 'Feil';
+function updateDisplay() {
+  if (hasError) {
+    result.textContent = 'Error';
   } else {
-    resultat.textContent = visTall(inntasting);
+    result.textContent = formatNumber(input);
   }
-  regnestykke.textContent = historikk;
+  expression.textContent = expressionText;
+  updateOperatorButtons();
+}
 
-  for (let i = 0; i < operatorKnapper.length; i = i + 1) {
-    const knapp = operatorKnapper[i];
-    if (knapp.dataset.operator === operator) {
-      knapp.setAttribute('aria-pressed', 'true');
+function updateOperatorButtons() {
+  for (let index = 0; index < operatorButtons.length; index = index + 1) {
+    const button = operatorButtons[index];
+    if (button.dataset.operator === operator) {
+      button.setAttribute('aria-pressed', 'true');
     } else {
-      knapp.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-pressed', 'false');
     }
   }
 }
 
-function nullstill() {
-  inntasting = '0';
-  lagretTall = null;
+function clearCalculator() {
+  input = '0';
+  storedNumber = null;
   operator = null;
-  venterPaTall = false;
-  historikk = '';
-  harFeil = false;
-  melding.textContent = '';
+  waitingForNumber = false;
+  expressionText = '';
+  hasError = false;
+  message.textContent = '';
 }
 
-function skrivSiffer(siffer) {
-  if (harFeil) {
-    nullstill();
+function prepareInput() {
+  if (hasError) {
+    clearCalculator();
   }
-  // Et ferdig svar skal erstattes når brukeren skriver et nytt tall.
-  if (venterPaTall || inntasting.includes('e')) {
-    inntasting = '0';
-    venterPaTall = false;
+  if (waitingForNumber) {
+    input = '0';
+    waitingForNumber = false;
     if (operator === null) {
-      historikk = '';
+      expressionText = '';
     }
   }
+}
 
-  // Tell sifrene uten å ta med minus eller desimalpunktum.
-  let sifre = inntasting.replace('-', '');
-  sifre = sifre.replace('.', '');
-  if (sifre.length >= 12) {
-    melding.textContent = 'Du kan skrive inntil 12 sifre.';
-    return;
-  }
-
-  if (inntasting === '0') {
-    inntasting = siffer;
-  } else if (inntasting === '-0') {
-    inntasting = '-' + siffer;
+function enterDigit(digit) {
+  prepareInput();
+  if (input === '0') {
+    input = digit;
+  } else if (input === '-0') {
+    input = '-' + digit;
   } else {
-    inntasting = inntasting + siffer;
+    input = input + digit;
   }
 }
 
-function skrivDesimal() {
-  if (harFeil) {
-    nullstill();
-  }
-  if (venterPaTall || inntasting.includes('e')) {
-    inntasting = '0';
-    venterPaTall = false;
-    if (operator === null) {
-      historikk = '';
-    }
-  }
-  if (!inntasting.includes('.')) {
-    inntasting = inntasting + '.';
+function enterDecimal() {
+  prepareInput();
+  if (!input.includes('.')) {
+    input = input + '.';
   }
 }
 
-function regnUt(venstre, tegn, hoyre) {
-  if (tegn === '+') {
-    return venstre + hoyre;
-  } else if (tegn === '-') {
-    return venstre - hoyre;
-  } else if (tegn === '*') {
-    return venstre * hoyre;
-  } else if (tegn === '/' && hoyre !== 0) {
-    return venstre / hoyre;
+function calculate(leftNumber, symbol, rightNumber) {
+  if (symbol === '+') {
+    return leftNumber + rightNumber;
+  } else if (symbol === '-') {
+    return leftNumber - rightNumber;
+  } else if (symbol === '*') {
+    return leftNumber * rightNumber;
+  } else if (symbol === '/' && rightNumber !== 0) {
+    return leftNumber / rightNumber;
   } else {
     return NaN;
   }
 }
 
-function lagreResultat(tall) {
-  if (!Number.isFinite(tall)) {
-    nullstill();
-    harFeil = true;
-    melding.textContent = 'Kan ikke dele på null eller vise et så stort tall. Prøv et nytt tall.';
+function storeResult(number) {
+  if (!Number.isFinite(number)) {
+    clearCalculator();
+    hasError = true;
+    message.textContent = 'Cannot divide by zero or display this number. Enter a new number.';
     return false;
   }
-
-  // Avrund for eksempel 0.30000000000000004 til 0.3.
-  const avrundet = tall.toPrecision(12);
-  const tallUtenEkstraNuller = Number(avrundet);
-  inntasting = String(tallUtenEkstraNuller);
+  // Round floating-point noise, such as 0.30000000000000004.
+  const rounded = number.toPrecision(12);
+  const cleanNumber = Number(rounded);
+  input = String(cleanNumber);
   return true;
 }
 
-function velgOperator(nesteOperator) {
-  if (harFeil) {
+function chooseOperator(nextOperator) {
+  if (hasError) {
     return;
   }
-  const tall = Number(inntasting);
-  if (operator !== null && !venterPaTall) {
-    const svar = regnUt(lagretTall, operator, tall);
-    const erGyldig = lagreResultat(svar);
-    if (!erGyldig) {
+  const number = Number(input);
+  if (operator !== null && !waitingForNumber) {
+    const answer = calculate(storedNumber, operator, number);
+    const isValid = storeResult(answer);
+    if (!isValid) {
       return;
     }
   }
-  lagretTall = Number(inntasting);
-  operator = nesteOperator;
-  venterPaTall = true;
-  historikk = visTall(inntasting) + ' ' + visOperator(operator);
+  storedNumber = Number(input);
+  operator = nextOperator;
+  waitingForNumber = true;
+  expressionText = formatNumber(input) + ' ' + formatOperator(operator);
 }
 
-function beregn() {
-  // Vent på høyre tall. Et ekstra trykk på = gjør ingenting.
-  if (harFeil || operator === null || venterPaTall) {
+function calculateResult() {
+  // Wait until both numbers and an operator have been entered.
+  if (hasError || operator === null || waitingForNumber) {
     return;
   }
-  const hoyre = Number(inntasting);
-  const tekst = visTall(lagretTall) + ' ' + visOperator(operator) + ' ' + visTall(inntasting) + ' =';
-  const svar = regnUt(lagretTall, operator, hoyre);
-  const erGyldig = lagreResultat(svar);
-  if (!erGyldig) {
+  const rightNumber = Number(input);
+  const text = formatNumber(storedNumber) + ' ' + formatOperator(operator) + ' ' + formatNumber(input) + ' =';
+  const answer = calculate(storedNumber, operator, rightNumber);
+  const isValid = storeResult(answer);
+  if (!isValid) {
     return;
   }
-  historikk = tekst;
-  lagretTall = null;
+  expressionText = text;
+  storedNumber = null;
   operator = null;
-  venterPaTall = true;
+  waitingForNumber = true;
 }
 
-function slettSiffer() {
-  if (harFeil) {
-    nullstill();
+function deleteDigit() {
+  if (hasError) {
+    clearCalculator();
     return;
   }
-  // Ferdige svar og ventende operasjoner redigeres ikke med Backspace.
-  if (venterPaTall || inntasting.includes('e')) {
+  // Only edit a number while it is being entered.
+  if (waitingForNumber) {
     return;
   }
-  inntasting = inntasting.slice(0, -1);
-  if (inntasting === '' || inntasting === '-') {
-    inntasting = '0';
+  input = input.slice(0, -1);
+  if (input === '' || input === '-') {
+    input = '0';
   }
 }
 
-function byttFortegn() {
-  if (harFeil) {
+function changeSign() {
+  if (hasError) {
     return;
   }
-  if (venterPaTall && operator !== null) {
-    inntasting = '-0';
-    venterPaTall = false;
+  if (waitingForNumber && operator !== null) {
+    input = '-0';
+    waitingForNumber = false;
     return;
   }
-  if (venterPaTall) {
-    historikk = '';
+  if (waitingForNumber) {
+    expressionText = '';
   }
-  if (inntasting.startsWith('-')) {
-    inntasting = inntasting.slice(1);
+  if (input.startsWith('-')) {
+    input = input.slice(1);
   } else {
-    inntasting = '-' + inntasting;
+    input = '-' + input;
   }
-  venterPaTall = false;
+  waitingForNumber = false;
 }
 
-function prosent() {
-  if (harFeil || (venterPaTall && operator !== null)) {
+function percent() {
+  if (hasError || (waitingForNumber && operator !== null)) {
     return;
   }
-  const tall = Number(inntasting);
-  const svar = tall / 100;
-  const erGyldig = lagreResultat(svar);
-  if (erGyldig) {
+  const number = Number(input);
+  const answer = number / 100;
+  const isValid = storeResult(answer);
+  if (isValid) {
     if (operator === null) {
-      historikk = '';
+      expressionText = '';
     }
-    venterPaTall = false;
+    waitingForNumber = false;
   }
 }
 
-// Klikk og tastatur bruker de samme funksjonene.
-function handterHandling(handling, verdi) {
-  if (!harFeil) {
-    melding.textContent = '';
+function handleControl(action) {
+  if (action === 'decimal') {
+    enterDecimal();
+  } else if (action === 'calculate') {
+    calculateResult();
+  } else if (action === 'clear') {
+    clearCalculator();
+  } else if (action === 'backspace') {
+    deleteDigit();
+  } else if (action === 'sign') {
+    changeSign();
+  } else if (action === 'percent') {
+    percent();
   }
-  if (handling === 'tall') {
-    skrivSiffer(verdi);
-  } else if (handling === 'operator') {
-    velgOperator(verdi);
-  } else if (handling === 'desimal') {
-    skrivDesimal();
-  } else if (handling === 'beregn') {
-    beregn();
-  } else if (handling === 'nullstill') {
-    nullstill();
-  } else if (handling === 'slett') {
-    slettSiffer();
-  } else if (handling === 'fortegn') {
-    byttFortegn();
-  } else if (handling === 'prosent') {
-    prosent();
-  }
-  oppdaterDisplay();
 }
 
-function handterKlikk(event) {
-  // currentTarget er knappen som denne lytteren er festet til.
-  const knapp = event.currentTarget;
-  if (knapp.dataset.tall !== undefined) {
-    handterHandling('tall', knapp.dataset.tall);
-  } else if (knapp.dataset.operator !== undefined) {
-    handterHandling('operator', knapp.dataset.operator);
+function handleAction(action, value) {
+  if (action === 'digit') {
+    enterDigit(value);
+  } else if (action === 'operator') {
+    chooseOperator(value);
   } else {
-    handterHandling(knapp.dataset.handling);
+    handleControl(action);
   }
+  updateDisplay();
 }
 
-for (let i = 0; i < knapper.length; i = i + 1) {
-  knapper[i].addEventListener('click', handterKlikk);
-}
-
-// Valgfritt tillegg: oversett tastetrykk til kalkulatorhandlinger.
-function handterTastatur(event) {
-  if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) {
-    return;
-  }
-  if (event.target.matches('input, textarea, select, [contenteditable="true"]')) {
-    return;
-  }
-  // Enter aktiverer den fokuserte knappen på vanlig måte.
-  if (event.key === 'Enter' && event.target.tagName === 'BUTTON') {
-    return;
-  }
-
-  const tast = event.key;
-  let handling;
-  let verdi;
-  if (tast.length === 1 && '0123456789'.includes(tast)) {
-    handling = 'tall';
-    verdi = tast;
-  } else if (tast === '+' || tast === '-' || tast === '*' || tast === '/') {
-    handling = 'operator';
-    verdi = tast;
-  } else if (tast === ',' || tast === '.') {
-    handling = 'desimal';
-  } else if (tast === 'Enter' || tast === '=') {
-    handling = 'beregn';
-  } else if (tast === 'Backspace') {
-    handling = 'slett';
-  } else if (tast === 'Escape' || tast === 'Delete') {
-    handling = 'nullstill';
-  } else if (tast === '%') {
-    handling = 'prosent';
+function handleClick(event) {
+  // currentTarget is the button that owns this listener.
+  const button = event.currentTarget;
+  if (button.dataset.digit !== undefined) {
+    handleAction('digit', button.dataset.digit);
+  } else if (button.dataset.operator !== undefined) {
+    handleAction('operator', button.dataset.operator);
   } else {
-    return;
-  }
-  event.preventDefault();
-  handterHandling(handling, verdi);
-}
-
-document.addEventListener('keydown', handterTastatur);
-
-// Valgfritt tillegg: bytt fargene uten å endre regnestykket.
-function byttTema() {
-  if (verksted.dataset.tema === 'mork') {
-    verksted.dataset.tema = 'lys';
-    temaknapp.setAttribute('aria-pressed', 'true');
-  } else {
-    verksted.dataset.tema = 'mork';
-    temaknapp.setAttribute('aria-pressed', 'false');
+    handleAction(button.dataset.action);
   }
 }
 
-temaknapp.addEventListener('click', byttTema);
-
-oppdaterDisplay();
+for (let index = 0; index < buttons.length; index = index + 1) {
+  buttons[index].addEventListener('click', handleClick);
+}

@@ -817,9 +817,11 @@
           "lessons": [
             {
               "id": "project-calculator",
+              "progressive": true,
+              "codeVersion": "english-2",
               "title": "Bygg en komplett kalkulator",
-              "description": "En stegvis guide til HTML, CSS og JavaScript: display, tastatur, regnelogikk og to gjennomarbeidede temaer.",
-              "minutes": 60,
+              "description": "En stegvis guide til HTML, CSS og JavaScript: display, talltaster, regnelogikk og et gjennomarbeidet design.",
+              "minutes": 90,
               "content": "content/combined/advanced/project-calculator.md",
               "example": "examples/combined/project-calculator",
               "visualization": "preview"

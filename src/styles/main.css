@@ -184,6 +184,52 @@ body.has-player { padding-bottom: 6rem; }
 .workshop-output iframe { min-height: 355px; }
 .console-output { white-space: pre-wrap; background: #eef1ea; color: var(--ink); font-size: .8rem; }
 .error-text { color: #9e2419; }
+/* Filverktøy: filer velges lokalt og leveres som ett HTML-dokument. */
+.merge-page { max-width: 1180px; margin: auto; padding: 3rem 1.5rem; }
+.merge-intro h1 { max-width: none; }
+.merge-local-note { color: var(--muted); font-size: .9rem; margin-bottom: 2rem; }
+.merge-explanation { max-width: 80ch; color: var(--muted); }
+.merge-bulk { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--accent-soft); }
+.merge-bulk h2 { margin-bottom: .4rem; font-size: 1.2rem; }
+.merge-bulk p { margin: 0; max-width: 65ch; color: var(--muted); }
+.merge-picker { flex-shrink: 0; }
+.merge-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.merge-slot { min-width: 0; padding: 1.5rem; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--surface); }
+.merge-slot h2 { font-size: 1.2rem; }
+.merge-description { min-height: 5em; color: var(--muted); font-size: .9rem; }
+.merge-file-input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 4px; }
+.merge-page label.button { cursor: pointer; }
+.merge-page .button { display: inline-flex; align-items: center; text-decoration: none; }
+.merge-selected { min-height: 3.3em; margin: 1rem 0 .5rem; overflow-wrap: anywhere; font-size: .9rem; }
+.merge-slot .quiet { padding-left: 0; }
+.merge-slot.is-dragging, .merge-bulk.is-dragging, .merge-assets.is-dragging { border-color: var(--accent); background: var(--accent-soft); outline: 2px solid var(--accent); }
+.merge-assets { margin-top: 1.5rem; padding: 1.5rem; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--surface); }
+.merge-assets h2 { font-size: 1.2rem; }
+.merge-assets > p { max-width: 80ch; font-size: .9rem; color: var(--muted); }
+.merge-asset-pickers { display: flex; gap: .75rem; flex-wrap: wrap; }
+.merge-asset-status { margin: 1rem 0 0; }
+.merge-asset-list { padding: 0; list-style: none; margin: 1rem 0 0; }
+.merge-asset-list li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem 0; border-top: 1px solid var(--line); }
+.merge-asset-list span { min-width: 0; overflow-wrap: anywhere; font-size: .9rem; }
+.merge-asset-list button { flex-shrink: 0; }
+.merge-status { color: var(--muted); margin: 1rem 0; font-size: .95rem; }
+.merge-error { padding: 1rem; border-left: 4px solid #9e2419; background: #fbeee8; color: #7b2119; overflow-wrap: anywhere; }
+.merge-actions { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; margin: 1.5rem 0; }
+.merge-name-label { display: flex; flex-direction: column; align-items: stretch; gap: .4rem; font-weight: 600; max-width: 100%; }
+.merge-name-label input { width: 22rem; font-weight: 400; }
+.merge-buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
+.merge-output { padding: 1.5rem; margin-top: 1.5rem; border: 1px solid var(--accent); border-left: 5px solid var(--accent); border-radius: var(--radius); background: var(--accent-soft); }
+.merge-output h2 { margin-bottom: .5rem; }
+.merge-output-info { overflow-wrap: anywhere; }
+.merge-notes p { margin: 1rem 0 0; }
+.merge-help { margin-top: 2rem; max-width: 80ch; color: var(--muted); font-size: .9rem; }
+@media (max-width: 750px) {
+  .merge-page { padding: 2rem 1rem; }
+  .merge-slots { grid-template-columns: 1fr; }
+  .merge-bulk { flex-direction: column; align-items: flex-start; }
+  .merge-description { min-height: 0; }
+  .merge-selected { min-height: 0; }
+}
 .step-text table { border-collapse: collapse; margin: 1rem 0; font-size: .92rem; }
 .step-text :is(th, td) { text-align: left; padding: .4rem .9rem .4rem 0; border-bottom: 1px solid var(--line); }
 /* Nybegynnere skal se tegnene de må skrive: >= og ikke ≥. */

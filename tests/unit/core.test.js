@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSteps, renderMarkdown, markExamples, stepCode, EXAMPLE_TOKEN } from '../../src/core/content.js';
+import { parseSteps, renderMarkdown, markExamples, stepCode, resolveStepCode, EXAMPLE_TOKEN } from '../../src/core/content.js';
+import { readFileSync } from 'node:fs';
+import { Script } from 'node:vm';
 import { parseRoute, findLesson } from '../../src/core/router.js';
 import { searchEntries } from '../../src/core/reference-search.js';
 
@@ -30,6 +32,53 @@ test('hash routes and missing content', () => {
   assert.equal(parseRoute('#/reference/css-class?q=.h2').id, 'css-class');
   assert.equal(parseRoute('#/%bad').kind, 'missing');
   assert.equal(findLesson({ sections: [] }, parseRoute('#/a/b/c')), null);
+});
+
+test('project additions show the new part while retaining previous files', () => {
+  const original = { html: '<main><!-- next section --></main>', css: 'body { margin: 0; }', js: '' };
+  const first = resolveStepCode('```css append\n.taster { display: grid; }\n```', original);
+  assert.deepEqual(first.displayFiles, { css: '.taster { display: grid; }\n' });
+  assert.match(first.files.css, /body[\s\S]*\.taster/);
+  assert.equal(original.css, 'body { margin: 0; }');
+  const second = resolveStepCode('```html append\n<output>0</output>\n```', first.files);
+  assert.equal(second.files.html, '<main><output>0</output>\n<!-- next section --></main>');
+  const third = resolveStepCode('```html append\n<button>7</button>\n```', second.files);
+  assert.match(third.files.html, /<output>0<\/output>[\s\S]*<button>7<\/button>[\s\S]*<!-- next section -->/);
+  assert.equal(third.files.css, first.files.css);
+  const indented = resolveStepCode('```html append\n<div>\n  <output>0</output>\n</div>\n```', { ...original, html: '<main>\n  <!-- next section -->\n</main>' });
+  assert.equal(indented.files.html, '<main>\n  <div>\n    <output>0</output>\n  </div>\n  <!-- next section -->\n</main>');
+  const keys = resolveStepCode('```html append keys\n<button>7</button>\n```', { ...original, html: '<main><div class="keys"><!-- next keys --></div><!-- next section --></main>' });
+  assert.equal(keys.files.html, '<main><div class="keys"><button>7</button>\n<!-- next keys --></div><!-- next section --></main>');
+  assert.throws(() => resolveStepCode('```html append\n<p>x</p>\n```', { ...original, html: '' }), /next section/);
+  assert.throws(() => stepCode('```js append keys\nlet number;\n```'), /html append/);
+  assert.throws(() => stepCode('```js append\nlet x;\n```\n```js append\nlet y;\n```'), /Flere kodeblokker/);
+});
+
+test('calculator steps stay small and build the complete runnable example', () => {
+  const steps = parseSteps(readFileSync('public/content/combined/advanced/project-calculator.md', 'utf8'));
+  let built = { html: '', css: '', js: '' };
+  for (const step of steps) {
+    if (step.complete) continue;
+    const resolved = resolveStepCode(step.markdown, built);
+    built = resolved.files;
+    for (const code of Object.values(resolved.displayFiles)) {
+      assert.ok(code.trim().split('\n').length <= 24, `${step.id}: for mye kode i ett steg`);
+    }
+    assert.doesNotThrow(() => new Script(built.js), step.id);
+  }
+  const normalize = source => source.replace(/\r\n/g, '\n').split('\n').map(line => line.trim()).filter(Boolean).join('\n');
+  for (const [language, name] of [['html','index.html'],['css','style.css'],['js','script.js']]) {
+    const original = readFileSync(`public/examples/combined/project-calculator/${name}`, 'utf8');
+    assert.equal(normalize(built[language]), normalize(original), language);
+  }
+});
+
+test('calculator source uses English names and comments', () => {
+  const files = ['index.html', 'style.css', 'script.js'].map(name => readFileSync(`public/examples/combined/project-calculator/${name}`, 'utf8'));
+  for (const source of files) {
+    assert.doesNotMatch(source, /[æøåÆØÅ]/);
+    assert.doesNotMatch(source, /\b(?:tall|resultat|regnestykke|melding|knapp|knapper|taster|siffer|sifre|nullstill|prosent|verksted|kalkulator|neste del)\b/);
+  }
 });
 
 test('moved lessons accept only explicitly preserved old levels', () => {

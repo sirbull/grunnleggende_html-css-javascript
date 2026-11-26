@@ -1,211 +1,520 @@
-:::step {"id":"goal","caption":"Prøv den ferdige kalkulatoren. Bytt mellom mørkt og lyst tema."}
+:::step {"id":"goal","complete":true,"previewOnly":true}
 ## Dette skal du bygge
 
-En kalkulator er et godt prosjekt når du vil forstå hvordan HTML, CSS og JavaScript virker sammen. Her bygger du en med eget display, et rutenett med store taster og knapper som ser ut som de kan trykkes ned. Det mørke temaet har oransje regnetaster, rød nullstilling og en grønn likhetstast. Du kan også bytte til en lys utgave.
+Du skal bygge en kalkulator med mørk bakgrunn, et eget display og store taster. Prøv `12 + 7 =` i det ferdige resultatet. Svaret skal bli `19`.
 
-Åpne **Resultat** og prøv `12 + 7 =`. Svaret skal være `19`. Prøv også **Lyst tema**. Hele prosjektet bruker vanlige nettleserfunksjoner, uten biblioteker, eksterne fonter eller bilder.
+Guiden deler HTML, CSS og JavaScript i små arbeidsoppgaver. Ved hvert steg ser du bare delen du skal skrive nå. **Resultat** viser prosjektet slik det er etter dette steget. **Prøv selv** åpner filene du har bygget opp til samme punkt. Når du vil se hele det ferdige prosjektet, bruker du knappen helt nederst i leksjonen.
 
-Du får fire regnearter, desimalkomma, prosent, positive og negative tall, sletting, nullstilling og tastaturstøtte. Underveis lærer du å skille tallet på skjermen fra tallverdien vi regner med.
+Kalkulatoren regner fortløpende: `2 + 3 × 4 =` gir `20`. Den har fire regnearter, desimalkomma, prosent, fortegn, sletting og nullstilling. Den bruker ingen biblioteker eller `eval()`.
 
-Dette er en kalkulator som regner **fortløpende**: `2 + 3 × 4 =` gir `20`, fordi `2 + 3` regnes ut når du velger gange. Den har ikke parenteser eller regnerekkefølgen til en vitenskapelig kalkulator. Et ekstra trykk på `=` gjentar heller ikke siste operasjon.
-
-:::example html
+Alle navn og kommentarer i koden er på engelsk. Veiledningen er på norsk. Hvert steg har ett mål: skriv en liten del, forutsi resultatet og test før du fortsetter.
 :::
 
 :::step {"id":"files","example":false}
-## 1. Opprett tre filer
+## 1. Opprett filene du skal bygge videre på
 
-Lag en mappe som heter `kalkulator`, med disse filene:
+Lag en mappe som heter `calculator`, og opprett tre tomme filer: `index.html`, `style.css` og `script.js`.
 
-```text
-kalkulator/
-  index.html
-  style.css
-  script.js
-```
+Engelske navn brukes i koden: `number` betyr tall, `digit` betyr siffer og `result` betyr resultat. Forklaringene i guiden er på norsk.
 
-HTML beskriver displayet og tastene. CSS styrer farger, størrelse og plassering. JavaScript husker det du skriver og utfører regnestykket.
+Start med HTML. Deretter legger du til én CSS-del om gangen. Til slutt skriver du JavaScript-funksjonene og kobler dem til knappene.
 
-Du bør kjenne til HTML-elementer, CSS-klasser, variabler, `if`/`else`, funksjoner og enkle løkker før du begynner. Se gjerne leksjonene om [CSS Grid](#/css/intermediate/css-grid), [funksjoner](#/javascript/basic/js-functions), [for-løkker](#/javascript/basic/js-for) og [klikkhendelser](#/javascript/intermediate/js-events) først. Sett av omtrent en time, gjerne mer hvis du skriver alt selv.
+Følg filnavnet og plasseringen som står i hvert steg. **Legg til** betyr at du beholder det du allerede har skrevet. Vi ber deg uttrykkelig om å erstatte innhold når det er nødvendig.
 
-Kodepanelene i guiden viser de komplette filene. Kopier **HTML-kode** til `index.html`, **CSS-kode** til `style.css` og **JavaScript-kode** til `script.js`. Bygg gjerne HTML og CSS først, og vent med JavaScript til du har lest forklaringene. Korte kodeblokker i teksten forklarer utdrag; de skal ikke limes inn en ekstra gang.
-
-Jobb i denne rekkefølgen: struktur, utseende, talltaster og regning. Test `12 + 7 =` før du prøver prosent og fortegn. Temabytte og egne tastatursnarveier er tillegg du kan ta til slutt. Koden bruker vanlige funksjoner, `if`/`else` og `for`-løkker. Vi skriver valgene på flere linjer slik at de blir lettere å følge.
-
-Åpne `index.html` i nettleseren. Når du lagrer endringer, laster du siden på nytt. I **Prøv selv** kan du i stedet redigere alle tre filene og velge **Kjør kode**.
+Du bør kjenne til HTML-elementer, klasser, variabler, `if`/`else`, [funksjoner](#/javascript/basic/js-functions), [for-løkker](#/javascript/basic/js-for) og [klikkhendelser](#/javascript/intermediate/js-events). Åpne din lokale HTML-fil i nettleseren og last siden på nytt når du lagrer.
 :::
 
-:::step {"id":"html","highlight":".kalkulator","caption":"HTML gir kalkulatoren en struktur og knapper som fungerer med tastatur."}
-## 2. Bygg HTML-strukturen
+:::step {"id":"html"}
+## 2. Lag et tomt HTML-dokument
 
-Start med den komplette HTML-filen i kodepanelet. Dokumentet har `lang="nb"`, UTF-8 og en viewport-innstilling som gjør at mobilnettleseren bruker skjermens faktiske bredde.
+**Fil: `index.html`.** Skriv dette i den tomme filen.
 
-Disse linjene kobler inn de to andre filene:
+`lang="en"` beskriver den engelske teksten i kalkulatoren. `meta charset` sørger for at tegn vises riktig. `meta name="viewport"` gjør at siden får riktig bredde på mobil. `link` kobler inn CSS-filen, og skripttaggen kobler inn JavaScript. `defer` venter med skriptet til HTML-en er lest. Uten `defer` ville skriptet lett etter knapper som ikke finnes ennå.
 
-```html
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+`<main>` er hovedinnholdet på siden. Klassen `calculator` bruker du i CSS-en senere. `aria-label="Calculator"` gir området et navn som skjermlesere leser opp.
+
+Kommentaren `<!-- next section -->` markerer hvor du skal legge til neste del.
+
+**Før du fortsetter:** Forklar hvilken linje som kobler inn hver av de to andre filene. Resultatet skal foreløpig være en tom side.
+
+```html example
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="calculator" aria-label="Calculator">
+    <!-- next section -->
+  </main>
+</body>
+</html>
 ```
-
-`defer` gjør at skriptet venter til HTML-dokumentet er lest. Da finnes knappene når JavaScript leter etter dem. Filnavnene må stemme nøyaktig.
-
-Inne i `main` ligger en topptekst, selve kalkulatoren og en kort bruksforklaring. Klassen `verksted` samler alt slik at ett temavalg kan endre fargene i hele komponenten. Seksjonen med `aria-label="Kalkulator"` gir kontrollene et forståelig navn for skjermlesere.
-
-**Kontroller:** Før du legger inn CSS, skal du kunne se en overskrift, tallet `0` og alle tastene. Knappene regner ikke ennå.
-
-:::example html
 :::
 
-:::step {"id":"display","example":false}
-## 3. Skill displayet fra tastene
+:::step {"id":"display"}
+## 3. Legg inn displayet
 
-Displayet har to felt:
+**Fil: `index.html`.** Sett denne delen rett foran `<!-- next section -->`. Behold kommentaren til neste steg.
 
-```html
+`expression` skal vise for eksempel `12 +`. `result` viser tallet du skriver eller svaret. `output` er et HTML-element for resultater.
+
+Hvert felt får en `id`. En `id` er et unikt navn som bare ett element på siden kan ha. JavaScript bruker disse navnene for å finne feltene og skrive nye tall i dem.
+
+`aria-label` gir feltet et navn for skjermlesere. `aria-live="polite"` ber skjermleseren lese endringer når det passer, og `aria-atomic="true"` gjør at hele tallet leses. Feltet `message` skal senere forklare feil. `role="status"` gjør at skjermlesere også leser opp disse meldingene.
+
+**Kontroller:** Åpne **Resultat**. Du skal se tallet `0`. Det har ikke fått styling ennå.
+
+```html append
 <div class="display">
-  <p id="regnestykke"></p>
-  <output id="resultat" aria-label="Resultat" aria-live="polite" aria-atomic="true">0</output>
+  <p id="expression"></p>
+  <output id="result" aria-label="Result" aria-live="polite" aria-atomic="true">0</output>
+</div>
+<p id="message" class="message" role="status"></p>
+```
+:::
+
+:::step {"id":"keys"}
+## 4. Lag en tom beholder for tastene
+
+**Fil: `index.html`.** Sett delen rett foran `<!-- next section -->`, etter displayet.
+
+Klassen `keys` brukes til plassering. Kommentaren inni beholderen viser hvor tastene skal settes inn. Vi legger til én rad om gangen.
+
+**Sjekk selv:** Hvorfor skal tastene stå inni denne beholderen? Fordi CSS-reglene for rutenettet senere gjelder barna i `.keys`.
+
+```html append
+<div class="keys" role="group" aria-label="Calculator keys">
+  <!-- next keys -->
 </div>
 ```
-
-Avsnittet viser for eksempel `12 +` mens du skriver det neste tallet, og `12 + 7 =` når du er ferdig. `output` viser tallet du skriver eller svaret. `aria-live="polite"` ber skjermleseren lese endringer når det passer, og `aria-atomic="true"` gjør at hele verdien leses.
-
-Vi bruker et resultatfelt fremfor et redigerbart tekstfelt. Da går all inntasting gjennom de samme reglene. Meldingsfeltet under displayet forklarer feil og grensen på 12 sifre.
-
-Hver tast er et ekte `button`-element med `type="button"`. Knappen får dermed støtte for Tab, Enter og mellomrom uten at vi bygger det selv. Symboler som `⌫` og `÷` har norske navn med `aria-label`.
 :::
 
-:::step {"id":"data","example":false}
-## 4. Gi knappene en oppgave med data-attributter
+:::step {"id":"keys-controls"}
+## 5. Legg inn den øverste tasteraden
 
-JavaScript må vite forskjellen på tallet `7`, regnearten gange og handlingen nullstill. Vi beskriver oppgaven med tre typer `data-`attributter:
+**Fil: `index.html`.** Sett tastene rett foran `<!-- next keys -->`, inni beholderen.
 
-```html
-<button type="button" data-tall="7">7</button>
-<button type="button" class="operator" data-operator="*" aria-label="Ganger" aria-pressed="false">×</button>
-<button type="button" class="slett" data-handling="nullstill" aria-label="Nullstill">AC</button>
+**Nytt i dette steget: `data-`-attributter.** Et attributt som starter med `data-`, er et attributt du lager selv. Nettleseren gjør ingenting med det. Det er en lapp på knappen som JavaScript kan lese senere. Slik vet skriptet hva hver knapp skal gjøre, uten å lese teksten på knappen.
+
+`data-action` gir knappen en oppgave. `clear` betyr nullstill, `sign` bytter fortegn og `percent` deler på hundre. `data-operator="/"` velger divisjon. `aria-label` gir symbolene forståelige engelske navn.
+
+`type="button"` sier at knappen bare er en vanlig knapp. Uten den kan en knapp i et skjema sende skjemaet. `aria-pressed="false"` sier at regnetasten ikke er valgt. JavaScript endrer verdien til `"true"` når du velger regnearten.
+
+**Kontroller:** Du skal nå ha 4 taster. CSS skal senere plassere hver gruppe på fire i sin egen rad. Tastene regner ikke ennå.
+
+```html append keys
+<button type="button" class="clear" data-action="clear" aria-label="Clear">AC</button>
+<button type="button" data-action="sign" aria-label="Change sign">±</button>
+<button type="button" data-action="percent" aria-label="Percent">%</button>
+<button type="button" class="operator" data-operator="/" aria-label="Divide" aria-pressed="false">÷</button>
 ```
-
-`data-tall` inneholder et siffer. `data-operator` inneholder `+`, `-`, `*` eller `/`. `data-handling` beskriver en annen oppgave, for eksempel `desimal` eller `beregn`.
-
-Vi viser det kjente symbolet `×`, men lagrer `*` som regnetegn. JavaScript leser attributtene gjennom `knapp.dataset.tall`, `knapp.dataset.operator` og `knapp.dataset.handling`. Disse verdiene er tekst.
-
-Klassen `operator` styrer utseendet. Attributtet `data-operator` styrer oppførselen. Du kan dermed endre knappens tekst eller farge uten å endre regnelogikken.
 :::
 
-:::step {"id":"css","highlight":".taster","caption":"Fire like kolonner og tydelige farger organiserer tastene."}
-## 5. Lag rutenettet med CSS Grid
+:::step {"id":"keys-high"}
+## 6. Legg inn 7, 8 og 9
 
-Kopier den komplette CSS-filen til `style.css`. Den viktigste regelen for plasseringen er:
+**Fil: `index.html`.** Sett tastene rett foran `<!-- next keys -->`, inni beholderen.
 
-```css
-.taster {
+`data-digit` lagrer sifferet som JavaScript senere skal lese. Gange viser symbolet `×`, men lagrer regnetegnet `*`.
+
+**Kontroller:** Du skal nå ha 8 taster. CSS skal senere plassere hver gruppe på fire i sin egen rad. Tastene regner ikke ennå.
+
+```html append keys
+<button type="button" data-digit="7">7</button>
+<button type="button" data-digit="8">8</button>
+<button type="button" data-digit="9">9</button>
+<button type="button" class="operator" data-operator="*" aria-label="Multiply" aria-pressed="false">×</button>
+```
+:::
+
+:::step {"id":"keys-middle"}
+## 7. Legg inn 4, 5 og 6
+
+**Fil: `index.html`.** Sett tastene rett foran `<!-- next keys -->`, inni beholderen.
+
+Bruk samme mønster som i forrige rad. Bytt tallene og bruk `data-operator="-"` på minustasten.
+
+Legg merke til at knappen viser et ekte minustegn, `−`, mens `data-operator` bruker en vanlig bindestrek, `-`. Symbolet på knappen er for brukeren, og attributtet er for JavaScript. JavaScript regner bare med tegnene `+`, `-`, `*` og `/`.
+
+**Kontroller:** Du skal nå ha 12 taster. CSS skal senere plassere hver gruppe på fire i sin egen rad. Tastene regner ikke ennå.
+
+```html append keys
+<button type="button" data-digit="4">4</button>
+<button type="button" data-digit="5">5</button>
+<button type="button" data-digit="6">6</button>
+<button type="button" class="operator" data-operator="-" aria-label="Subtract" aria-pressed="false">−</button>
+```
+:::
+
+:::step {"id":"keys-low"}
+## 8. Legg inn 1, 2 og 3
+
+**Fil: `index.html`.** Sett tastene rett foran `<!-- next keys -->`, inni beholderen.
+
+Før du ser på koden, prøv å skrive raden selv fra mønsteret over. Den siste knappen skal velge pluss.
+
+**Kontroller:** Du skal nå ha 16 taster. CSS skal senere plassere hver gruppe på fire i sin egen rad. Tastene regner ikke ennå.
+
+```html append keys
+<button type="button" data-digit="1">1</button>
+<button type="button" data-digit="2">2</button>
+<button type="button" data-digit="3">3</button>
+<button type="button" class="operator" data-operator="+" aria-label="Add" aria-pressed="false">+</button>
+```
+:::
+
+:::step {"id":"keys-bottom"}
+## 9. Legg inn sletting, null, komma og likhetstegn
+
+**Fil: `index.html`.** Sett tastene rett foran `<!-- next keys -->`, inni beholderen.
+
+`backspace` sletter siste tegn, `decimal` legger til desimaltegnet og `calculate` gjør regnestykket ferdig. Klassen `equals` gir senere likhetstasten grønn farge.
+
+**Kontroller:** Du skal nå ha 20 taster. CSS skal senere plassere hver gruppe på fire i sin egen rad. Tastene regner ikke ennå. Nå er HTML-en ferdig.
+
+```html append keys
+<button type="button" data-action="backspace" aria-label="Delete last digit">⌫</button>
+<button type="button" data-digit="0">0</button>
+<button type="button" data-action="decimal" aria-label="Decimal separator">,</button>
+<button type="button" class="equals" data-action="calculate" aria-label="Equals">=</button>
+```
+:::
+
+:::step {"id":"css-base"}
+## 10. Gi siden et enkelt grunnlag
+
+**Fil: `style.css`.** Legg delen nederst i filen.
+
+Stjernen `*` velger alle elementene på siden. `box-sizing: border-box` gjør at padding og kantlinjer regnes med i bredden. `body` får en lys bakgrunn, en vanlig systemfont og litt luft langs kanten. `line-height: 1.5` gir linjene litt mer luft.
+
+Knapper arver ikke skrifttypen fra siden av seg selv. `font: inherit` ber dem bruke samme skrift som resten av siden. `cursor: pointer` viser en hånd når musen er over en knapp.
+
+**Kontroller:** Åpne **Resultat**. Bakgrunnsfargen og skrifttypen skal ha endret seg.
+
+```css append
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  background: #e8edf2;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+```
+:::
+
+:::step {"id":"css-palette"}
+## 11. Gi fargene navn med CSS-variabler
+
+**Fil: `style.css`.** Legg denne delen nederst i filen.
+
+**Nytt i dette steget: CSS-variabler.** Kalkulatoren bruker de samme fargene mange steder. I stedet for å skrive `#344254` på hver tast, gir du fargen et navn én gang og bruker navnet etterpå. Da må du bare endre én linje for å bytte farge.
+
+En CSS-variabel har to deler:
+
+1. **Lag variabelen.** Navnet starter alltid med to bindestreker: `--key: #344254;`. Du velger navnet selv.
+2. **Bruk variabelen.** Skriv navnet inni `var()`: `background: var(--key);`. Nettleseren bytter ut `var(--key)` med `#344254`.
+
+Variablene står i regelen for `.calculator`. Da kan alt inni kalkulatoren bruke dem: displayet, tastene og meldingsfeltet. Utenfor kalkulatoren finnes de ikke.
+
+`--background` er bakgrunnen, `--surface` brukes i displayet og `--key` brukes på tastene. CSS-variabler er ikke det samme som variabler i JavaScript, selv om ideen er lik: et navn som tar vare på en verdi.
+
+**Typisk feil:** Glemmer du én bindestrek eller staver navnet ulikt (`--Key` og `--key` er to forskjellige navn), virker ikke fargen. Les mer i [ordlisten om CSS-variabler](#/reference/css-variables).
+
+**Før du fortsetter:** Finn fargen for likhetstasten. Den heter `--green`. Ingenting endrer seg på skjermen ennå. Fargene tas i bruk med `var()` i de neste stegene.
+
+```css append
+.calculator {
+  --background: #17212e;
+  --surface: #263241;
+  --key: #344254;
+  --text: #f4f7fb;
+  --muted: #b9c6d7;
+  --orange: #ffab42;
+  --red: #ff8a92;
+  --green: #43dfb6;
+  --shadow: #101925;
+}
+```
+:::
+
+:::step {"id":"css-card"}
+## 12. Form kalkulatorkortet
+
+**Fil: `style.css`.** Legg denne delen nederst i filen.
+
+`width: 100%` fyller tilgjengelig plass, mens `max-width` setter øvre grense. `margin: 0 auto` sentrerer kortet. Padding gir luft inni det.
+
+Dette er enda en regel for samme klasse, `.calculator`. Egenskapene legges til fargene du skrev i forrige steg.
+
+Her bruker du variablene for første gang. `background: var(--background)` henter fargen `#17212e`, og `color: var(--text)` henter `#f4f7fb`.
+
+`rgba(255, 255, 255, 0.1)` er hvit farge der det siste tallet sier hvor synlig den er: `0` er usynlig og `1` er helt dekkende. Kantlinjen blir derfor bare et svakt lyst omriss. `border-radius: 28px` runder hjørnene.
+
+`box-shadow: 0 20px 45px …` leses slik: `0` flytter skyggen sidelengs, `20px` flytter den nedover og `45px` gjør den uskarp. Til slutt kommer fargen.
+
+**Prøv selv:** Endre `padding` til `12px`. Forutsi hva som blir trangere, og test før du setter tilbake `24px`.
+
+```css append
+.calculator {
+  width: 100%;
+  max-width: 410px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  background: var(--background);
+  color: var(--text);
+  box-shadow: 0 20px 45px rgba(23, 33, 46, 0.15);
+}
+```
+:::
+
+:::step {"id":"css-display"}
+## 13. Lag en nedsenket flate for displayet
+
+**Fil: `style.css`.** Legg denne delen nederst i filen.
+
+`inset` legger skyggen inni feltet. Da ser displayet ut som det er senket ned i kalkulatoren. `text-align: right` flytter tallene mot høyre, slik som på en vanlig kalkulator. `overflow-wrap: anywhere` lar et veldig langt tall gå over to linjer i stedet for å stikke ut av feltet.
+
+**Prøv selv:** Fjern bare `inset` og sammenlign. Sett det tilbake før neste steg.
+
+```css append
+.display {
+  padding: 18px;
+  border: 1px solid var(--shadow);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: inset 3px 3px 9px var(--shadow);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+```
+:::
+
+:::step {"id":"css-display-text"}
+## 14. Skill regnestykket fra svaret
+
+**Fil: `style.css`.** Legg denne delen nederst i filen.
+
+`#` i CSS velger et element etter `id`, mens `.` velger etter klasse. `#expression` viser regnestykket med mindre skrift. `#result` viser svaret større.
+
+`rem` er en størrelse i forhold til sidens vanlige skrift: `2rem` er dobbelt så stort. `min-height: 1.5em` holder av én linjes høyde, også når regnestykket er tomt. `output` er et inline-element, som et ord i en setning. `display: block` gjør at det får hele bredden.
+
+**Sjekk selv:** Hvilken regel bestemmer størrelsen på svaret? Finn `font-size` under `#result`.
+
+```css append
+#expression {
+  min-height: 1.5em;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+#result {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+```
+:::
+
+:::step {"id":"css-message"}
+## 15. Sett av plass til en feilmelding
+
+**Fil: `style.css`.** Legg denne delen nederst i filen.
+
+`min-height` holder av plass selv når meldingen er tom. Da flytter ikke tastene seg når en feil vises.
+
+**Prøv selv:** Skriv en kort tekst i HTML-elementet med `id="message"`. Fjern teksten igjen når du har sett plasseringen.
+
+```css append
+.message {
+  min-height: 1.5em;
+  margin: 10px 0;
+  color: var(--text);
+  font-size: 0.8rem;
+}
+```
+:::
+
+:::step {"id":"css-grid"}
+## 16. Legg tastene i fire kolonner
+
+**Fil: `style.css`.** Legg denne regelen nederst i filen.
+
+`display: grid` lager rutenettet. `repeat(4, 1fr)` gir fire like brede kolonner. `gap: 12px` setter samme mellomrom mellom alle tastene.
+
+Knappene fyller radene i HTML-rekkefølge. De fire første blir øverste rad.
+
+**Kontroller:** Åpne **Resultat**. Du skal se fem rader med fire taster i hver. I dette steget endrer vi bare plasseringen.
+
+```css append
+.keys {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }
 ```
-
-`repeat(4, 1fr)` lager fire like brede kolonner. `gap` gir samme mellomrom mellom alle tastene. Regelen `min-width: 0` på knappene lar dem krympe når plassen blir trang.
-
-Knappene fyller rutenettet i rekkefølgen de står i HTML. De fire første blir øverste rad. Deretter følger radene med `7–9`, `4–6`, `1–3` og til slutt sletting, null, komma og likhetstegn.
-
-`width: 100%` lar kortet fylle tilgjengelig bredde. `max-width: 410px` setter en øvre grense. `margin: 0 auto` sentrerer kortet. `box-sizing: border-box` gjør at padding og kantlinjer regnes med i bredden. Knappene er minst 56 piksler høye, og temaknappen minst 44 piksler.
-
-Nederst i CSS-filen står `@media (max-width: 400px)`. Reglene inni blokken gjelder bare når nettleservinduet er høyst 400 piksler bredt. Da reduserer vi luft rundt innholdet og størrelsen på overskriften, så kalkulatoren får plass på mobil.
-
-**Kontroller:** Gjør nettleservinduet smalt. Alle fire kolonnene skal fortsatt være synlige, og knappene skal ligge i samme rekkefølge.
-
-:::example css
 :::
 
-:::step {"id":"depth","example":false}
-## 6. Gi display og knapper dybde
+:::step {"id":"css-buttons"}
+## 17. Gi knappene størrelse og dybde
 
-Det nedsenkede displayet bruker en innvendig skygge:
+**Fil: `style.css`.** Legg denne regelen nederst i filen, etter rutenettet.
 
-```css
-box-shadow: inset 3px 3px 9px var(--skygge);
-```
+`.keys button` betyr «alle knapper inni elementet med klassen `keys`». Mellomrommet mellom de to delene betyr «inni».
 
-Knappene har en skygge under seg og en svak lyskant øverst. Når en knapp trykkes ned, flyttes den tre piksler, mens skyggen blir mindre:
+`min-height: 56px` gjør tastene store nok til å treffe. `min-width: 0` lar dem krympe på smale skjermer. `padding: 12px 4px` gir 12 piksler luft over og under og 4 piksler på sidene. `border-radius` runder hjørnene.
 
-```css
-.taster button:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--skygge);
+`box-shadow: 0 4px 0` flytter skyggen 4 piksler ned uten å gjøre den uskarp. Den ser ut som en fast kant under knappen, slik at tasten ser ut til å stå litt opp fra kalkulatoren. `font-weight: 600` gjør teksten på tastene litt fetere.
+
+**Kontroller:** Tastene skal bli større og mørke. De skal fortsatt stå i fire kolonner. Fargene for regnetastene kommer i neste steg.
+
+```css append
+.keys button {
+  min-width: 0;
+  min-height: 56px;
+  padding: 12px 4px;
+  border: 1px solid var(--surface);
+  border-radius: 16px;
+  background: var(--key);
+  color: var(--text);
+  box-shadow: 0 4px 0 var(--shadow);
+  font-size: 1.15rem;
+  font-weight: 600;
 }
 ```
-
-`border-radius` runder hjørnene. Regnetastene får oransje bakgrunn, AC får rød og `=` får grønn. Vi beholder også tekst og symboler, slik at fargen ikke er den eneste forklaringen på hva en knapp gjør.
-
-`button:focus-visible` gir en tydelig ramme når du navigerer med tastatur. Med `prefers-reduced-motion` slår vi av overgangene for brukere som ønsker mindre bevegelse.
-
-**Prøv selv:** Endre `border-radius` til `6px` for et strammere utseende, eller øk skyggen for mer dybde. Behold den synlige fokusmarkeringen.
 :::
 
-:::step {"id":"theme","example":false}
-## 7. Valgfritt tillegg: mørkt og lyst tema
+:::step {"id":"css-colors"}
+## 18. Skill regnetastene fra tallene
 
-Du kan vente med dette steget til regningen fungerer. Kalkulatoren virker også med bare det mørke temaet.
+**Fil: `style.css`.** Legg delen nederst i filen.
 
-På `.verksted` definerer vi farger med CSS-variabler som `--bakgrunn`, `--tast` og `--tekst`. Andre regler bruker dem gjennom `var(--tekst)` og tilsvarende uttrykk.
+Gi regnetastene oransje bakgrunn, nullstilling rød og likhetstegnet grønn. Tekstfargene er valgt slik at symbolene er lette å lese.
 
-Selektoren `.verksted[data-tema="lys"]` gir variablene nye verdier. Resten av CSS-en er felles. Temaknappen bytter bare attributtet:
+CSS-selektoren `.keys .operator` betyr «elementer med klassen operator inni beholderen med klassen keys». **Kontroller:** Talltastene skal fortsatt være mørke.
 
-```js
-function byttTema() {
-  if (verksted.dataset.tema === 'mork') {
-    verksted.dataset.tema = 'lys';
-    temaknapp.setAttribute('aria-pressed', 'true');
-  } else {
-    verksted.dataset.tema = 'mork';
-    temaknapp.setAttribute('aria-pressed', 'false');
+```css append
+.keys .operator {
+  background: var(--orange);
+  color: #231b0e;
+}
+
+.keys .clear {
+  background: var(--red);
+  color: #30151b;
+}
+
+.keys .equals {
+  background: var(--green);
+  color: #102c23;
+}
+```
+:::
+
+:::step {"id":"css-feedback"}
+## 19. Vis når en tast trykkes, er valgt eller har fokus
+
+**Fil: `style.css`.** Legg delen nederst i filen.
+
+Ordene etter kolon kalles *pseudoklasser*. De gjelder bare når knappen er i en bestemt tilstand.
+
+`:active` gjelder mens knappen trykkes. `transform: translateY(3px)` flytter den 3 piksler ned, og skyggen blir mindre. Da ser det ut som knappen trykkes inn.
+
+`:focus-visible` gir en tydelig ramme ved tastaturnavigasjon. `outline-offset` legger rammen litt utenfor knappen.
+
+`[aria-pressed="true"]` er en attributtselektor. De firkantede klammene velger elementer som har akkurat dette attributtet og denne verdien. Regelen virker når JavaScript har markert valgt regneart.
+
+**Kontroller:** Bruk Tab for å finne fokusrammen. Trykk og hold en knapp med musen for å se at den beveger seg. Den regner ikke ennå.
+
+```css append
+.keys button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--shadow);
+}
+
+.keys [aria-pressed="true"] {
+  border: 3px solid var(--text);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
+}
+```
+:::
+
+:::step {"id":"css-responsive"}
+## 20. Tilpass kortet til smale skjermer
+
+**Fil: `style.css`.** Legg delen nederst i filen.
+
+`@media` lager en regel som bare gjelder i noen situasjoner. Denne gjelder når nettleservinduet er høyst 400 piksler bredt. Da reduserer vi luften inni kortet, så tastene får mer plass.
+
+**Kontroller:** Gjør nettleservinduet smalt. Alle fire kolonnene skal få plass. Nå er CSS-en ferdig.
+
+```css append
+@media (max-width: 400px) {
+  .calculator {
+    padding: 16px;
   }
 }
-
-temaknapp.addEventListener('click', byttTema);
 ```
-
-`if` sjekker om temaet er mørkt. Da bytter vi til lyst. `else` beskriver det motsatte byttet. `aria-pressed` forteller om valget «Lyst tema» er slått på. Vi gir `addEventListener` navnet `byttTema` uten parenteser, slik at funksjonen kjøres når knappen trykkes.
-
-Temavalget varer til siden lastes på nytt. Du kan senere utvide med lagring, etter leksjonen om [lokal lagring](#/javascript/advanced/js-storage).
 :::
 
-:::step {"id":"state","example":false}
-## 8. Bestem hva kalkulatoren må huske
+:::step {"id":"js-state"}
+## 21. Finn elementene og lag startverdiene
 
-Før du skriver regnelogikken, må du bestemme hvilke opplysninger som skal overleve mellom klikk. Vi bruker disse variablene:
+**Fil: `script.js`.** Legg delen nederst i filen.
 
-```js
-let inntasting = '0';
-let lagretTall = null;
+`querySelector` finner ett element, mens `querySelectorAll` finner en samling knapper. Teksten i parentesen er en CSS-selektor, akkurat som i `style.css`. `'[data-operator]'` finner alle elementer som har attributtet `data-operator`, altså de fire regnetastene.
+
+De fem første linjene bruker `const`, fordi de alltid skal peke på de samme elementene. De seks neste bruker `let`, fordi verdiene endres når du trykker på tastene.
+
+Variablene under husker hva som skjer mellom klikk: `input` er teksten på displayet, `storedNumber` er venstre tall, og `operator` er valgt regneart. `null` betyr at vi ikke har valgt en verdi ennå.
+
+`waitingForNumber` sier om neste siffer skal erstatte displayet. `expressionText` husker forklaringen over tallet, og `hasError` sier om noe gikk galt.
+
+**Kontroller:** Sammenlign navnene etter `#` og `.` med HTML-en din. Knappene kobles til etter at funksjonene er skrevet.
+
+```js append
+const result = document.querySelector('#result');
+const expression = document.querySelector('#expression');
+const message = document.querySelector('#message');
+const buttons = document.querySelectorAll('.keys button');
+const operatorButtons = document.querySelectorAll('[data-operator]');
+
+// Keep text while typing; use numbers when calculating.
+let input = '0';
+let storedNumber = null;
 let operator = null;
-let venterPaTall = false;
-let historikk = '';
-let harFeil = false;
+let waitingForNumber = false;
+let expressionText = '';
+let hasError = false;
 ```
-
-| Variabel | Hva den husker |
-| --- | --- |
-| `inntasting` | Tallet på displayet, lagret som tekst. |
-| `lagretTall` | Venstre tall i en ventende beregning. `null` betyr at vi ikke har et. |
-| `operator` | Regnetegnet vi har valgt, eller `null`. |
-| `venterPaTall` | Om neste siffer skal erstatte displayet. |
-| `historikk` | Forklaringen over tallet, for eksempel `12 +`. |
-| `harFeil` | Om displayet skal vise «Feil». |
-
-Hvorfor er `inntasting` tekst? Når du skriver `1`, deretter `2`, vil du bygge `'12'`. Du vil også kunne vise `'0.'` før neste desimal er skrevet. Et tall alene bevarer ikke denne mellomtilstanden.
-
-Vi bruker punktum internt fordi `Number('1.5')` forstår det. Funksjonen `visTall()` erstatter punktum med komma når teksten vises. `Number('1,5')` ville ikke gitt et gyldig tall.
 :::
 
 :::step {"id":"trace","example":false}
-## 9. Følg et regnestykke gjennom variablene
+## 22. Følg ett regnestykke gjennom variablene
 
-Ta `12 + 7 =`. Tilstanden endres slik:
+For `12 + 7 =` trenger kalkulatoren å huske følgende:
 
-| Etter trykk på | `inntasting` | `lagretTall` | `operator` | `venterPaTall` |
+| Etter tastetrykk | input | storedNumber | operator | waitingForNumber |
 | --- | --- | --- | --- | --- |
 | AC | `'0'` | `null` | `null` | `false` |
 | 1, så 2 | `'12'` | `null` | `null` | `false` |
@@ -213,264 +522,563 @@ Ta `12 + 7 =`. Tilstanden endres slik:
 | 7 | `'7'` | `12` | `'+'` | `false` |
 | = | `'19'` | `null` | `null` | `true` |
 
-Når du trykker `+`, blir `12` liggende på displayet mens kalkulatoren venter. Neste siffer skal derfor erstatte teksten, ellers ville `7` gjort displayet til `127`.
+Vi lagrer inntastingen som tekst, slik at `'1' + '2'` blir `'12'`. Når vi skal regne, gjør vi teksten om med `Number()`.
 
-Etter `=` venter vi også på et nytt tall. Skriver du `4`, starter et nytt regnestykke med `4`. Velger du derimot `×`, skal du kunne regne videre med svaret `19`.
-
-**Sjekk forståelsen:** Hvorfor starter `lagretTall` med `null`, og ikke `0`? Fordi `0` er et gyldig tall i et regnestykke. Vi trenger en egen verdi for «har ikke lagret noe tall ennå».
+**Sjekk forståelsen:** Hvorfor er ikke startverdien til `storedNumber` nulltallet `0`? Fordi `0` er et gyldig tall i et regnestykke. `null` betyr at ingen verdi er lagret.
 :::
 
-:::step {"id":"input","example":false}
-## 10. Skriv sifre og desimaler
+:::step {"id":"js-format"}
+## 23. Vis komma og kjente regnesymboler
 
-`skrivSiffer(siffer)` gjør tre jobber: Den starter på nytt etter en feil, erstatter displayet når vi venter på et nytt tall, og legger ellers til sifferet på slutten.
+**Fil: `script.js`.** Legg delen nederst i filen.
 
-Selve sammenføyningen ser slik ut:
+`formatNumber()` gjør en verdi om til tekst og erstatter punktum med komma. Vi bruker fortsatt punktum inni JavaScript: `Number('1.5')` gir et tall, mens `Number('1,5')` ikke gjør det.
 
-```js
-if (inntasting === '0') {
-  inntasting = siffer;
-} else if (inntasting === '-0') {
-  inntasting = '-' + siffer;
-} else {
-  inntasting = inntasting + siffer;
+`formatOperator()` bruker vanlige `if`/`else`-valg for å vise `×`, `÷` og `−`. Disse funksjonene endrer bare teksten som skal vises. De utfører ingen beregning.
+
+**Prøv lokalt:** Når du har lagret filen og lastet siden på nytt, skriv `formatNumber('1.5')` i nettleserens konsoll. Svaret skal være teksten `'1,5'`.
+
+```js append
+function formatNumber(value) {
+  return String(value).replace('.', ',');
+}
+
+function formatOperator(symbol) {
+  if (symbol === '*') {
+    return '×';
+  } else if (symbol === '/') {
+    return '÷';
+  } else if (symbol === '-') {
+    return '−';
+  } else {
+    return '+';
+  }
 }
 ```
-
-Siden begge verdiene er tekst, gir `'1' + '2'` teksten `'12'`. Særtilfellet `'0'` hindrer at displayet fylles med innledende nuller. `'-0'` gjør at du kan trykke `±` før du skriver et negativt tall.
-
-Vi teller sifrene i to enkle steg:
-
-```js
-let sifre = inntasting.replace('-', '');
-sifre = sifre.replace('.', '');
-```
-
-`replace` lager en tekst der minustegnet eller punktumet er fjernet. Den opprinnelige `inntasting` endres ikke. `sifre.length` forteller hvor mange sifre som er igjen. Ved 12 sifre viser vi en melding og avviser neste siffer. Vi trenger bare å fjerne ett minus og ett punktum, siden inntastingen aldri inneholder flere av disse tegnene.
-
-`skrivDesimal()` legger bare til punktum hvis `inntasting.includes('.')` er usann. Dermed kan brukeren ikke skrive `1.2.3`. Et komma som første tast gir `0,`, og komma etter et ferdig svar starter også et nytt tall.
-
-Svært små eller store svar kan vises på formen `1e-12`, som betyr én billiondel. Slike verdier kan brukes videre i beregninger, men redigeres ikke siffer for siffer: neste siffer eller komma starter et nytt tall.
 :::
 
-:::step {"id":"arithmetic","example":false}
-## 11. Skriv én funksjon for de fire regneartene
+:::step {"id":"js-display"}
+## 24. Vis verdiene på skjermen
 
-Regnefunksjonen trenger bare to tall og et regnetegn:
+**Fil: `script.js`.** Legg denne delen nederst i filen.
 
-```js
-function regnUt(venstre, tegn, hoyre) {
-  if (tegn === '+') {
-    return venstre + hoyre;
-  } else if (tegn === '-') {
-    return venstre - hoyre;
-  } else if (tegn === '*') {
-    return venstre * hoyre;
-  } else if (tegn === '/' && hoyre !== 0) {
-    return venstre / hoyre;
+`updateDisplay()` viser enten `Error` eller den aktuelle inntastingen. Deretter vises teksten over tallet. `textContent` er teksten inni et HTML-element. Når du gir den en ny verdi, endres teksten på siden.
+
+Funksjonen er det eneste stedet som skriver til displayet. De andre funksjonene endrer bare variablene. Hvis displayet viser noe feil, vet du at feilen ligger i en variabel.
+
+Den siste linjen kaller `updateOperatorButtons()`, som du skal skrive i neste steg. Vent derfor med å kjøre `updateDisplay()` til begge funksjonene er på plass.
+
+**Sjekk selv:** Pek på variabelen som styrer om skjermen viser en feil.
+
+```js append
+function updateDisplay() {
+  if (hasError) {
+    result.textContent = 'Error';
+  } else {
+    result.textContent = formatNumber(input);
+  }
+  expression.textContent = expressionText;
+  updateOperatorButtons();
+}
+```
+:::
+
+:::step {"id":"js-active-operator"}
+## 25. Marker valgt regneart
+
+**Fil: `script.js`.** Legg denne delen nederst i filen.
+
+Løkken undersøker én regnetast om gangen. Bare knappen som har samme regnetegn som `operator`, blir markert.
+
+`button.dataset.operator` leser verdien i `data-operator` fra HTML-en, for eksempel `'+'`. `setAttribute()` endrer et attributt. Når `aria-pressed` blir `"true"`, får knappen rammen fra CSS-regelen i steg 19.
+
+**Prøv lokalt:** Skriv `operator = "+"` og deretter `updateDisplay()` i nettleserens konsoll. Plussknappen skal få en ramme. Sett `operator = null` etterpå.
+
+```js append
+function updateOperatorButtons() {
+  for (let index = 0; index < operatorButtons.length; index = index + 1) {
+    const button = operatorButtons[index];
+    if (button.dataset.operator === operator) {
+      button.setAttribute('aria-pressed', 'true');
+    } else {
+      button.setAttribute('aria-pressed', 'false');
+    }
+  }
+}
+```
+:::
+
+:::step {"id":"js-reset"}
+## 26. Lag nullstilling før du regner
+
+**Fil: `script.js`.** Legg delen nederst i filen.
+
+`clearCalculator()` setter alle seks variablene tilbake til start og tømmer meldingsfeltet.
+
+Det er ikke nok å skrive `0` på skjermen. Vi må også glemme det gamle tallet og regnetegnet, ellers kunne neste klikk fortsatt et gammelt regnestykke.
+
+**Kontroller:** Se at variablene får de samme verdiene som i starten av filen. `clearCalculator()` endrer verdiene; `updateDisplay()` viser dem.
+
+```js append
+function clearCalculator() {
+  input = '0';
+  storedNumber = null;
+  operator = null;
+  waitingForNumber = false;
+  expressionText = '';
+  hasError = false;
+  message.textContent = '';
+}
+```
+:::
+
+:::step {"id":"js-prepare-input"}
+## 27. Forbered en ny inntasting
+
+**Fil: `script.js`.** Legg denne delen nederst i filen.
+
+Denne lille funksjonen brukes av både talltaster og desimaltasten. Den rydder før et nytt tegn legges til. Les de tre `if`-setningene én om gangen:
+
+1. Vises det en feil, nullstiller vi alt først.
+2. Venter vi på et nytt tall, starter vi med `'0'`. Det skjer etter en regnetast eller etter `=`. Etter et ferdig svar skal neste siffer starte et nytt tall, ikke legges bak svaret.
+3. Er ingen regneart valgt, var forrige handling `=`. Da fjerner vi det gamle regnestykket over tallet.
+
+**Forutsi:** Hva blir `input` når `waitingForNumber` er `true` og funksjonen kjøres? Svaret er teksten `"0"`.
+
+```js append
+function prepareInput() {
+  if (hasError) {
+    clearCalculator();
+  }
+  if (waitingForNumber) {
+    input = '0';
+    waitingForNumber = false;
+    if (operator === null) {
+      expressionText = '';
+    }
+  }
+}
+```
+:::
+
+:::step {"id":"js-input"}
+## 28. Legg til ett siffer
+
+**Fil: `script.js`.** Legg denne delen nederst i filen.
+
+Først kaller vi `prepareInput()` fra forrige steg. Den rydder hvis vi starter på et nytt tall. Deretter legger vi til sifferet.
+
+Sifrene er tekst, så `+` setter dem sammen: `'1' + '2'` blir `'12'`. Særtilfellet `'0'` hindrer innledende nuller, slik at `0` og så `5` blir `5`, ikke `05`. `'-0'` er et negativt tall uten sifre ennå. Det lager du med `±` i steg 35.
+
+**Prøv lokalt:** Kjør `enterDigit("1")`, så `enterDigit("2")` og `updateDisplay()`. Du skal se `12`. Forklar hvorfor teksten settes sammen i siste `else`.
+
+```js append
+function enterDigit(digit) {
+  prepareInput();
+  if (input === '0') {
+    input = digit;
+  } else if (input === '-0') {
+    input = '-' + digit;
+  } else {
+    input = input + digit;
+  }
+}
+```
+:::
+
+:::step {"id":"js-decimal"}
+## 29. Tillat bare ett desimaltegn
+
+**Fil: `script.js`.** Legg denne delen nederst i filen.
+
+Denne funksjonen bruker samme `prepareInput()` som talltastene. `includes('.')` gir `true` hvis teksten allerede har et punktum. Utropstegnet `!` betyr «ikke», så `!input.includes('.')` leses som «hvis teksten ikke har punktum». Punktum legges bare til hvis det ikke finnes fra før.
+
+Inni JavaScript lagrer vi punktum, selv om knappen viser komma. `formatNumber()` gjør punktumet om til komma når tallet vises.
+
+**Prøv lokalt:** Kjør `clearCalculator()`, `enterDecimal()` to ganger, `enterDigit("5")` og `updateDisplay()`. Displayet skal vise `0,5`, med bare ett desimaltegn.
+
+```js append
+function enterDecimal() {
+  prepareInput();
+  if (!input.includes('.')) {
+    input = input + '.';
+  }
+}
+```
+:::
+
+:::step {"id":"js-arithmetic"}
+## 30. Regn med to tall og ett regnetegn
+
+**Fil: `script.js`.** Legg delen nederst i filen.
+
+`calculate()` tar imot venstre tall, regnetegnet og høyre tall. Hvert valg returnerer én beregning. Her er tallene ekte tall, ikke tekst, så `+` legger dem sammen: `12 + 7` blir `19`.
+
+Funksjonen bruker ingen av variablene øverst i filen. Den får alt den trenger gjennom parameterne. Derfor kan du teste den alene i konsollen.
+
+`&&` betyr at begge betingelsene må stemme: Ved divisjon må regnetegnet være `/`, og høyre tall må være forskjellig fra null. Et ugyldig tilfelle returnerer `NaN`, som betyr «Not a Number».
+
+**Prøv lokalt:** `calculate(12, '+', 7)` skal gi `19`. `calculate(8, '/', 0)` skal gi `NaN`. Funksjonen skriver ikke svaret til displayet.
+
+```js append
+function calculate(leftNumber, symbol, rightNumber) {
+  if (symbol === '+') {
+    return leftNumber + rightNumber;
+  } else if (symbol === '-') {
+    return leftNumber - rightNumber;
+  } else if (symbol === '*') {
+    return leftNumber * rightNumber;
+  } else if (symbol === '/' && rightNumber !== 0) {
+    return leftNumber / rightNumber;
   } else {
     return NaN;
   }
 }
 ```
-
-`return` sender svaret tilbake til den som kalte funksjonen. `&&` betyr at begge betingelsene må være sanne: Tegnet må være divisjon, og tallet til høyre må være forskjellig fra null.
-
-Et ugyldig tilfelle gir `NaN`, som betyr «Not a Number». Vi kontrollerer resultatet før vi viser det. Utregningen bruker vanlige operatorer direkte. Vi trenger ikke `eval()` eller kode som tolker brukerens tekst som et JavaScript-program.
-
-**Prøv i nettleserens konsoll på din lokale side:** `regnUt(12, '+', 7)` skal gi `19`. `regnUt(8, '/', 0)` skal gi `NaN`. I kursets isolerte forhåndsvisning trenger du ikke bruke konsollen; test med tastene i stedet.
 :::
 
-:::step {"id":"operations","example":false}
-## 12. Koble regnetegn og likhetstegn til tilstanden
+:::step {"id":"js-save"}
+## 31. Kontroller og lagre et beregnet svar
 
-`velgOperator(nesteOperator)` leser displayet med `Number(inntasting)`. Hvis vi allerede har en regneart og har skrevet et nytt tall, regner vi ut mellomresultatet først. Deretter lagrer vi tallet, velger neste regneart og setter `venterPaTall` til `true`.
+**Fil: `script.js`.** Legg delen nederst i filen.
 
-Det gir to nyttige egenskaper:
+`Number.isFinite()` godtar bare vanlige tall. Den sier nei til `NaN` fra divisjon med null og til `Infinity`, som betyr et tall som er for stort. Ved feil nullstiller vi, setter `hasError` og skriver en forklaring. Rekkefølgen er viktig: `clearCalculator()` tømmer meldingsfeltet, så meldingen må skrives etterpå.
 
-- `8 + × 2 =` gir `16`. Siden vi fortsatt venter på et tall når `×` trykkes, bytter vi bare regneart.
-- `8 + 2 × 3 =` gir `30`. Trykket på `×` regner først ut `8 + 2`, før kalkulatoren venter på `3`.
+Linjene med `rounded`, `cleanNumber` og `input` gjør én ting hver:
 
-`beregn()` skal bare regne når vi har både en regneart og et nytt tall. Derfor starter funksjonen med:
+1. `toPrecision(12)` avrunder til 12 sifre og gir tekst, for eksempel `'0.300000000000'`.
+2. `Number()` gjør teksten om til tallet `0.3`. De ekstra nullene forsvinner.
+3. `String()` lagrer tallet som tekst i `input`, slik at det kan vises og redigeres.
 
-```js
-if (harFeil || operator === null || venterPaTall) {
-  return;
+Datamaskiner kan ikke lagre alle desimaltall helt nøyaktig. Uten avrunding blir `0.1 + 0.2` til `0,30000000000000004`.
+
+Vi bruker 12 gjeldende sifre. Det gir ikke eksakt desimalregning. `true` betyr at svaret ble lagret; `false` betyr at noe gikk galt.
+
+**Prøv lokalt:** Kjør `storeResult(0.1 + 0.2)`, så `updateDisplay()`. Du skal se `0,3`.
+
+```js append
+function storeResult(number) {
+  if (!Number.isFinite(number)) {
+    clearCalculator();
+    hasError = true;
+    message.textContent = 'Cannot divide by zero or display this number. Enter a new number.';
+    return false;
+  }
+  // Round floating-point noise, such as 0.30000000000000004.
+  const rounded = number.toPrecision(12);
+  const cleanNumber = Number(rounded);
+  input = String(cleanNumber);
+  return true;
 }
 ```
+:::
 
-`||` betyr «eller». Treffer én av betingelsene, avslutter funksjonen. `8 + =` gjør dermed ingenting mens vi venter på det andre tallet.
+:::step {"id":"js-operator"}
+## 32. Husk tallet når en regneart velges
 
-Selve utregningen er delt i små steg:
+**Fil: `script.js`.** Legg delen nederst i filen.
 
-```js
-const svar = regnUt(lagretTall, operator, hoyre);
-const erGyldig = lagreResultat(svar);
-if (!erGyldig) {
-  return;
+Først gjør vi inntastingen om til et tall. Har vi allerede to tall og en regneart, regner vi ut mellomresultatet. `operator !== null` betyr at en regneart er valgt. `!waitingForNumber` betyr at høyre tall er skrevet.
+
+Deretter lagrer vi tallet, velger neste regneart og venter på et nytt tall. `expressionText` får teksten som skal stå over displayet.
+
+Legg merke til at vi skriver `Number(input)` en gang til i stedet for å bruke `number`. Har vi regnet ut et mellomresultat, har `storeResult()` lagt svaret i `input`. Det er svaret som skal huskes, ikke det siste tallet du skrev.
+
+**Følg valgene:** I `8 + × 2` bytter vi bare fra pluss til gange. I `8 + 2 × 3` regner vi først ut `8 + 2`. Det er derfor denne kalkulatoren regner fortløpende.
+
+```js append
+function chooseOperator(nextOperator) {
+  if (hasError) {
+    return;
+  }
+  const number = Number(input);
+  if (operator !== null && !waitingForNumber) {
+    const answer = calculate(storedNumber, operator, number);
+    const isValid = storeResult(answer);
+    if (!isValid) {
+      return;
+    }
+  }
+  storedNumber = Number(input);
+  operator = nextOperator;
+  waitingForNumber = true;
+  expressionText = formatNumber(input) + ' ' + formatOperator(operator);
 }
 ```
-
-Først regner vi ut. Deretter kontrollerer og lagrer vi svaret. `lagreResultat()` returnerer `true` når tallet kan brukes og `false` ved feil. `!erGyldig` betyr «svaret er ikke gyldig». Da stopper vi før vi oppdaterer resten av regnestykket.
-
-Ved et gyldig regnestykke bygger vi historikkteksten, regner ut og fjerner den ventende regnearten. `venterPaTall = true` gjør oss klare for neste regnestykke. `oppdaterDisplay()` oppdaterer både teksten og `aria-pressed` på regnetastene, slik at valgt regneart blir synlig.
 :::
 
-:::step {"id":"editing","example":false}
-## 13. Legg til AC, sletting, fortegn og prosent
+:::step {"id":"js-equals"}
+## 33. Gjør regnestykket ferdig med likhetstegnet
 
-Disse handlingene trenger egne regler, selv om knappene er små.
+**Fil: `script.js`.** Legg delen nederst i filen.
 
-**AC** kaller `nullstill()`, som setter alle seks variablene tilbake til start og tømmer meldingsfeltet. Å bare skrive `0` på displayet ville latt et gammelt regnestykke bli liggende i minnet.
+Den første betingelsen stopper oss hvis vi har en feil, mangler regneart eller fortsatt venter på høyre tall. `||` betyr «eller».
 
-**Slett** bruker `inntasting.slice(0, -1)` for å fjerne siste tegn. En tom tekst eller et enslig minus blir erstattet med `'0'`. Vi sletter bare i pågående inntasting. Et ferdig svar eller tallet som vises mens vi venter på neste operand, blir stående. Etter en feil nullstiller slettetasten.
+Deretter bygger vi historikkteksten, regner ut og kontrollerer svaret. `!isValid` betyr at kontrollen ikke lyktes. Da stopper vi før vi lagrer mer.
 
-**±** fjerner et innledende minus hvis det finnes, og legger til minus ellers. Når en regneart venter på neste tall, starter knappen med `'-0'`. Du kan dermed trykke `8 × ± 2 =` og få `−16`. Fortegnsknappen er også måten du skriver negative tall på; minustasten velger regnearten subtraksjon.
+Teksten `text` må lages før `storeResult()`. Når `storeResult()` har kjørt, inneholder `input` svaret, og ikke lenger det høyre tallet.
 
-**%** deler det aktuelle tallet på `100`. `25 %` gir `0,25`. Dette er en enkel, tydelig regel, og ingen automatisk rabattberegning. Vil du finne 20 prosent av 200, trykker du `200 × 20 % =` og får `40`. For en rabatt på 20 prosent regner du deretter `200 − 40`.
+Et gyldig svar avslutter regnestykket. Neste siffer starter på nytt, mens en regnetast kan bruke svaret videre. Et ekstra trykk på `=` gjør ingenting.
 
-Prosentknappen venter til du har skrevet det andre tallet dersom en regneart allerede er valgt. Da endrer ikke `200 × %` det lagrede tallet ved et uhell.
-:::
+**Prøv lokalt:** Kjør `clearCalculator()`, `enterDigit('8')`, `chooseOperator('+')`, `enterDigit('2')`, `calculateResult()` og `updateDisplay()`. Du skal se `10`.
 
-:::step {"id":"errors","example":false}
-## 14. Håndter feil og avrunding
-
-`lagreResultat(tall)` kontrollerer alle beregnede svar med `Number.isFinite(tall)`. Den godtar bare endelige tall, og avviser både `NaN` og uendelig. Ved feil nullstiller vi regnetilstanden, viser «Feil» i displayet og skriver en forklaring i meldingsfeltet. Brukeren kan starte på nytt med et siffer eller AC.
-
-JavaScript bruker binære flyttall. Derfor gir `0.1 + 0.2` vanligvis `0.30000000000000004`. For dette øvingsprosjektet runder vi til 12 gjeldende sifre:
-
-```js
-const avrundet = tall.toPrecision(12);
-const tallUtenEkstraNuller = Number(avrundet);
-inntasting = String(tallUtenEkstraNuller);
-```
-
-Les én linje om gangen: `toPrecision(12)` gir en tekst med 12 gjeldende sifre. `Number(...)` gjør teksten til et tall uten de overflødige nullene. `String(...)` gjør tallet til tekst igjen, klar for displayet. Dermed vises eksempelet som `0,3`.
-
-Dette er en avrundingsregel for en vanlig øvingskalkulator. Den gir ikke eksakt desimalregning, og svært små tall kan avrundes bort når de legges til et mye større tall.
-
-**Kontroller:** `9 ÷ 0 =` skal gi en forståelig feil. Skriver du deretter `5 + 2 =`, skal svaret bli `7` uten at den gamle divisjonen følger med.
-:::
-
-:::step {"id":"events","example":false}
-## 15. Registrer klikk og legg til tastatur
-
-`querySelectorAll('.taster button')` finner alle kalkulatortastene. Vi legger en klikklytter på hver av dem med en vanlig `for`-løkke:
-
-```js
-for (let i = 0; i < knapper.length; i = i + 1) {
-  knapper[i].addEventListener('click', handterKlikk);
+```js append
+function calculateResult() {
+  // Wait until both numbers and an operator have been entered.
+  if (hasError || operator === null || waitingForNumber) {
+    return;
+  }
+  const rightNumber = Number(input);
+  const text = formatNumber(storedNumber) + ' ' + formatOperator(operator) + ' ' + formatNumber(input) + ' =';
+  const answer = calculate(storedNumber, operator, rightNumber);
+  const isValid = storeResult(answer);
+  if (!isValid) {
+    return;
+  }
+  expressionText = text;
+  storedNumber = null;
+  operator = null;
+  waitingForNumber = true;
 }
 ```
+:::
 
-`i` starter på null, som er plassen til den første knappen. `knapper.length` er antallet knapper, og `i = i + 1` flytter oss til den neste. Alle knappene bruker samme navngitte funksjon, `handterKlikk`.
+:::step {"id":"js-delete"}
+## 34. Slett siste tegn i inntastingen
 
-Nettleseren sender et hendelsesobjekt til funksjonen. Vi kaller det `event`. `event.currentTarget` er knappen som lytteren er festet til. Vi leser oppgaven fra `data-`attributtene:
+**Fil: `script.js`.** Legg delen nederst i filen.
 
-```js
-function handterKlikk(event) {
-  // currentTarget er knappen som denne lytteren er festet til.
-  const knapp = event.currentTarget;
-  if (knapp.dataset.tall !== undefined) {
-    handterHandling('tall', knapp.dataset.tall);
-  } else if (knapp.dataset.operator !== undefined) {
-    handterHandling('operator', knapp.dataset.operator);
-  } else {
-    handterHandling(knapp.dataset.handling);
+`slice(0, -1)` lager teksten uten det siste tegnet. En tom tekst eller et enslig minus blir erstattet med `'0'`.
+
+Vi redigerer bare en pågående inntasting. Et ferdig svar blir stående. Etter en feil lar slettetasten nullstille kalkulatoren.
+
+**Prøv lokalt:** Start med `clearCalculator()`, skriv tre sifre med `enterDigit()`, og kjør `deleteDigit()` og `updateDisplay()`. Bare to sifre skal stå igjen.
+
+```js append
+function deleteDigit() {
+  if (hasError) {
+    clearCalculator();
+    return;
+  }
+  // Only edit a number while it is being entered.
+  if (waitingForNumber) {
+    return;
+  }
+  input = input.slice(0, -1);
+  if (input === '' || input === '-') {
+    input = '0';
   }
 }
 ```
-
-`undefined` betyr her at attributtet mangler. En talltast har `data-tall`, en regnetast har `data-operator`, og de øvrige tastene har `data-handling`.
-
-`handterHandling()` bruker `if`/`else` for å velge riktig funksjon og kaller `oppdaterDisplay()` til slutt. Da trenger ikke alle hjelpefunksjonene egne regler for å skrive til siden. Displayet følger alltid verdiene i variablene.
-
-**Stopp og test:** Klikk deg gjennom `12 + 7 =`, sletting og AC før du går videre. Følg flyten fra `handterKlikk()` til `handterHandling()`, videre til regnefunksjonen og til slutt `oppdaterDisplay()`.
-
-### Valgfritt tillegg: egne tastatursnarveier
-
-Kalkulatoren fungerer med mus, og knappene kan allerede brukes med Tab og Enter. Du kan derfor vente med funksjonen `handterTastatur()` og linjen `document.addEventListener('keydown', handterTastatur);` til resten virker.
-
-Tastaturlytteren oversetter tastene til de samme handlingene:
-
-| Tast | Handling |
-| --- | --- |
-| `0–9` | Skriv siffer. |
-| `+`, `-`, `*`, `/` | Velg regneart. |
-| `,` eller `.` | Skriv desimalkomma. |
-| `Enter` eller `=` | Beregn. |
-| `Backspace` | Slett siste tegn i inntastingen. |
-| `Escape` eller `Delete` | Nullstill. |
-| `%` | Del det aktuelle tallet på 100. |
-
-`event.key` forteller hvilken tast som ble trykket. Vi bruker `includes()` til å se om ett enkelt tegn finnes i teksten `'0123456789'`. Deretter sjekker vi regnetegn og andre taster med `if`/`else`, på samme måte som for klikk.
-
-`event.preventDefault()` brukes bare når vi har gjenkjent en kalkulatortast. Den hindrer at nettleseren samtidig utfører sin vanlige handling for tasten. Snarveier med Ctrl, Cmd og Alt får passere. Skriving i tekstfelt ignoreres også. `event.isComposing` betyr at nettleseren holder på å sette sammen tekst med en inndatametode; slike tastetrykk lar vi også passere.
-
-Når en knapp har fokus, lar vi Enter aktivere akkurat den knappen på vanlig måte. Dette hindrer at ett Enter-trykk både aktiverer knappen og regner ut. Klikk på displayet hvis du vil bruke Enter som likhetstegn etter å ha klikket på talltastene. Tab og mellomrom virker som normalt.
 :::
 
-:::step {"id":"javascript","caption":"Den komplette JavaScript-filen samler inntasting, regning og visning."}
-## 16. Sett sammen JavaScript-filen
+:::step {"id":"js-sign"}
+## 35. Bytt mellom positivt og negativt tall
 
-Nå kan du kopiere hele JavaScript-filen fra kodepanelet til `script.js`. Les den ovenfra og ned:
+**Fil: `script.js`.** Legg delen nederst i filen.
 
-1. `querySelector` finner HTML-elementene, og variablene får startverdier.
-2. Hjelpefunksjonene styrer visning, inntasting, regning og redigering.
-3. `handterHandling()` kobler et handlingsnavn til riktig funksjon.
-4. Hendelseslytterne oversetter klikk, tastetrykk og temavalg til handlinger.
-5. Det siste kallet til `oppdaterDisplay()` viser starttilstanden.
+`startsWith('-')` undersøker om teksten begynner med minus. Gjør den det, fjerner vi tegnet med `slice(1)`. Ellers legger vi til et minus.
 
-Skriv gjerne én funksjon om gangen fra den komplette filen. Hold navnene like dem som brukes i HTML og resten av skriptet. Det er først når både funksjonene og klikklytterne er på plass at talltastene virker. Du kan vente med de to delene som er kommentert «Valgfritt tillegg»: tastatursnarveier og temabytte. De øvrige knappene virker uten dem.
+Funksjonen har tre deler:
 
-Funksjonene er definert før hendelsene trenger dem. De kjører først når noen kaller dem. En funksjon som `regnUt()` regner med verdier og returnerer svaret; `oppdaterDisplay()` er funksjonen som skriver regnetilstanden til HTML.
+1. Venter en regneart på høyre tall, starter vi med `'-0'`. Da kan brukeren trykke `8 × ± 2 =` og få `-16`.
+2. Står det et ferdig svar, fjerner vi regnestykket over det. Svaret blir et nytt tall du kan endre.
+3. Ellers legger vi til eller fjerner minus foran teksten.
 
-**Hvis noe ikke virker:** Kontroller at `script.js` ligger ved siden av HTML-filen, og at `defer` står på skripttaggen. Se etter skrivefeil i `id`, klasser og `data-`attributter. En feil som sier at noe er `null`, betyr ofte at `querySelector` ikke fant elementet du ba om. Åpne nettleserens konsoll for å se feilmeldinger.
+Den siste linjen setter `waitingForNumber` til `false`. Da kan du skrive videre på tallet.
 
-:::example js
+**Kontroller:** Minustasten velger subtraksjon. Det er `±` som endrer fortegnet på tallet.
+
+```js append
+function changeSign() {
+  if (hasError) {
+    return;
+  }
+  if (waitingForNumber && operator !== null) {
+    input = '-0';
+    waitingForNumber = false;
+    return;
+  }
+  if (waitingForNumber) {
+    expressionText = '';
+  }
+  if (input.startsWith('-')) {
+    input = input.slice(1);
+  } else {
+    input = '-' + input;
+  }
+  waitingForNumber = false;
+}
+```
+:::
+
+:::step {"id":"js-percent"}
+## 36. Del det aktuelle tallet på hundre
+
+**Fil: `script.js`.** Legg delen nederst i filen.
+
+Her bruker vi bare én prosentregel: det aktuelle tallet deles på `100`.
+
+Vi bruker den samme funksjonen for å kontrollere og lagre svaret. Når en regneart venter på et nytt tall, gjør prosentknappen ingenting før tallet er skrevet.
+
+Parentesen i den første `if`-setningen samler to betingelser til én: «en regneart venter på et nytt tall». `||` betyr «eller», så funksjonen stopper ved en feil eller når høyre tall mangler.
+
+**Eksempel:** `200 × 20 % =` skal gi `40`. `%` gjør `20` om til `0.2`, og `=` regner ut `200 × 0.2`. Kalkulatoren regner ikke automatisk ut en rabatt ved å trykke pluss eller minus og prosent.
+
+```js append
+function percent() {
+  if (hasError || (waitingForNumber && operator !== null)) {
+    return;
+  }
+  const number = Number(input);
+  const answer = number / 100;
+  const isValid = storeResult(answer);
+  if (isValid) {
+    if (operator === null) {
+      expressionText = '';
+    }
+    waitingForNumber = false;
+  }
+}
+```
+:::
+
+:::step {"id":"js-controls"}
+## 37. Velg handling for kontrolltastene
+
+**Fil: `script.js`.** Legg denne delen nederst i filen.
+
+Kontrolltastene sender navn som `decimal`, `clear` og `backspace`. Hvert navn fører til en funksjon du allerede har skrevet.
+
+**Sjekk selv:** Hvilken funksjon vil kjøre for `backspace`? Finn den aktuelle grenen før du går videre.
+
+```js append
+function handleControl(action) {
+  if (action === 'decimal') {
+    enterDecimal();
+  } else if (action === 'calculate') {
+    calculateResult();
+  } else if (action === 'clear') {
+    clearCalculator();
+  } else if (action === 'backspace') {
+    deleteDigit();
+  } else if (action === 'sign') {
+    changeSign();
+  } else if (action === 'percent') {
+    percent();
+  }
+}
+```
+:::
+
+:::step {"id":"js-route"}
+## 38. La alle handlinger oppdatere skjermen
+
+**Fil: `script.js`.** Legg denne delen nederst i filen.
+
+Talltaster og regnetaster trenger en verdi i tillegg til handlingsnavnet, for eksempel `'7'` eller `'+'`. De andre knappene sendes videre til `handleControl()`. De trenger ingen verdi, så `value` er da `undefined`.
+
+Til slutt kjøres `updateDisplay()`. Derfor trenger ikke hver regnefunksjon egen kode som endrer HTML-en.
+
+**Sjekk selv:** Følg kallet `handleAction("digit", "7")`. Hvilken funksjon kjøres først, og hvilken kjøres til slutt?
+
+```js append
+function handleAction(action, value) {
+  if (action === 'digit') {
+    enterDigit(value);
+  } else if (action === 'operator') {
+    chooseOperator(value);
+  } else {
+    handleControl(action);
+  }
+  updateDisplay();
+}
+```
+:::
+
+:::step {"id":"js-click"}
+## 39. Les oppgaven fra knappen som ble trykket
+
+**Fil: `script.js`.** Legg denne delen nederst i filen.
+
+Nettleseren gir funksjonen et `event`-objekt når knappen trykkes. Det inneholder informasjon om klikket. `event.currentTarget` er knappen som lytteren er festet til. `dataset.digit` leser `data-digit`, og `dataset.action` leser `data-action`.
+
+`undefined` betyr her at attributtet mangler. Vi undersøker først talltastene, så regnetastene og til slutt kontrolltastene.
+
+**Sjekk selv:** Finn hvilke HTML-attributter som brukes på knappen med teksten `7`. Knappene blir aktive når du legger til løkken i neste steg.
+
+```js append
+function handleClick(event) {
+  // currentTarget is the button that owns this listener.
+  const button = event.currentTarget;
+  if (button.dataset.digit !== undefined) {
+    handleAction('digit', button.dataset.digit);
+  } else if (button.dataset.operator !== undefined) {
+    handleAction('operator', button.dataset.operator);
+  } else {
+    handleAction(button.dataset.action);
+  }
+}
+```
+:::
+
+:::step {"id":"js-connect-buttons"}
+## 40. Koble alle knappene til klikkfunksjonen
+
+**Fil: `script.js`.** Legg denne delen nederst i filen.
+
+Nå registrerer du samme funksjon på hver knapp. Telleren starter på null, og `index = index + 1` går videre til neste knapp.
+
+Vi skriver `handleClick` uten parenteser. Nettleseren skal vente med å kalle funksjonen til knappen trykkes.
+
+**Kontroller i Resultat:** Prøv `12 + 7 =`, AC og sletting. Alle knappene skal nå virke. Nå er JavaScript-en ferdig. Velg én knapp og forklar veien fra HTML-attributtet til regnefunksjonen.
+
+```js append
+for (let index = 0; index < buttons.length; index = index + 1) {
+  buttons[index].addEventListener('click', handleClick);
+}
+```
 :::
 
 :::step {"id":"test","example":false}
-## 17. Test mer enn ett riktig svar
+## 41. Test det ferdige prosjektet
 
-Trykk AC før hver rad. Test først ved å klikke, og deretter med tastaturet der det passer.
+Du har nå lagt til alle delene. Åpne **Resultat** i forrige steg. Det bruker koden fra arbeidsstegene, ikke en annen ferdig versjon.
+
+Trykk AC før hver rad:
 
 | Prøv dette | Forventet resultat |
 | --- | --- |
 | `12 + 7 =` | `19` |
-| `9 − 12 =` | `−3` |
+| `9 − 12 =` | `-3` |
 | `6 × 7 =` | `42` |
 | `8 ÷ 2 =` | `4` |
 | `0,1 + 0,2 =` | `0,3` |
-| `, 5 + , 5 =` | `1` |
 | `1 , , 2` | `1,2`, bare ett komma |
-| `0 0 5` | `5`, uten innledende nuller |
+| `0 0 5` | `5` |
 | `1 2 3`, så slett | `12` |
-| `8 + × 2 =` | `16`, siste regneart gjelder |
-| `2 + 3 × 4 =` | `20`, fortløpende regning |
-| `8 × ± 2 =` | `−16` |
+| `8 + × 2 =` | `16` |
+| `2 + 3 × 4 =` | `20` |
+| `8 × ± 2 =` | `-16` |
 | `200 × 20 % =` | `40` |
-| `9 ÷ 0 =` | «Feil» og en forklaring |
+| `9 ÷ 0 =` | `Error` og en forklaring |
 | Skriv `5` etter feilen | Ny inntasting med `5` |
-| `2 + 3 =`, så `4` | `4`, starten på et nytt regnestykke |
-| `2 + 3 = × 4 =` | `20`, regner videre med svaret |
+| `2 + 3 = × 4 =` | `20` |
 
-Test også at AC fjerner en ventende regneart, at et ekstra trykk på `=` ikke gjør noe, og at det trettende sifferet avvises med en melding.
-
-Gå gjennom alle knappene med Tab. Fokusrammen skal alltid være synlig, og Enter eller mellomrom skal aktivere den fokuserte knappen én gang. Bytt tema og gjenta. Test på en mobil eller med et nettleservindu på 320 piksler: Display, meldinger og taster skal holde seg innenfor kortet.
+Test at AC fjerner en ventende regneart, og at et ekstra trykk på `=` ikke gjør noe. Gå gjennom knappene med Tab og kontroller fokusrammen. Gjør nettleservinduet 320 piksler bredt og se at alt får plass.
 :::
 
 :::step {"id":"extend","example":false}
-## 18. Bygg videre på kalkulatoren
+## 42. Prøv én liten utvidelse
 
 Start med en endring du kan kontrollere:
 
-- **Personlig design:** Endre CSS-variablene og avrundingen på knappene. Kontroller kontrast og fokus i begge temaene.
-- **Regnehistorikk:** Legg ferdige regnestykker i et array og vis de fem siste i en liste. Bruk `textContent` når du viser teksten.
-- **Flere regnearter:** Legg til kvadratrot som en egen handling. Bestem på forhånd hva som skal skje med negative tall.
-- **Gjenta med likhetstegnet:** Lagre siste regneart og høyre tall separat, slik at `2 + 3 = =` kan gi `8`. Utvid testtabellen med den nye regelen.
+- Endre en farge i CSS-variablene. Se at teksten fortsatt er lett å lese.
+- Endre avrundingen på knappene. Behold fokusrammen.
+- Legg til kvadratrot som en egen handling. Bestem først hva som skal skje med negative tall.
+- Lagre ferdige regnestykker i et array, og vis de fem siste med `textContent`.
 
-Parenteser og vanlig matematisk regnerekkefølge krever en annen modell. Da må du lagre hele uttrykket og tolke tall, regnetegn og parenteser i riktig rekkefølge. Det er et eget videreprosjekt.
+Parenteser og vanlig matematisk regnerekkefølge er et eget videreprosjekt. Det krever at du lagrer og tolker hele uttrykket.
 
-Du har nå laget hele flyten fra et knappetrykk til et ferdig svar: HTML gir kontrollene navn og struktur, CSS gjør dem tydelige å bruke, og JavaScript holder rede på beregningen mellom hvert trykk.
+Bruk **Prøv selv i kodeverkstedet** nederst i leksjonen hvis du vil åpne hele den ferdige koden samlet. Du har bygget den samme flyten steg for steg: knappetrykk, handling, beregning og visning.
 :::

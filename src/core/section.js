@@ -1,5 +1,5 @@
 import { el, announce, setPageTitle, setupDialog } from './dom.js';
-import { getFile, getExample, parseSteps, markExamples, stepCode, EXAMPLE_TOKEN } from './content.js';
+import { getFile, getExample, parseSteps, markExamples, stepCode, resolveStepCode, EXAMPLE_TOKEN } from './content.js';
 import { markdownFragment } from './markdown.js';
 import { routePath } from './router.js';
 import { createReading } from './reading.js';
@@ -56,16 +56,18 @@ export async function renderSection(main, section, { entries, signal, next, spee
   const navButton = el('button', { type: 'button', class: 'nav-trigger', 'aria-haspopup': 'dialog', onclick: () => { fillNav(); navControl.open(navButton); } },
     el('span', { 'aria-hidden': 'true' }, '☰'), el('span', { class: 'crumb-label' }, 'Alle leksjoner'), crumb);
 
-  async function openWorkshop(item, opener) {
-    if (workshop?.item === item) { item.workshopHost.scrollIntoView({ block: 'start' }); return; }
+  async function openWorkshop(item, opener, options = {}) {
+    const baseId = options.id || item.lesson.id;
+    const workshopId = item.lesson.codeVersion ? `${baseId}:${item.lesson.codeVersion}` : baseId;
+    if (workshop?.id === workshopId) { item.workshopHost.scrollIntoView({ block: 'start' }); return; }
     closeWorkshop();
-    const state = workshop = { item, opener, playground: null };
+    const state = workshop = { item, opener, id: workshopId, playground: null };
     const host = item.workshopHost;
     host.hidden = false; host.textContent = 'Åpner kodeverksted …';
     try {
       const { mountPlayground } = await import('./playground.js');
       if (signal.aborted || workshop !== state) return;
-      const playground = await mountPlayground(host, { id: item.lesson.id, files: item.files, title: item.lesson.title, signal, primary, onClose: () => closeWorkshop(true) });
+      const playground = await mountPlayground(host, { id: workshopId, files: options.files || item.files, title: item.lesson.title, signal, primary: options.primary || primary, onClose: () => closeWorkshop(true) });
       if (workshop !== state) { playground.destroy(); return; }
       state.playground = playground;
       if (!signal.aborted) host.scrollIntoView({ block: 'start' });
@@ -94,9 +96,13 @@ export async function renderSection(main, section, { entries, signal, next, spee
       el('p', { class: 'meta-row' }, el('span', {}, `${lesson.minutes || 5} min + egen øving`), el('span', {}, 'Les · se · prøv')));
     const node = el('article', { class: 'lesson', id: `lesson-${track.id}-${lesson.id}`, 'data-lesson': lesson.id, 'aria-labelledby': titleId }, header);
     let visuals = 0;
+    let builtFiles = { html: '', css: '', js: '' };
     item.steps.forEach((step, i) => {
       const text = el('div', { class: 'step-text' }, el('span', { class: 'step-label' }, `Steg ${pad(i + 1)} / ${pad(item.steps.length)}`));
-      const { markdown, files: own } = stepCode(step.markdown);
+      const own = stepCode(step.markdown).files;
+      const resolved = resolveStepCode(step.markdown, lesson.progressive && !step.complete ? builtFiles : item.files);
+      const { markdown, files } = resolved;
+      if (lesson.progressive && !step.complete) builtFiles = files;
       const fragment = markdownFragment(markExamples(markdown), entries);
       demoteHeadings(fragment);
       // Hvert steg har tekst i én kolonne og koden i den andre, med resultatet én fane unna.
@@ -111,9 +117,11 @@ export async function renderSection(main, section, { entries, signal, next, spee
       let visual = null;
       if (step.example !== false) {
         const changed = Object.keys(own).length > 0;
-        const label = changed ? 'Kode og resultat i dette steget' : 'Kode og resultat';
+        const label = step.previewOnly ? 'Resultat' : Object.keys(resolved.additions).length ? 'Legg til denne koden' : changed ? 'Kode og resultat i dette steget' : 'Kode og resultat';
         const extra = extraLabels[item.lesson.visualization] ? { label: extraLabels[item.lesson.visualization], mount: item.mountVisual } : null;
-        const example = mountExample({ files: { ...item.files, ...own }, original: changed ? item.files : null, primary: languages[0] || primary, step, mountResult, extra, onWorkshop: opener => openWorkshop(item, opener) });
+        const example = mountExample({ files, displayFiles: step.previewOnly ? {} : lesson.progressive ? resolved.displayFiles : files,
+          original: changed && !lesson.progressive ? item.files : null, primary: languages[0] || primary, step, mountResult, extra,
+          onWorkshop: opener => openWorkshop(item, opener, lesson.progressive && !step.complete ? { files, id: `${lesson.id}:${step.id}`, primary: languages[0] || primary } : {}) });
         examples.push(example);
         visual = el('figure', { class: 'step-visual no-speech', 'aria-label': label },
           el('p', { class: 'visual-label', 'aria-hidden': 'true' }, label), example.element);
