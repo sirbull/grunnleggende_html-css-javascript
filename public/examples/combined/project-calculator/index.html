@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Min kalkulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="verksted" data-tema="mork">
+    <header class="topptekst">
+      <p class="etikett">HTML · CSS · JavaScript</p>
+      <div class="tittellinje">
+        <h1>Min kalkulator</h1>
+        <button class="temaknapp" type="button" aria-pressed="false">Lyst tema</button>
+      </div>
+      <p>Små taster. Mange muligheter.</p>
+    </header>
+
+    <section class="kalkulator" aria-label="Kalkulator">
+      <div class="display">
+        <p id="regnestykke"></p>
+        <output id="resultat" aria-label="Resultat" aria-live="polite" aria-atomic="true">0</output>
+      </div>
+      <p id="melding" class="melding" role="status"></p>
+
+      <div class="taster" role="group" aria-label="Kalkulatortaster">
+        <button type="button" class="slett" data-handling="nullstill" aria-label="Nullstill">AC</button>
+        <button type="button" data-handling="fortegn" aria-label="Bytt fortegn">±</button>
+        <button type="button" data-handling="prosent" aria-label="Prosent">%</button>
+        <button type="button" class="operator" data-operator="/" aria-label="Delt på" aria-pressed="false">÷</button>
+
+        <button type="button" data-tall="7">7</button>
+        <button type="button" data-tall="8">8</button>
+        <button type="button" data-tall="9">9</button>
+        <button type="button" class="operator" data-operator="*" aria-label="Ganger" aria-pressed="false">×</button>
+
+        <button type="button" data-tall="4">4</button>
+        <button type="button" data-tall="5">5</button>
+        <button type="button" data-tall="6">6</button>
+        <button type="button" class="operator" data-operator="-" aria-label="Minus" aria-pressed="false">−</button>
+
+        <button type="button" data-tall="1">1</button>
+        <button type="button" data-tall="2">2</button>
+        <button type="button" data-tall="3">3</button>
+        <button type="button" class="operator" data-operator="+" aria-label="Pluss" aria-pressed="false">+</button>
+
+        <button type="button" data-handling="slett" aria-label="Slett siste siffer">⌫</button>
+        <button type="button" data-tall="0">0</button>
+        <button type="button" data-handling="desimal" aria-label="Desimalkomma">,</button>
+        <button type="button" class="er-lik" data-handling="beregn" aria-label="Er lik">=</button>
+      </div>
+    </section>
+
+    <footer class="hjelp">
+      <p><strong>Bruk gjerne tastaturet</strong><br>0–9 · + − * / · Enter = · Backspace sletter · Esc nullstiller</p>
+      <p>Regner fortløpende. Prosent deler tallet på 100.</p>
+    </footer>
+  </main>
+</body>
+</html>

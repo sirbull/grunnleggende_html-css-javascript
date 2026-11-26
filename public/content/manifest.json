@@ -816,6 +816,15 @@
           "title": "Fordypning",
           "lessons": [
             {
+              "id": "project-calculator",
+              "title": "Bygg en komplett kalkulator",
+              "description": "En stegvis guide til HTML, CSS og JavaScript: display, tastatur, regnelogikk og to gjennomarbeidede temaer.",
+              "minutes": 60,
+              "content": "content/combined/advanced/project-calculator.md",
+              "example": "examples/combined/project-calculator",
+              "visualization": "preview"
+            },
+            {
               "id": "project-tasks",
               "title": "En liten oppgaveapp",
               "description": "La tilstand være kilden til det som vises.",
