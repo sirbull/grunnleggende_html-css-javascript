@@ -681,6 +681,7 @@
     {
       "id": "combined",
       "title": "Samspill",
+      "layout": "projects",
       "tracks": [
         {
           "id": "basic",

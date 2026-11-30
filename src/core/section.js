@@ -23,8 +23,13 @@ let navControl;
 
 // Hele seksjonen (for eksempel HTML) er én lang side. Hver leksjon starter med et tydelig
 // leksjonshode, og lesepunktet holder adressefeltet og sidetittelen oppdatert mens man leser.
-export async function renderSection(main, section, { entries, signal, next, speech }) {
-  const items = section.tracks.flatMap(track => track.lessons.map((lesson, index) => ({ track, lesson, index })));
+export async function renderSection(main, section, { entries, signal, next, speech, start }) {
+  const all = section.tracks.flatMap(track => track.lessons.map((lesson, index) => ({ track, lesson, index, route: routePath(section.id, track.id, lesson.id) })));
+  // Prosjektseksjoner (Samspill) består av frittstående prosjekter. Der vises bare det valgte
+  // prosjektet, og en prosjektvelger øverst bytter prosjekt. Et nytt valg tegner siden på nytt.
+  const single = section.layout === 'projects';
+  const items = single ? all.filter(item => item.lesson === start.lesson && item.track === start.track) : all;
+  const word = single ? 'Prosjekt' : 'Leksjon';
   // Resultatfanen viser bare resultatet. Koden står allerede i fanen ved siden av, så en ekstra
   // struktur- eller kodevisning under resultatet ville bare gjenta den.
   const [mountResult] = await Promise.all([loadVisualization('preview'), ...items.map(async item => {
@@ -54,7 +59,7 @@ export async function renderSection(main, section, { entries, signal, next, spee
   navControl ||= setupDialog(navDialog);
   const crumb = el('span', { class: 'crumb-lesson' });
   const navButton = el('button', { type: 'button', class: 'nav-trigger', 'aria-haspopup': 'dialog', onclick: () => { fillNav(); navControl.open(navButton); } },
-    el('span', { 'aria-hidden': 'true' }, '☰'), el('span', { class: 'crumb-label' }, 'Alle leksjoner'), crumb);
+    el('span', { 'aria-hidden': 'true' }, '☰'), el('span', { class: 'crumb-label' }, single ? 'Alle prosjekter' : 'Alle leksjoner'), crumb);
 
   async function openWorkshop(item, opener, options = {}) {
     const baseId = options.id || item.lesson.id;
@@ -91,7 +96,7 @@ export async function renderSection(main, section, { entries, signal, next, spee
     const title = el('h3', { class: 'lesson-title', id: titleId, tabindex: '-1' }, lesson.title);
     // Leksjonshodet er et stopp for piltastene. Første leksjon i et nivå scroller til nivåoverskriften.
     const header = el('header', { class: 'lesson-header reading-stop', 'data-scroll-to': index === 0 ? `track-${track.id}` : null },
-      el('p', { class: 'lesson-file' }, el('span', { class: 'lesson-file-number', 'aria-hidden': 'true' }, pad(index + 1)), el('span', {}, `Leksjon ${index + 1} av ${track.lessons.length} · ${track.title}`)),
+      el('p', { class: 'lesson-file' }, el('span', { class: 'lesson-file-number', 'aria-hidden': 'true' }, pad(index + 1)), el('span', {}, `${word} ${index + 1} av ${track.lessons.length} · ${track.title}`)),
       title, el('p', { class: 'lesson-intro' }, lesson.description),
       el('p', { class: 'meta-row' }, el('span', {}, `${lesson.minutes || 5} min + egen øving`), el('span', {}, 'Les · se · prøv')));
     const node = el('article', { class: 'lesson', id: `lesson-${track.id}-${lesson.id}`, 'data-lesson': lesson.id, 'aria-labelledby': titleId }, header);
@@ -147,23 +152,36 @@ export async function renderSection(main, section, { entries, signal, next, spee
 
   let lessonIndex = 0;
   section.tracks.forEach((track, t) => {
+    const own = items.filter(item => item.track === track);
+    if (!own.length) return;
     const trackId = `track-${track.id}`;
     const trackNode = el('section', { class: 'track', 'aria-labelledby': trackId },
       el('h2', { class: 'track-title', id: trackId }, el('span', { class: 'track-level' }, `Nivå ${t + 1}`), ' ', track.title));
-    track.lessons.forEach(() => { trackNode.append(lessonView(items[lessonIndex], lessonIndex)); lessonIndex++; });
+    own.forEach(item => { trackNode.append(lessonView(item, lessonIndex)); lessonIndex++; });
     article.append(trackNode);
   });
 
+  // Klikk på en lenke til leksjonen som allerede vises gir ingen hashchange. Hopp likevel til starten.
+  const sameRoute = item => event => {
+    navControl.close();
+    if (event.currentTarget.getAttribute('href') === location.hash) { event.preventDefault(); goTo(item.lesson.id, item.track.id, { focus: true }); }
+  };
+  const lessonLink = (item, i) => el('a', { href: item.route, 'aria-current': items[current] === item || (single && items.includes(item)) ? 'location' : null, onclick: sameRoute(item) },
+    el('span', { class: 'lesson-number', 'aria-hidden': 'true' }, completed.has(item.lesson.id) ? '✓' : pad(i + 1)),
+    el('span', {}, item.lesson.title, completed.has(item.lesson.id) ? el('span', { class: 'sr-only' }, ', fullført') : null));
+
+  const pickerTitle = el('h2', { id: 'project-picker-title', tabindex: '-1' }, 'Velg et prosjekt');
+  const picker = single ? el('nav', { class: 'project-picker', 'aria-labelledby': 'project-picker-title' }, pickerTitle,
+    section.tracks.map((track, t) => el('div', { class: 'picker-level' },
+      el('h3', {}, el('span', { class: 'track-level' }, `Nivå ${t + 1}`), ' ', track.title),
+      el('ol', { class: 'lesson-list picker-list' }, all.filter(item => item.track === track).map((item, i) => el('li', {}, lessonLink(item, i))))))) : null;
+
   function fillNav() {
     navDialog.replaceChildren(
-      el('div', { class: 'dialog-heading' }, el('h2', { id: 'lesson-nav-title' }, `${section.title}: alle leksjoner`), el('button', { 'data-close': '', 'aria-label': 'Lukk leksjonslisten' }, '×')),
-      el('nav', { 'aria-label': 'Leksjoner' }, section.tracks.flatMap(track => [
+      el('div', { class: 'dialog-heading' }, el('h2', { id: 'lesson-nav-title' }, `${section.title}: alle ${single ? 'prosjekter' : 'leksjoner'}`), el('button', { 'data-close': '', 'aria-label': 'Lukk leksjonslisten' }, '×')),
+      el('nav', { 'aria-label': single ? 'Prosjekter' : 'Leksjoner' }, section.tracks.flatMap(track => [
         el('h3', { class: 'nav-track' }, track.title),
-        el('ol', { class: 'lesson-list' }, items.filter(item => item.track === track).map((item, i) => el('li', {}, el('a', { href: item.route, 'aria-current': items[current] === item ? 'location' : null, onclick: event => {
-          navControl.close();
-          // Samme adresse gir ingen hashchange. Hopp likevel til starten av leksjonen.
-          if (event.currentTarget.getAttribute('href') === location.hash) { event.preventDefault(); goTo(item.lesson.id, item.track.id, { focus: true }); }
-        } }, el('span', { class: 'lesson-number', 'aria-hidden': 'true' }, completed.has(item.lesson.id) ? '✓' : pad(i + 1)), el('span', {}, item.lesson.title, completed.has(item.lesson.id) ? el('span', { class: 'sr-only' }, ', fullført') : null)))))
+        el('ol', { class: 'lesson-list' }, all.filter(item => item.track === track).map((item, i) => el('li', {}, lessonLink(item, i))))
       ])),
       el('p', { class: 'nav-dialog-note' }, el('a', { href: '#/reference', onclick: () => navControl.close() }, 'Slå opp et fagord →')));
   }
@@ -181,7 +199,9 @@ export async function renderSection(main, section, { entries, signal, next, spee
     const index = items.findIndex(item => item.lesson.id === lessonId && item.track.id === trackId);
     if (index < 0) return false;
     const item = items[index];
-    if (index === 0 && initial) window.scrollTo(0, 0);
+    // I prosjektmodus er et nytt prosjektvalg et hopp rett til prosjektet. Ved første innlasting
+    // vises toppen av siden, slik at prosjektvelgeren er det første man ser.
+    if (index === 0 && initial && !(single && focus)) window.scrollTo(0, 0);
     // Hopp fra leksjonslisten er alltid umiddelbare. En myk scroll over en lang side tar tid og
     // monterer alle visualiseringene på veien.
     else item.node.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -191,12 +211,25 @@ export async function renderSection(main, section, { entries, signal, next, spee
   }
 
   const nextLink = next ? el('a', { class: 'button primary', href: next.href }, `Videre til ${next.title} →`) : el('a', { class: 'button primary', href: '#/reference' }, 'Utforsk ordlisten →');
+  const toTop = () => { window.scrollTo(0, 0); heading.focus({ preventScroll: true }); };
+  const toPicker = () => { picker.scrollIntoView({ block: 'start' }); pickerTitle.focus({ preventScroll: true }); };
+  const following = single ? all[all.indexOf(items[0]) + 1] : null;
+  const bottom = single
+    ? el('nav', { class: 'lesson-bottom project-bottom', 'aria-label': 'Videre i kurset' }, el('p', {}, `Du har nådd slutten av «${items[0].lesson.title}».`),
+      el('div', { class: 'bottom-actions' },
+        el('button', { type: 'button', onclick: toPicker }, 'Velg et annet prosjekt'),
+        el('button', { type: 'button', onclick: toTop }, '↑ Til toppen'),
+        following ? el('a', { class: 'button primary', href: following.route }, `Neste prosjekt: ${following.lesson.title} →`) : nextLink))
+    : el('nav', { class: 'lesson-bottom', 'aria-label': 'Videre i kurset' }, el('p', {}, `Du har nådd slutten av ${section.title}.`), nextLink);
+  const intro = single
+    ? `${all.length} frittstående prosjekter på ${section.tracks.length} nivåer. Velg et prosjekt nedenfor, så vises bare det prosjektet på siden.`
+    : `${items.length} leksjoner på ${section.tracks.length} nivåer, samlet på én side. Scroll eller bruk pil opp og ned. Hver ny leksjon starter med et tydelig leksjonshode.`;
   const body = el('div', { class: 'course-body section-page' },
-    el('header', { class: 'section-intro' }, el('p', { class: 'eyebrow' }, 'Seksjon'), heading,
-      el('p', { class: 'lesson-intro' }, `${items.length} leksjoner på ${section.tracks.length} nivåer, samlet på én side. Scroll eller bruk pil opp og ned. Hver ny leksjon starter med et tydelig leksjonshode.`)),
+    el('header', { class: 'section-intro' }, el('p', { class: 'eyebrow' }, 'Seksjon'), heading, el('p', { class: 'lesson-intro' }, intro)),
+    picker,
     el('div', { class: 'lesson-bar' }, navButton, el('div', { class: 'lesson-tools' }, focusButton, speechMenu)),
     article,
-    el('nav', { class: 'lesson-bottom', 'aria-label': 'Videre i kurset' }, el('p', {}, `Du har nådd slutten av ${section.title}.`), nextLink));
+    bottom);
   main.replaceChildren(el('div', { class: 'course-shell' }, body));
 
   // Nærmeste lesesteg kan ligge i neste leksjon når man jobber i et høyt kodeverksted nederst i en

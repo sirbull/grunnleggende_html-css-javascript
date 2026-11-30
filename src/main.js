@@ -55,7 +55,7 @@ async function navigate() {
     } else {
       if (!found) throw new Error('Denne lenken peker til en leksjon som ikke finnes. Velg en seksjon i menyen.');
       const position = manifest.sections.indexOf(found.section), following = manifest.sections[position + 1];
-      next = await renderSection(main, found.section, { ...options, speech, next: following ? { title: following.title, href: sectionStart(following) } : null });
+      next = await renderSection(main, found.section, { ...options, speech, start: found, next: following ? { title: following.title, href: sectionStart(following) } : null });
       if (next && !localController.signal.aborted) next.goTo(found.lesson.id, found.track.id, { focus: !initial, initial: true });
     }
     if (localController.signal.aborted) { next?.destroy(); return; }
