@@ -85,3 +85,49 @@ test('four new advanced cases handle state, filters, URLs and modal editing',asy
   await demo.getByRole('button',{name:'Rediger prosjekt',exact:true}).click();await demo.getByRole('textbox',{name:'Prosjektnavn'}).fill('Turguide');await demo.getByRole('button',{name:'Avbryt',exact:true}).click();await expect(demo.locator('#navn')).toHaveText('Filmside');
   await demo.getByRole('button',{name:'Rediger prosjekt',exact:true}).click();await demo.getByRole('textbox',{name:'Prosjektnavn'}).fill('Turguide');await demo.getByRole('button',{name:'Lagre',exact:true}).click();await expect(demo.locator('#navn')).toHaveText('Turguide');await expect(demo.getByRole('button',{name:'Rediger prosjekt',exact:true})).toBeFocused();
 });
+
+test('dice, stopwatch and notes projects work', async ({ page }) => {
+  let demo;
+  await page.goto('#/combined/basic/project-dice');
+  await expect(lessonTitle(page)).toHaveText('Kast en terning');
+  demo = await showResult(page);
+  await demo.getByRole('button', { name: 'Kast terningen' }).click();
+  await demo.getByRole('button', { name: 'Kast terningen' }).click();
+  await expect(demo.locator('#terning')).toHaveText(/^[1-6]$/);
+  await expect(demo.locator('#historikk')).toHaveText(/^Dine kast: [1-6], [1-6]$/);
+
+  await page.goto('#/combined/intermediate/project-stopwatch');
+  await expect(lessonTitle(page)).toHaveText('En stoppeklokke');
+  demo = await showResult(page);
+  await expect(demo.getByRole('button', { name: 'Pause' })).toBeDisabled();
+  await demo.getByRole('button', { name: 'Start' }).click();
+  await expect(demo.getByRole('button', { name: 'Start' })).toBeDisabled();
+  await expect(demo.locator('#tid')).not.toHaveText('0,0 s');
+  await demo.getByRole('button', { name: 'Pause' }).click();
+  await expect(demo.locator('#tid')).toHaveText(/^\d+,\d s$/);
+  await demo.getByRole('button', { name: 'Nullstill' }).click();
+  await expect(demo.locator('#tid')).toHaveText('0,0 s');
+
+  await page.goto('#/combined/intermediate/project-notes');
+  await expect(lessonTitle(page)).toHaveText('En notatlapp som husker');
+  demo = await showResult(page);
+  await demo.getByRole('textbox', { name: 'Skriv et notat' }).fill('Kjøp melk');
+  await expect(demo.locator('#melding')).toHaveText('Lagret.');
+  await demo.getByRole('button', { name: 'Slett notatet' }).click();
+  await expect(demo.getByRole('textbox', { name: 'Skriv et notat' })).toHaveValue('');
+  await expect(demo.getByRole('textbox', { name: 'Skriv et notat' })).toBeFocused();
+});
+
+test('a reference article shows practical examples and opens a project about the same topic', async ({ page }) => {
+  await page.goto('#/reference');
+  await page.getByRole('searchbox').fill('hvordan lager jeg en lenke');
+  await page.locator('.reference-card').first().click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('<a>');
+  await expect(page.getByRole('heading', { name: 'Eksempler i praksis' })).toBeVisible();
+  await expect(page.locator('.reference-example h3').first()).toBeVisible();
+  await expect(page.locator('.reference-project h2')).toHaveText('Lenkesamling for en klubb');
+  await page.getByRole('button', { name: 'Prøv selv', exact: true }).click();
+  const preview = page.frameLocator('iframe[title^="Resultat:"]');
+  await expect(preview.getByRole('link', { name: 'Treningstider' })).toBeVisible();
+  expect(await axeViolations(page)).toEqual([]);
+});

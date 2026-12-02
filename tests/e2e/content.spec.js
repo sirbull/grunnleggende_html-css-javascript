@@ -30,6 +30,10 @@ test('every lesson and reference example executes without startup JavaScript err
     examples.push({id:lesson.id,files:Object.fromEntries(['html','css','js'].map((key,i)=>[key,data[i]]))});
   }
   examples.push(...entries.filter(e=>e.files).map(e=>({id:e.id,files:e.files})));
+  for(const folder of [...new Set(entries.filter(e=>e.example).map(e=>e.example))]){
+    const data=await Promise.all(['index.html','style.css','script.js'].map(file=>readFile(`public/${folder}/${file}`,'utf8')));
+    examples.push({id:folder.replace(/W/g,'-'),files:Object.fromEntries(['html','css','js'].map((key,i)=>[key,data[i]]))});
+  }
   await page.evaluate(()=>{
     document.body.replaceChildren(); const frame=document.createElement('iframe');frame.id='test-preview';frame.sandbox='allow-scripts';document.body.append(frame);
     window.__messages=[];window.addEventListener('message',e=>{if(e.source===frame.contentWindow)window.__messages.push(e.data);});

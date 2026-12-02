@@ -749,6 +749,15 @@
               "content": "content/combined/basic/project-gallery.md",
               "example": "examples/combined/project-gallery",
               "visualization": "preview"
+            },
+            {
+              "id": "project-dice",
+              "title": "Kast en terning",
+              "description": "Lag tilfeldige tall og husk alle kastene i en liste.",
+              "minutes": 8,
+              "content": "content/combined/basic/project-dice.md",
+              "example": "examples/combined/project-dice",
+              "visualization": "preview"
             }
           ]
         },
@@ -808,6 +817,24 @@
               "minutes": 12,
               "content": "content/combined/intermediate/project-sort.md",
               "example": "examples/combined/project-sort",
+              "visualization": "preview"
+            },
+            {
+              "id": "project-stopwatch",
+              "title": "En stoppeklokke",
+              "description": "Bruk en tidtaker til å oppdatere siden av seg selv.",
+              "minutes": 12,
+              "content": "content/combined/intermediate/project-stopwatch.md",
+              "example": "examples/combined/project-stopwatch",
+              "visualization": "preview"
+            },
+            {
+              "id": "project-notes",
+              "title": "En notatlapp som husker",
+              "description": "Lagre tekst i nettleseren så den er der neste gang.",
+              "minutes": 12,
+              "content": "content/combined/intermediate/project-notes.md",
+              "example": "examples/combined/project-notes",
               "visualization": "preview"
             }
           ]

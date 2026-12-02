@@ -1,0 +1,11 @@
+.rad { background: #174f42; color: white; padding: .3rem .5rem; margin: .4rem 0; font-family: monospace; white-space: nowrap; overflow: hidden; }
+.px { width: 200px; }
+.prosent { width: 50%; }
+.rem { width: 12rem; }
+.forelder { font-size: 20px; border: 1px dashed #999; padding: .3rem; }
+.em { width: 12em; }
+.vw { width: 40vw; }
+.hoyde { display: flex; gap: .5rem; }
+.vh, .dvh { width: 50%; background: #cfe3f0; padding: .3rem; font-family: monospace; }
+.vh { height: 30vh; }
+.dvh { height: 30dvh; background: #fff1a8; }

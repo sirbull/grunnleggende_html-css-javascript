@@ -1,0 +1,6 @@
+.filter button { margin-right: .3rem; }
+.produkter li { padding: .4rem 0; }
+/* CSS kan også lese data-attributter */
+[data-kategori="ski"]::before { content: "⛷ "; }
+[data-kategori="sykkel"]::before { content: "🚲 "; }
+.produkter li::after { content: " – " attr(data-pris) " kr"; color: #4f5f58; }

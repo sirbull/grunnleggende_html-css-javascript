@@ -1,0 +1,20 @@
+/* Sidelayout: to kolonner og tre rader */
+.side {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: .5rem;
+  min-height: 360px;
+}
+.topp { grid-column: 1 / -1; background: #174f42; color: white; padding: .8rem; }
+.meny { background: #f3f1ea; padding: .8rem; }
+.bunn { grid-column: 1 / -1; background: #f3f1ea; padding: .5rem .8rem; }
+
+/* Albumet: så mange kolonner som får plass, minst 90px brede */
+.album {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: .5rem;
+}
+.foto { background: #cfe3f0; border-radius: 6px; font-size: 2rem; display: grid; place-items: center; aspect-ratio: 1; }
+.stor { grid-column: span 2; grid-row: span 2; font-size: 4rem; aspect-ratio: auto; }

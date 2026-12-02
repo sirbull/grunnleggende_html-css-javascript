@@ -1,0 +1,26 @@
+<h1>Kontakt oss</h1>
+
+<form id="kontakt">
+  <label for="navn">Navn</label>
+  <input id="navn" name="navn" required>
+
+  <label for="epost">E-post</label>
+  <input id="epost" name="epost" type="email" required>
+
+  <label for="emne">Emne</label>
+  <select id="emne" name="emne">
+    <option>Spørsmål</option>
+    <option>Ros</option>
+    <option>Klage</option>
+  </select>
+
+  <label for="melding">Melding</label>
+  <textarea id="melding" name="melding" rows="3" required></textarea>
+
+  <button type="submit">Send</button>
+</form>
+
+<div id="kvittering" hidden>
+  <h2>Takk for meldingen!</h2>
+  <p id="oppsummering"></p>
+</div>

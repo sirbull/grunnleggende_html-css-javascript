@@ -1,0 +1,5 @@
+button { padding: .6rem 1.1rem; border: 2px solid #174f42; border-radius: 6px; background: white; color: #174f42; font-weight: 600; }
+button:hover { background: #e9f0e9; }
+#bestill { background: #174f42; color: white; }
+button:disabled { opacity: .45; cursor: not-allowed; background: white; }
+#minus, #pluss { width: 3rem; font-size: 1.3rem; }

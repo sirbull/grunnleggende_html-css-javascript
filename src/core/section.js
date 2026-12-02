@@ -166,15 +166,16 @@ export async function renderSection(main, section, { entries, signal, next, spee
     navControl.close();
     if (event.currentTarget.getAttribute('href') === location.hash) { event.preventDefault(); goTo(item.lesson.id, item.track.id, { focus: true }); }
   };
-  const lessonLink = (item, i) => el('a', { href: item.route, 'aria-current': items[current] === item || (single && items.includes(item)) ? 'location' : null, onclick: sameRoute(item) },
+  const lessonLink = (item, i) => el('a', { href: item.route, 'aria-current': items[current] === item ? 'location' : null, onclick: sameRoute(item) },
     el('span', { class: 'lesson-number', 'aria-hidden': 'true' }, completed.has(item.lesson.id) ? '✓' : pad(i + 1)),
     el('span', {}, item.lesson.title, completed.has(item.lesson.id) ? el('span', { class: 'sr-only' }, ', fullført') : null));
 
-  const pickerTitle = el('h2', { id: 'project-picker-title', tabindex: '-1' }, 'Velg et prosjekt');
-  const picker = single ? el('nav', { class: 'project-picker', 'aria-labelledby': 'project-picker-title' }, pickerTitle,
-    section.tracks.map((track, t) => el('div', { class: 'picker-level' },
-      el('h3', {}, el('span', { class: 'track-level' }, `Nivå ${t + 1}`), ' ', track.title),
-      el('ol', { class: 'lesson-list picker-list' }, all.filter(item => item.track === track).map((item, i) => el('li', {}, lessonLink(item, i))))))) : null;
+  // Prosjektmodus: en nedtrekksmeny med alle prosjektene under hverandre, gruppert etter nivå.
+  // Et nytt valg bytter adresse, og da tegnes siden på nytt med bare det valgte prosjektet.
+  const projectSelect = single ? el('select', { id: 'project-select', class: 'project-select', 'aria-labelledby': 'project-select-label', onchange: event => { location.hash = event.target.value; } },
+    section.tracks.map((track, t) => el('optgroup', { label: `Nivå ${t + 1}: ${track.title}` },
+      all.filter(item => item.track === track).map((item, i) => el('option', { value: item.route, selected: items.includes(item) },
+        `${pad(i + 1)} ${item.lesson.title}${completed.has(item.lesson.id) ? ' ✓' : ''}`))))) : null;
 
   function fillNav() {
     navDialog.replaceChildren(
@@ -212,7 +213,7 @@ export async function renderSection(main, section, { entries, signal, next, spee
 
   const nextLink = next ? el('a', { class: 'button primary', href: next.href }, `Videre til ${next.title} →`) : el('a', { class: 'button primary', href: '#/reference' }, 'Utforsk ordlisten →');
   const toTop = () => { window.scrollTo(0, 0); heading.focus({ preventScroll: true }); };
-  const toPicker = () => { picker.scrollIntoView({ block: 'start' }); pickerTitle.focus({ preventScroll: true }); };
+  const toPicker = () => { window.scrollTo(0, 0); projectSelect.focus({ preventScroll: true }); };
   const following = single ? all[all.indexOf(items[0]) + 1] : null;
   const bottom = single
     ? el('nav', { class: 'lesson-bottom project-bottom', 'aria-label': 'Videre i kurset' }, el('p', {}, `Du har nådd slutten av «${items[0].lesson.title}».`),
@@ -222,12 +223,11 @@ export async function renderSection(main, section, { entries, signal, next, spee
         following ? el('a', { class: 'button primary', href: following.route }, `Neste prosjekt: ${following.lesson.title} →`) : nextLink))
     : el('nav', { class: 'lesson-bottom', 'aria-label': 'Videre i kurset' }, el('p', {}, `Du har nådd slutten av ${section.title}.`), nextLink);
   const intro = single
-    ? `${all.length} frittstående prosjekter på ${section.tracks.length} nivåer. Velg et prosjekt nedenfor, så vises bare det prosjektet på siden.`
+    ? `${all.length} frittstående prosjekter på ${section.tracks.length} nivåer. Velg et prosjekt i menyen nedenfor, så vises bare det prosjektet på siden.`
     : `${items.length} leksjoner på ${section.tracks.length} nivåer, samlet på én side. Scroll eller bruk pil opp og ned. Hver ny leksjon starter med et tydelig leksjonshode.`;
   const body = el('div', { class: 'course-body section-page' },
     el('header', { class: 'section-intro' }, el('p', { class: 'eyebrow' }, 'Seksjon'), heading, el('p', { class: 'lesson-intro' }, intro)),
-    picker,
-    el('div', { class: 'lesson-bar' }, navButton, el('div', { class: 'lesson-tools' }, focusButton, speechMenu)),
+    el('div', { class: 'lesson-bar' }, single ? el('div', { class: 'project-picker' }, el('span', { class: 'crumb-label', id: 'project-select-label' }, 'Velg prosjekt'), projectSelect) : navButton, el('div', { class: 'lesson-tools' }, focusButton, speechMenu)),
     article,
     bottom);
   main.replaceChildren(el('div', { class: 'course-shell' }, body));

@@ -1,0 +1,5 @@
+label { display: block; font-weight: 600; }
+.hint { color: #4f5f58; font-size: .9rem; margin: .2rem 0; }
+.feil { color: #b3261e; font-weight: bold; margin: .2rem 0; }
+input[aria-invalid="true"] { border: 2px solid #b3261e; }
+.opplest { background: #172b26; color: #e9f0e9; padding: .8rem; border-radius: 6px; font-family: monospace; }

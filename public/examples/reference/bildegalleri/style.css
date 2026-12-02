@@ -1,0 +1,4 @@
+.galleri { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+figure { margin: 0; background: #f3f1ea; padding: .5rem; border-radius: 8px; }
+img { width: 100%; height: auto; display: block; border-radius: 4px; }
+figcaption { font-size: .9rem; margin-top: .4rem; }

@@ -1,0 +1,30 @@
+.kort {
+  position: relative;      /* barn med absolute plasseres i forhold til kortet */
+  max-width: 220px;
+  padding: 1rem;
+  border: 1px solid #c8d2cb;
+  border-radius: 10px;
+}
+.merke {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  background: #b3261e; color: white; font-weight: bold;
+  padding: .3rem .6rem; border-radius: 6px;
+}
+.bilde { font-size: 4rem; text-align: center; }
+.meny-knapp { position: absolute; top: .5rem; right: .5rem; }
+.meny {
+  position: absolute;
+  top: 2.5rem;
+  right: .5rem;
+  z-index: 2;             /* legger seg over det som kommer etter */
+  background: white; box-shadow: 0 4px 12px rgb(0 0 0 / .2);
+  list-style: none; margin: 0; padding: .5rem 1rem; border-radius: 6px;
+}
+.hjelp {
+  position: fixed;        /* låst til vinduet, ikke siden */
+  bottom: 1rem;
+  right: 1rem;
+  background: #174f42; color: white; padding: .6rem 1rem; border-radius: 99px;
+}

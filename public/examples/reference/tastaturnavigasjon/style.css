@@ -1,0 +1,7 @@
+.hopp { position: absolute; left: -999px; }
+.hopp:focus { left: 1rem; top: 1rem; background: #174f42; color: white; padding: .5rem 1rem; z-index: 1; }
+label { display: block; margin-top: .4rem; }
+:focus-visible { outline: 3px solid #a13e1d; outline-offset: 2px; }
+.snudd { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: .5rem; }
+.falsk { display: inline-block; background: #ddd; padding: .4rem 1rem; margin: 1rem .5rem 0 0; cursor: pointer; }
+.fokus { position: sticky; bottom: 0; background: #fff1a8; padding: .4rem; }

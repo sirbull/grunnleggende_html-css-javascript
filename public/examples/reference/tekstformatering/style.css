@@ -1,0 +1,5 @@
+body { max-width: 36rem; line-height: 1.6; }
+strong { color: #174f42; }
+em { color: #a13e1d; }
+hr { border: 0; border-top: 2px dashed #b9c4bd; margin: 1.5rem 0; }
+.uthev { background: #fff1a8; padding: 0 .2rem; }

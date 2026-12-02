@@ -1,0 +1,4 @@
+.blokk { background: #cfe3f0; padding: .4rem; }
+.inline { background: #fff1a8; }
+.boks { display: inline-block; width: 90px; padding: .8rem; margin: .2rem; background: #174f42; color: white; text-align: center; }
+#demo { border: 2px dashed #b9c4bd; padding: .3rem; min-height: 3rem; }

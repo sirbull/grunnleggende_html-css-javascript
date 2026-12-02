@@ -1,0 +1,7 @@
+/* All stilen ligger her. HTML-en er den samme med og uten. */
+body { font-family: Georgia, serif; background: #fdf6e3; color: #3b2f1e; margin: 0; padding: 0; }
+header { background: #f2c14e; padding: 2rem 1rem; text-align: center; }
+header h1 { margin: 0; font-size: 2.4rem; }
+main { max-width: 30rem; margin: 2rem auto; padding: 1rem; background: white; border-radius: 12px; box-shadow: 0 4px 14px rgb(0 0 0 / .1); }
+a { display: inline-block; background: #3b2f1e; color: white; padding: .5rem 1rem; border-radius: 99px; text-decoration: none; }
+#bryter { position: fixed; top: .5rem; right: .5rem; }

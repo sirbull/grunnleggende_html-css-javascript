@@ -1,0 +1,4 @@
+label { display: block; margin-top: .8rem; font-weight: 600; }
+select, input[type=number] { padding: .4rem; }
+.sum { font-size: 1.4rem; margin-top: 1.5rem; }
+output { font-weight: bold; color: #174f42; }

@@ -1,0 +1,13 @@
+/* ::before og ::after lager innhold med CSS. content er påkrevd. */
+.sitat { font-size: 1.3rem; font-style: italic; position: relative; padding-left: 2rem; }
+.sitat::before { content: "«"; position: absolute; left: 0; font-size: 3rem; line-height: 1; color: #f2c14e; }
+.sitat::after { content: "»"; color: #f2c14e; }
+
+.pakrevd::after { content: " *"; color: #b3261e; }
+
+.huskeliste { list-style: none; padding: 0; }
+.huskeliste li::before { content: "☐ "; }
+.huskeliste li.ferdig::before { content: "☑ "; color: #174f42; }
+.huskeliste li.ferdig { text-decoration: line-through; color: #4f5f58; }
+
+label { display: block; }

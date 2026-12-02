@@ -1,0 +1,4 @@
+body { max-width: 40rem; }
+pre { background: #f3f1ea; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: .85rem; }
+output { font-weight: bold; color: #174f42; }
+label { display: block; margin-top: 1rem; }

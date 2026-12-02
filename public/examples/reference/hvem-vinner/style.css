@@ -1,0 +1,14 @@
+/* ARV: noen egenskaper (farge, font) går videre til barna */
+.kort { font-family: Georgia, serif; color: #3b2f1e; background: #f3f1ea; padding: 1rem; border-radius: 8px; }
+button { font: inherit; } /* tving arv der den ikke skjer av seg selv */
+
+/* SPESIFISITET: den mest spesifikke velgeren vinner */
+h2 { color: blue; }                 /* element: 0-0-1 */
+.kort h2 { color: green; }          /* klasse + element: 0-1-1 */
+#spesial h2 { color: purple; }      /* id + element: 1-0-1  ← vinner */
+
+/* KASKADE: like spesifikke regler – den SISTE vinner */
+.kort p { border-left: 4px solid red; }
+.kort p { border-left: 4px solid #174f42; }  /* ← vinner fordi den kommer sist */
+
+.forklaring { color: #4f5f58; font-size: .9rem; }

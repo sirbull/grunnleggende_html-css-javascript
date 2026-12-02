@@ -1,0 +1,6 @@
+form { max-width: 22rem; }
+select { display: block; padding: .4rem; margin-bottom: 1rem; }
+fieldset { border: 2px solid #c8d2cb; border-radius: 8px; margin-bottom: 1rem; }
+legend { font-weight: bold; padding: 0 .3rem; }
+fieldset label { display: block; }
+#resultat { background: #f3f1ea; padding: 1rem; }

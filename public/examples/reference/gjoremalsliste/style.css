@@ -1,0 +1,4 @@
+#liste { padding: 0; list-style: none; }
+#liste li { display: flex; justify-content: space-between; align-items: center; padding: .4rem .6rem; border-bottom: 1px solid #e0e6e2; }
+#liste button { border: 0; background: none; color: #b3261e; font-size: 1.1rem; }
+label { display: block; }

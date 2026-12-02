@@ -1,0 +1,5 @@
+body { background: white; color: #1d2b27; transition: background .3s, color .3s; }
+body.mork { background: #141c1a; color: #e6ece9; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.avsnitt { cursor: pointer; padding: .3rem; }
+.avsnitt.valgt { background: #fff1a8; color: #1d2b27; }

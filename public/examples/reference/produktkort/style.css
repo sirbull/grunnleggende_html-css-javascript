@@ -1,0 +1,8 @@
+.kortrad { display: flex; flex-wrap: wrap; gap: 1rem; }
+.kort { flex: 1 1 160px; border: 1px solid #c8d2cb; border-radius: 10px; overflow: hidden; background: white; }
+.bilde { font-size: 3rem; text-align: center; background: #f3f1ea; padding: 1rem; }
+.innhold { padding: 0 1rem 1rem; }
+.pris { font-weight: bold; color: #174f42; font-size: 1.2rem; }
+
+/* Knappen slår på stiplede rammer rundt alle div-er */
+.vis div { outline: 2px dashed #a13e1d; outline-offset: -2px; }

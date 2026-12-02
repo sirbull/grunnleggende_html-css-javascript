@@ -1,0 +1,18 @@
+/* Én klasse: alle kortene */
+.kort {
+  border: 2px solid #c8d2cb;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* To klasser på samme element: bare kortet som er både .kort og .anbefalt */
+.kort.anbefalt {
+  border-color: #174f42;
+  background: #e9f0e9;
+}
+
+.pris { font-size: 1.3rem; font-weight: bold; }
+
+/* Klassen .merke brukes to steder med ulik betydning, men samme stil */
+.merke { color: #a13e1d; font-size: .9rem; }

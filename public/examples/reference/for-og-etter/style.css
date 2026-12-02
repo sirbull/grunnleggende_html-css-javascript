@@ -1,0 +1,8 @@
+.kolonner { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
+section { border: 1px solid #c8d2cb; border-radius: 8px; padding: 1rem; }
+.tittel { font-size: 1.2rem; font-weight: bold; }
+.knapp { display: inline-block; background: #9bc; color: white; padding: .4rem 1rem; margin-top: .5rem; cursor: pointer; }
+.lys { color: #bbb; font-size: .8rem; }
+label { display: block; font-weight: 600; }
+button { margin-top: .5rem; padding: .4rem 1rem; background: #174f42; color: white; border: 0; border-radius: 4px; }
+output { font-style: italic; }

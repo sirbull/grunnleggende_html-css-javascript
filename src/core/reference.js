@@ -25,19 +25,29 @@ export async function renderReference(main, route, { entries, signal, focus }) {
       try {
         const [{ mountPlayground }, files] = await Promise.all([import('./playground.js'), entry.example ? getExample(entry.example, signal) : Promise.resolve(entry.files)]);
         if (signal.aborted) return;
-        playground = await mountPlayground(workshopHost, { id: `reference-${entry.id}`, files, title: entry.title, signal, onClose: () => { playground?.destroy(); playground = null; workshopHost.hidden = true; tryButton.focus(); } });
+        playground = await mountPlayground(workshopHost, { id: `reference-${entry.id}${entry.example ? '-prosjekt' : ''}`, files, title: entry.projectTitle || entry.title, signal, onClose: () => { playground?.destroy(); playground = null; workshopHost.hidden = true; tryButton.focus(); } });
         if (!signal.aborted) workshopHost.scrollIntoView({ block: 'start' });
       } catch (error) { if (error.name !== 'AbortError') workshopHost.textContent = 'Eksempelet kunne ikke åpnes. Prøv igjen.'; }
       finally { opening = false; tryButton.disabled = false; }
     } }, 'Prøv selv');
     const copyStatus = el('span', { role: 'status' });
     const copy = el('button', { onclick: async () => { try { await navigator.clipboard.writeText(entry.syntax); copyStatus.textContent = 'Koden er kopiert.'; } catch { copyStatus.textContent = 'Kopiering er ikke tilgjengelig. Marker koden og kopier med Ctrl+C.'; } } }, 'Kopier syntaks');
+    const examples = entry.examples?.length ? el('section', { class: 'reference-examples', 'aria-labelledby': `examples-${entry.id}` },
+      el('h2', { id: `examples-${entry.id}` }, 'Eksempler i praksis'),
+      entry.examples.map(example => el('div', { class: 'reference-example' }, el('h3', {}, example.title),
+        el('pre', { tabindex: '0', 'aria-label': `Kode: ${example.title}` }, el('code', {}, example.code)),
+        example.note ? markdownFragment(example.note, entries) : null))) : null;
     const detail = el('article', { class: 'reference-detail' }, el('a', { href: lastSearchRoute }, '← Tilbake til ordlisten'), el('p', { class: 'eyebrow' }, `${categories[entry.category]} / ${entry.type}`), heading,
       el('p', { class: 'lesson-intro' }, entry.short), markdownFragment(entry.explanation, entries), el('h2', {}, 'Syntaks og eksempel'), el('pre', { tabindex: '0', 'aria-label': 'Kodeeksempel' }, el('code', {}, entry.syntax)),
-      el('div', { class: 'workshop-actions' }, copy, tryButton, copyStatus), el('h2', {}, 'Når bruker jeg dette?'), el('p', {}, entry.when), el('h2', {}, 'Vanlige feil'), el('p', {}, entry.mistakes), el('h2', {}, 'Se også'),
+      el('div', { class: 'workshop-actions' }, copy, copyStatus), examples,
+      el('section', { class: 'reference-project', 'aria-labelledby': `project-${entry.id}` },
+        el('p', { class: 'eyebrow' }, 'Miniprosjekt'), el('h2', { id: `project-${entry.id}` }, entry.projectTitle || 'Prøv koden selv'),
+        entry.tryIt ? markdownFragment(entry.tryIt, entries) : el('p', {}, 'Åpne kodeverkstedet, endre koden og se hva som skjer.'),
+        el('div', { class: 'workshop-actions' }, tryButton)), workshopHost,
+      el('h2', {}, 'Når bruker jeg dette?'), el('p', {}, entry.when), el('h2', {}, 'Vanlige feil'), el('p', {}, entry.mistakes), el('h2', {}, 'Se også'),
       el('div', { class: 'related' }, (entry.related || []).map(id => entries.find(e => e.id === id)).filter(Boolean).map(e => el('a', { href: `#/reference/${e.id}` }, e.title))),
       entry.lesson ? el('p', {}, el('a', { href: entry.lesson }, 'Gå til leksjonen →')) : null);
-    page.append(detail, workshopHost); main.replaceChildren(page);
+    page.append(detail); main.replaceChildren(page);
     setPageTitle(entry.title, 'Ordliste'); if (focus) heading.focus();
     return () => playground?.destroy();
   }

@@ -1,0 +1,24 @@
+<a href="#innhold" class="hopp">Hopp til innhold</a>
+<nav aria-label="Meny">
+  <a href="#">Hjem</a> <a href="#">Butikk</a> <a href="#">Om</a>
+</nav>
+
+<main id="innhold" tabindex="-1">
+  <h1>Bestill</h1>
+  <label for="a">1. Navn</label>
+  <input id="a">
+  <label for="b">2. Adresse</label>
+  <input id="b">
+  <label for="c">3. Postnummer</label>
+  <input id="c">
+
+  <p>Fokusrekkefølgen følger HTML-en, ikke hvordan ting ser ut:</p>
+  <div class="snudd">
+    <button type="button">A (først i HTML)</button>
+    <button type="button">B (andre i HTML)</button>
+  </div>
+
+  <div class="falsk" onclick="this.textContent='Klikket med mus'">Falsk knapp (div)</div>
+  <button type="button" id="ekte">Ekte knapp</button>
+</main>
+<p id="fokus" class="fokus">Fokus: (trykk Tab)</p>

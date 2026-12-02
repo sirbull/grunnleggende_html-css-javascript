@@ -1,0 +1,10 @@
+.boks {
+  width: 200px;
+  margin: 20px;            /* luft UTENFOR rammen */
+  border: 6px solid #174f42;
+  padding: 20px;           /* luft INNENFOR rammen */
+  box-sizing: border-box;  /* width inkluderer padding og border */
+  background: #e9f0e9;
+}
+.ramme { background: repeating-linear-gradient(45deg, #fdf6e3, #fdf6e3 8px, #f2e3b5 8px, #f2e3b5 16px); display: inline-block; }
+.kontroller label { display: block; font-family: monospace; }

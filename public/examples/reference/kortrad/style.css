@@ -1,0 +1,16 @@
+.rad {
+  display: flex;
+  flex-wrap: wrap;   /* lar kortene gå over på ny linje */
+  gap: .8rem;
+}
+.kort {
+  flex: 1 1 140px;   /* vokse  krympe  startbredde */
+  padding: 1.5rem 1rem;
+  background: #e9f0e9;
+  border-radius: 8px;
+  font-size: 1.2rem;
+}
+.bred { flex: 2 1 140px; background: #fff1a8; }
+
+.sok { display: flex; gap: .4rem; }
+.sok input { flex: 1; padding: .5rem; }  /* tar all ledig plass */

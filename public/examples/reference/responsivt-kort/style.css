@@ -1,0 +1,21 @@
+/* clamp: minst 1.6rem, helst 6vw, høyst 3rem */
+.tittel { font-size: clamp(1.6rem, 6vw, 3rem); }
+
+/* Container query: kortet ser på boksen sin, ikke på skjermen */
+.beholder {
+  container-type: inline-size;
+  resize: horizontal; overflow: auto;
+  border: 2px dashed #b9c4bd; padding: .5rem; width: 100%; max-width: 100%;
+}
+.tur { display: grid; gap: .8rem; background: #e9f0e9; border-radius: 10px; padding: 1rem; }
+.bilde { font-size: 3rem; text-align: center; background: #cfe3f0; border-radius: 8px; }
+@container (min-width: 380px) {
+  .tur { grid-template-columns: 120px 1fr; }
+}
+
+/* Media query: ser på hele skjermen */
+.skjerm::before { content: "Smal skjerm (under 600px)"; }
+@media (min-width: 600px) {
+  body { background: #fdf6e3; }
+  .skjerm::before { content: "Bred skjerm (600px eller mer)"; }
+}

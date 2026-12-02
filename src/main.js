@@ -18,6 +18,8 @@ function errorView(error) {
   heading.focus(); setPageTitle('Innhold ikke tilgjengelig');
 }
 function sectionStart(section) {
+  // Prosjektseksjoner (Samspill) starter alltid på det første prosjektet i listen.
+  if (section.layout === 'projects') return routePath(section.id, section.tracks[0].id, section.tracks[0].lessons[0].id);
   const saved = read(`last:${section.id}`, null);
   if (saved && findLesson(manifest, parseRoute(saved))?.section === section) return saved;
   return routePath(section.id, section.tracks[0].id, section.tracks[0].lessons[0].id);

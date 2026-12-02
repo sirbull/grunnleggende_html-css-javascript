@@ -252,10 +252,14 @@ code, pre { font-variant-ligatures: none; }
 .reference-card h2 { font-size: 1.2rem; margin: .65rem 0; }
 .reference-card p { font-size: .9rem; color: var(--muted); margin-bottom: 0; }
 .category { font: .7rem Consolas,monospace; text-transform: uppercase; color: var(--warm); }
-.reference-detail { max-width: 75ch; }
+.reference-detail > :not(.reference-project, .workshop), .reference-project > * { max-width: 75ch; }
 .category-overview { border-left: 4px solid var(--accent); padding: 1.4rem 1.6rem; margin-bottom: 2rem; background: var(--accent-soft); }
 .category-overview p:not(.eyebrow) { max-width: 75ch; }
 .reference-detail .related { display: flex; gap: .7rem; flex-wrap: wrap; }
+.reference-example h3 { font-size: 1.05rem; margin: 1.6rem 0 .5rem; }
+.reference-example pre { margin-bottom: .6rem; }
+.reference-project { border-left: 4px solid var(--accent); padding: 1.2rem 1.5rem .4rem; margin: 2.2rem 0; background: var(--accent-soft); }
+.reference-project h2 { margin-top: .2rem; }
 dialog { width: min(620px,calc(100% - 2rem)); max-height: calc(100dvh - 3rem); overflow: auto; border: 1px solid var(--line); border-radius: .75rem; padding: 1.75rem; background: var(--surface); color: var(--ink); }
 dialog::backdrop { background: rgb(20 35 29 / .5); }
 .dialog-heading { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
@@ -280,8 +284,6 @@ dialog::backdrop { background: rgb(20 35 29 / .5); }
 @media (forced-colors: active) { .focus-mode :is(.reading-step, .lesson-header, .lesson-footer, .track-title) { filter: none !important; opacity: 1 !important; } .reading-step.active { border-color: Highlight; } button, .reference-card { border: 1px solid ButtonText; } pre, pre code, code, .console-output { background: Canvas; color: CanvasText; } pre { border: 1px solid CanvasText; } .code-mark { background: Mark; color: MarkText; box-shadow: none; } .example-tabs button[aria-selected=true] { outline: 3px solid Highlight; outline-offset: -3px; } .lesson-header { border-top-color: CanvasText; } }
 @media print { .site-header, .lesson-bar, .example-bar, .speech-player, .workshop, .site-footer, .lesson-bottom { display: none; } .example-pane[hidden] { display: block !important; } .example-pane.example-result, .example-pane.example-extra { display: none !important; } .reading-step { display: block; } .reading-step { filter: none !important; opacity: 1 !important; break-inside: avoid; } }
 /* Prosjektvelger (Samspill): ett prosjekt vises om gangen */
-.project-picker { margin-bottom: 1.5rem; padding: 1.2rem 1.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); scroll-margin-top: 1rem; }
-.project-picker h2 { margin: 0 0 .5rem; font-size: 1.3rem; }
-.project-picker h3 { margin: 1rem 0 .3rem; font-size: 1rem; }
-.picker-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0 1rem; }
+.project-picker { display: flex; flex: 1; min-width: 0; align-items: center; gap: .6rem; font-size: .88rem; }
+.project-select { flex: 1; min-width: 0; min-height: 44px; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--surface); color: var(--ink); font-weight: 600; }
 .project-bottom .bottom-actions { display: flex; gap: .75rem; flex-wrap: wrap; }

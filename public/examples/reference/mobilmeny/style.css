@@ -1,0 +1,7 @@
+header { display: flex; justify-content: space-between; align-items: center; background: #174f42; color: white; padding: .8rem 1rem; }
+.logo { font-weight: bold; }
+#meny-knapp { background: none; color: white; border: 2px solid white; border-radius: 6px; padding: .3rem .8rem; }
+/* Stilen følger tilstanden, så den alltid stemmer med det skjermleseren hører */
+#meny-knapp[aria-expanded="true"] { background: white; color: #174f42; }
+nav ul { list-style: none; margin: 0; padding: 0; background: #e9f0e9; }
+nav a { display: block; padding: .7rem 1rem; color: #174f42; }

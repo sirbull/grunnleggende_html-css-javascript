@@ -1,0 +1,14 @@
+.resultater { padding: 0; list-style-position: inside; }
+.resultater li { padding: .5rem .8rem; }
+
+/* Annenhver rad */
+.resultater li:nth-child(even) { background: #f3f1ea; }
+
+/* Vinneren */
+.resultater li:first-child { font-weight: bold; background: #fff1a8; }
+
+/* Sistemann */
+.resultater li:last-child { color: #4f5f58; font-style: italic; }
+
+/* De tre første */
+.resultater li:nth-child(-n + 3)::after { content: " 🏅"; }

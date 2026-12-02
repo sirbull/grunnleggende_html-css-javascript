@@ -1,0 +1,16 @@
+body { padding: 0; margin: 0; }
+.topp { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem; background: #174f42; color: white; }
+.logo { margin: 0; font-weight: bold; }
+nav a { color: white; margin-left: 1rem; }
+main { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; padding: 1rem; }
+aside { background: #f3f1ea; padding: 1rem; border-radius: 8px; }
+footer { padding: 1rem; border-top: 1px solid #ccc; }
+button { margin: 0 1rem 1rem; }
+@media (max-width: 600px) { main { grid-template-columns: 1fr; } }
+
+/* Slås på med knappen: viser navnet på hvert område */
+.vis :is(header, nav, main, article, section, aside, footer) { outline: 2px dashed #a13e1d; position: relative; }
+.vis :is(header, nav, main, article, section, aside, footer)::before {
+  content: attr(data-navn); position: absolute; top: 0; right: 0;
+  background: #a13e1d; color: white; font: 12px monospace; padding: 2px 6px;
+}

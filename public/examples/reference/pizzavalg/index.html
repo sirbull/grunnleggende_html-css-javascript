@@ -1,0 +1,27 @@
+<h1>Lag din pizza</h1>
+
+<form id="pizza">
+  <label for="storrelse">Størrelse</label>
+  <select id="storrelse" name="storrelse">
+    <option value="liten">Liten (25 cm)</option>
+    <option value="medium" selected>Medium (30 cm)</option>
+    <option value="stor">Stor (38 cm)</option>
+  </select>
+
+  <fieldset>
+    <legend>Bunn</legend>
+    <label><input type="radio" name="bunn" value="tynn" checked> Tynn</label>
+    <label><input type="radio" name="bunn" value="tykk"> Tykk</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Fyll</legend>
+    <label><input type="checkbox" name="fyll" value="ost" checked> Ekstra ost</label>
+    <label><input type="checkbox" name="fyll" value="sopp"> Sopp</label>
+    <label><input type="checkbox" name="fyll" value="ananas"> Ananas</label>
+  </fieldset>
+
+  <button type="submit">Vis bestillingen</button>
+</form>
+
+<pre id="resultat"></pre>

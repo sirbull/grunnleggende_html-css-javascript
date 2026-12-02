@@ -1,0 +1,6 @@
+table { border-collapse: collapse; width: 100%; }
+caption { font-weight: bold; text-align: left; margin-bottom: .5rem; }
+th, td { border: 1px solid #b9c4bd; padding: .5rem .7rem; text-align: left; }
+thead th { background: #174f42; color: white; }
+tbody th { background: #f3f1ea; }
+tbody tr:hover { background: #fff8d6; }

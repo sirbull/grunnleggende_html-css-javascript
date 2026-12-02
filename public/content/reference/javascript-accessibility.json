@@ -12,27 +12,36 @@
     "when": "Bruk let for tilstand som endrer seg, for eksempel en teller.",
     "mistakes": "Variabelen kan ikke brukes før den er initialisert.",
     "aliases": [
-      "variabel endre verdi let vs const",
       "let"
     ],
     "keywords": [
-      "variabel",
-      "endre",
-      "verdi",
       "let",
-      "vs",
-      "const"
+      "variabel",
+      "endre verdi",
+      "teller",
+      "oppdatere variabel",
+      "let vs const",
+      "let vs var",
+      "var"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nlet antall = 1;\nantall += 1;\nvis(antall);"
-    },
-    "lesson": "#/javascript/basic/js-variables"
+    "lesson": "#/javascript/basic/js-variables",
+    "example": "examples/reference/poengteller",
+    "projectTitle": "Poengteller for et spill",
+    "tryIt": "`poeng` er `let` fordi verdien endrer seg hver gang du trykker. Prøv å bytte `let` til `const` og trykk på knappen.",
+    "examples": [
+      {
+        "title": "En teller",
+        "code": "let antall = 0;\nantall = antall + 1;\nantall++; // kortform"
+      },
+      {
+        "title": "Verdi som bestemmes senere",
+        "code": "let hilsen;\nif (time < 12) hilsen = \"God morgen\";\nelse hilsen = \"God dag\";"
+      }
+    ]
   },
   {
     "id": "js-string",
@@ -52,20 +61,34 @@
     ],
     "keywords": [
       "string",
-      "streng",
       "tekst",
-      "datatyper"
+      "streng",
+      "tekststreng",
+      "anførselstegn",
+      "length",
+      "sette sammen tekst",
+      "toUpperCase",
+      "includes",
+      "trim"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst navn = \"Ada\";\nvis(navn.toUpperCase());"
-    },
-    "lesson": "#/javascript/basic/js-types"
+    "lesson": "#/javascript/basic/js-types",
+    "example": "examples/reference/datatyper",
+    "projectTitle": "Profilside med ulike datatyper",
+    "tryIt": "`navn` er en string. Se radene `navn.length` og `\"Hei \" + navn`. Se også at `\"5\" + 5` blir `\"55\"`, fordi tekst limes sammen. Bytt navnet til ditt eget.",
+    "examples": [
+      {
+        "title": "Nyttige tekstmetoder",
+        "code": "\"Hei\".length;              // 3\n\"hei\".toUpperCase();       // \"HEI\"\n\"  hei  \".trim();          // \"hei\"\n\"bananer\".includes(\"nan\"); // true"
+      },
+      {
+        "title": "Lim sammen",
+        "code": "const hilsen = \"Hei, \" + navn + \"!\";\nconst hilsen2 = `Hei, ${navn}!`; // template literal"
+      }
+    ]
   },
   {
     "id": "js-number",
@@ -87,18 +110,32 @@
       "number",
       "tall",
       "regne",
-      "datatyper"
+      "heltall",
+      "desimaltall",
+      "Number()",
+      "tekst til tall",
+      "NaN",
+      "toFixed",
+      "avrunde"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst pris = Number(\"35\");\nvis(pris * 2);"
-    },
-    "lesson": "#/javascript/basic/js-types"
+    "lesson": "#/javascript/basic/js-types",
+    "example": "examples/reference/datatyper",
+    "projectTitle": "Profilside med ulike datatyper",
+    "tryIt": "`alder` er et number. Trykk «Ha bursdag». Tallet øker med 1. Se at `5 + 5` blir 10, men `\"5\" + 5` blir `\"55\"`.",
+    "examples": [
+      {
+        "title": "Tekst fra input må gjøres om til tall",
+        "code": "const antall = Number(felt.value); // \"3\" → 3\nconst sum = antall * 20;"
+      },
+      {
+        "title": "Avrunding",
+        "code": "Math.round(4.6);     // 5\n(19.987).toFixed(2); // \"19.99\"\nMath.floor(Math.random() * 6) + 1; // terning"
+      }
+    ]
   },
   {
     "id": "js-boolean",
@@ -113,27 +150,38 @@
     "when": "Bruk boolske verdier til valg, tilstander og sammenligninger..",
     "mistakes": "Teksten \"false\" er ikke den boolske verdien false; en ikke-tom streng regnes som sann i en betingelse.",
     "aliases": [
-      "boolean boolsk sann usann true false",
       "Booleans"
     ],
     "keywords": [
       "boolean",
-      "boolsk",
-      "sann",
-      "usann",
       "true",
-      "false"
+      "false",
+      "sann usann",
+      "ja nei",
+      "av på",
+      "sannhetsverdi",
+      "truthy",
+      "falsy",
+      "bool"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst ferdig = 3 > 2;\nvis(ferdig);"
-    },
-    "lesson": "#/javascript/basic/js-boolean"
+    "lesson": "#/javascript/basic/js-boolean",
+    "example": "examples/reference/datatyper",
+    "projectTitle": "Profilside med ulike datatyper",
+    "tryIt": "`harKjaeledyr` er `true`. `alder >= 13` gir også en boolean. Endre alderen til 10 og se resultatet.",
+    "examples": [
+      {
+        "title": "Av/på-verdi",
+        "code": "let menyErApen = false;\nknapp.addEventListener(\"click\", () => {\n  menyErApen = !menyErApen; // snu\n});"
+      },
+      {
+        "title": "Sammenligninger gir boolean",
+        "code": "const voksen = alder >= 18;  // true eller false\nif (voksen) { … }"
+      }
+    ]
   },
   {
     "id": "js-null",
@@ -153,20 +201,30 @@
     ],
     "keywords": [
       "null",
-      "tom",
-      "ingen",
-      "verdi"
+      "ingen verdi",
+      "tom verdi",
+      "nullstille",
+      "querySelector gir null",
+      "cannot read properties of null"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst mangler = document.querySelector(\".finnes-ikke\");\nvis(mangler === null);"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-text"
+    "lesson": "#/javascript/intermediate/js-dom-text",
+    "example": "examples/reference/datatyper",
+    "projectTitle": "Profilside med ulike datatyper",
+    "tryIt": "`favorittfilm` er `null`. Den er bevisst satt til «ingen verdi». Gi den en film som verdi og se at typen blir string.",
+    "examples": [
+      {
+        "title": "querySelector gir null når den ikke finner noe",
+        "code": "const boks = document.querySelector(\"#finnes-ikke\"); // null\nboks.textContent = \"Hei\"; // Feil: Cannot read properties of null"
+      },
+      {
+        "title": "Nullstill med vilje",
+        "code": "let valgtProdukt = null;"
+      }
+    ]
   },
   {
     "id": "js-undefined",
@@ -187,17 +245,29 @@
     "keywords": [
       "undefined",
       "udefinert",
-      "mangler"
+      "ingen verdi",
+      "mangler",
+      "is not defined",
+      "glemt verdi",
+      "undefined vs null"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nlet svar;\nvis(String(svar));"
-    }
+    "example": "examples/reference/datatyper",
+    "projectTitle": "Profilside med ulike datatyper",
+    "tryIt": "`telefon` er deklarert uten verdi og er derfor `undefined`. Skriv `let telefon = \"12345678\";` og se forskjellen.",
+    "examples": [
+      {
+        "title": "Hvor undefined dukker opp",
+        "code": "let x;                 // undefined\nconst person = {};\nperson.alder;          // undefined\nfunction f() {}\nf();                   // undefined (ingen return)"
+      },
+      {
+        "title": "Reserveverdi",
+        "code": "const navn = bruker.navn ?? \"Gjest\";"
+      }
+    ]
   },
   {
     "id": "js-arrays",
@@ -219,18 +289,37 @@
       "array",
       "liste",
       "samling",
-      "indeks"
+      "push",
+      "pop",
+      "length",
+      "indeks",
+      "flere verdier",
+      "liste i javascript",
+      "includes",
+      "splice"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst fag = [\"HTML\", \"CSS\", \"JavaScript\"];\nvis(fag[0] + \", antall: \" + fag.length);"
-    },
-    "lesson": "#/javascript/intermediate/js-arrays"
+    "lesson": "#/javascript/intermediate/js-arrays",
+    "example": "examples/reference/spilleliste",
+    "projectTitle": "Spilleliste med array",
+    "tryIt": "Spillelisten er et array. Legg til og fjern sanger og se `length`, `[0]` og den siste sangen endre seg. Se i JS-fanen hvordan `push`, `pop` og `shift` brukes.",
+    "examples": [
+      {
+        "title": "Lage og lese",
+        "code": "const farger = [\"rød\", \"grønn\", \"blå\"];\nfarger[0];        // \"rød\" (indeks starter på 0)\nfarger.length;    // 3"
+      },
+      {
+        "title": "Endre",
+        "code": "farger.push(\"gul\");     // legg til sist\nfarger.pop();           // fjern sist\nfarger.includes(\"blå\"); // true\nfarger.indexOf(\"grønn\");// 1"
+      },
+      {
+        "title": "Gå gjennom alle",
+        "code": "for (const farge of farger) {\n  console.log(farge);\n}"
+      }
+    ]
   },
   {
     "id": "js-objects",
@@ -249,21 +338,39 @@
       "Objekter"
     ],
     "keywords": [
-      "object",
       "objekt",
-      "egenskap",
-      "data"
+      "object",
+      "egenskaper",
+      "nøkkel verdi",
+      "key value",
+      "punktum notasjon",
+      "samle data",
+      "person objekt",
+      "klammeparentes",
+      "property"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst film = { tittel: \"Skogsturen\", aar: 2025 };\nvis(film.tittel);"
-    },
-    "lesson": "#/javascript/intermediate/js-objects"
+    "lesson": "#/javascript/intermediate/js-objects",
+    "example": "examples/reference/kontaktkort",
+    "projectTitle": "Kontaktkort fra et objekt",
+    "tryIt": "`kontakt` er et objekt med `navn`, `alder`, `by` og `hobbyer`. Trykk på knappene og se objektet endre seg nederst. Legg til egenskapen `epost` selv.",
+    "examples": [
+      {
+        "title": "Lage og lese",
+        "code": "const film = { tittel: \"Elling\", år: 2001 };\nfilm.tittel;      // \"Elling\"\nfilm[\"år\"];       // 2001"
+      },
+      {
+        "title": "Liste med objekter",
+        "code": "const elever = [\n  { navn: \"Ada\", poeng: 12 },\n  { navn: \"Linus\", poeng: 9 },\n];\nfor (const elev of elever) console.log(elev.navn);"
+      },
+      {
+        "title": "Hent ut flere egenskaper på én gang",
+        "code": "const { navn, alder } = kontakt;"
+      }
+    ]
   },
   {
     "id": "js-operators",
@@ -282,22 +389,42 @@
       "Operatorer"
     ],
     "keywords": [
-      "operator",
-      "pluss",
-      "minus",
-      "gange",
-      "sammenligning"
+      "operatorer",
+      "regne",
+      "pluss minus gange dele",
+      "sammenligne",
+      "===",
+      "==",
+      "&&",
+      "||",
+      "!",
+      "modulo",
+      "%",
+      "ternary",
+      "og eller ikke"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst pris = 30;\nvis((pris * 3) <= 100);"
-    },
-    "lesson": "#/javascript/basic/js-operators"
+    "lesson": "#/javascript/basic/js-operators",
+    "example": "examples/reference/handlekurv-sum",
+    "projectTitle": "Handlekurv som regner",
+    "tryIt": "Endre pris og antall og kryss av for medlem. Hver linje viser en operator i bruk: `*`, `-`, `>=`, `%`, `===` og `&&`. Endre grensen for gratis frakt.",
+    "examples": [
+      {
+        "title": "Regning",
+        "code": "10 + 3   // 13\n10 - 3   // 7\n10 * 3   // 30\n10 / 3   // 3.333…\n10 % 3   // 1 (rest)\n2 ** 3   // 8 (opphøyd i)"
+      },
+      {
+        "title": "Sammenligning – bruk alltid ===",
+        "code": "5 === 5      // true\n5 === \"5\"    // false (ulik type)\n5 == \"5\"     // true  (unngå)"
+      },
+      {
+        "title": "Og, eller, ikke",
+        "code": "if (alder >= 13 && harSamtykke) { … }\nif (erHelg || erFerie) { … }\nif (!innlogget) { … }"
+      }
+    ]
   },
   {
     "id": "js-if",
@@ -318,20 +445,37 @@
     "keywords": [
       "if",
       "else",
+      "else if",
+      "betingelse",
       "hvis",
-      "ellers",
-      "betingelse"
+      "valg",
+      "sjekke om",
+      "condition",
+      "hvis ellers",
+      "beslutning"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst alder = 18;\nif (alder >= 18) { vis(\"Voksenbillett\"); }\nelse { vis(\"Ungdomsbillett\"); }"
-    },
-    "lesson": "#/javascript/basic/js-if"
+    "lesson": "#/javascript/basic/js-if",
+    "example": "examples/reference/billettautomat",
+    "projectTitle": "Billettautomat med if",
+    "tryIt": "Skriv ulike aldre og trykk «Finn pris». Koden sjekker betingelsene ovenfra og ned og stopper ved den første som er sann. Legg til en ungdomsbillett for 12–17 år.",
+    "examples": [
+      {
+        "title": "Hvis … ellers",
+        "code": "if (poeng >= 50) {\n  melding = \"Bestått!\";\n} else {\n  melding = \"Prøv igjen.\";\n}"
+      },
+      {
+        "title": "Sjekk at feltet ikke er tomt",
+        "code": "if (felt.value.trim() === \"\") {\n  feil.textContent = \"Skriv inn navnet ditt.\";\n  return;\n}"
+      },
+      {
+        "title": "Kortform for to valg",
+        "code": "const tekst = erPå ? \"Skru av\" : \"Skru på\";"
+      }
+    ]
   },
   {
     "id": "js-switch",
@@ -352,18 +496,30 @@
     "keywords": [
       "switch",
       "case",
-      "valg",
-      "alternativer"
+      "break",
+      "default",
+      "mange valg",
+      "flere alternativer",
+      "i stedet for mange if",
+      "meny valg"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst fag = \"css\";\nswitch (fag) {\n  case \"html\": vis(\"Struktur\"); break;\n  case \"css\": vis(\"Utseende\"); break;\n  default: vis(\"Et annet fag\");\n}"
-    }
+    "example": "examples/reference/dagens-meny",
+    "projectTitle": "Dagens meny med switch",
+    "tryIt": "Velg ulike dager. Onsdag og torsdag deler samme `case`. Fjern `break` etter mandag og se at tirsdagsretten «lekker» inn.",
+    "examples": [
+      {
+        "title": "Reagere på taster",
+        "code": "switch (event.key) {\n  case \"ArrowLeft\":  flyttVenstre(); break;\n  case \"ArrowRight\": flyttHøyre();   break;\n  case \"Escape\":     lukk();         break;\n}"
+      },
+      {
+        "title": "Alternativ: et objekt som oppslag",
+        "code": "const retter = { mandag: \"Spaghetti\", tirsdag: \"Taco\" };\nconst rett = retter[dag] ?? \"Stengt\";"
+      }
+    ]
   },
   {
     "id": "js-for",
@@ -383,20 +539,33 @@
     ],
     "keywords": [
       "for",
-      "løkke",
+      "for løkke",
       "loop",
-      "teller"
+      "gjenta",
+      "telle",
+      "i++",
+      "løkke",
+      "repetere",
+      "gjøre noe mange ganger"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst tall = [];\nfor (let i = 1; i <= 3; i++) { tall.push(i); }\nvis(tall.join(\", \"));"
-    },
-    "lesson": "#/javascript/basic/js-for"
+    "lesson": "#/javascript/basic/js-for",
+    "example": "examples/reference/lokker",
+    "projectTitle": "Gangetabell, navneliste og terningkast",
+    "tryIt": "Gangetabellen lages av en `for`-løkke som teller fra 1 til 10. Endre `i <= 10` til `i <= 20`, eller tell baklengs med `i--`.",
+    "examples": [
+      {
+        "title": "Tell fra 1 til 5",
+        "code": "for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}"
+      },
+      {
+        "title": "Lag 20 stjerner",
+        "code": "let stjerner = \"\";\nfor (let i = 0; i < 20; i++) stjerner += \"★\";"
+      }
+    ]
   },
   {
     "id": "js-for-of",
@@ -415,22 +584,33 @@
       "for...of"
     ],
     "keywords": [
-      "for",
-      "of",
-      "løkke",
-      "array",
-      "verdier"
+      "for of",
+      "for...of",
+      "gå gjennom liste",
+      "iterere",
+      "hvert element",
+      "foreach",
+      "løkke over array",
+      "loop array"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst fag = [\"HTML\", \"CSS\"];\nfor (const navn of fag) { console.log(navn); }\nvis(fag.join(\" og \"));"
-    },
-    "lesson": "#/javascript/intermediate/js-array-loops"
+    "lesson": "#/javascript/intermediate/js-array-loops",
+    "example": "examples/reference/lokker",
+    "projectTitle": "Gangetabell, navneliste og terningkast",
+    "tryIt": "Hilsenene lages med `for (const venn of venner)`. Legg til ditt eget navn i arrayet `venner`.",
+    "examples": [
+      {
+        "title": "Gjør noe med alle knapper",
+        "code": "for (const knapp of document.querySelectorAll(\"button\")) {\n  knapp.addEventListener(\"click\", trykket);\n}"
+      },
+      {
+        "title": "Summer en liste",
+        "code": "let sum = 0;\nfor (const pris of [49, 120, 35]) sum += pris;"
+      }
+    ]
   },
   {
     "id": "js-while",
@@ -450,20 +630,31 @@
     ],
     "keywords": [
       "while",
-      "mens",
-      "løkke",
-      "loop"
+      "while løkke",
+      "så lenge",
+      "gjenta til",
+      "uendelig løkke",
+      "do while",
+      "løkke uten antall"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nlet antall = 0;\nwhile (antall < 3) { antall++; }\nvis(antall);"
-    },
-    "lesson": "#/javascript/basic/js-loops"
+    "lesson": "#/javascript/basic/js-loops",
+    "example": "examples/reference/lokker",
+    "projectTitle": "Gangetabell, navneliste og terningkast",
+    "tryIt": "Trykk «Kast». `while` kaster terningen helt til den viser 6. Du vet ikke på forhånd hvor mange kast det blir. Endre målet til 1.",
+    "examples": [
+      {
+        "title": "Gjett til riktig",
+        "code": "let gjett = 0;\nwhile (gjett !== hemmelig) {\n  gjett = nyttGjett();\n}"
+      },
+      {
+        "title": "Pass på at løkken stopper",
+        "code": "let i = 0;\nwhile (i < 5) {\n  i++; // glemmer du denne, går den for alltid\n}"
+      }
+    ]
   },
   {
     "id": "js-arrow",
@@ -482,22 +673,32 @@
       "Pilfunksjoner"
     ],
     "keywords": [
-      "arrow",
-      "function",
+      "arrow function",
       "pilfunksjon",
-      "function",
-      "declaration"
+      "=>",
+      "pil",
+      "kort funksjon",
+      "anonym funksjon",
+      "callback"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst dobbel = tall => tall * 2;\nvis(dobbel(4));"
-    },
-    "lesson": "#/javascript/advanced/js-callbacks"
+    "lesson": "#/javascript/advanced/js-callbacks",
+    "example": "examples/reference/tipskalkulator",
+    "projectTitle": "Tipskalkulator med funksjoner",
+    "tryIt": "`delPa` er en pilfunksjon: `(sum, antall) => sum / antall`. Uten klammer returneres svaret automatisk. Skriv om `beregnTips` som en pilfunksjon.",
+    "examples": [
+      {
+        "title": "Samme funksjon på tre måter",
+        "code": "function dobbel(x) { return x * 2; }\nconst dobbel = (x) => { return x * 2; };\nconst dobbel = x => x * 2;"
+      },
+      {
+        "title": "Typisk i lyttere og map",
+        "code": "knapp.addEventListener(\"click\", () => teller++);\nconst doble = tall.map(t => t * 2);"
+      }
+    ]
   },
   {
     "id": "js-parameters",
@@ -518,19 +719,26 @@
     "keywords": [
       "parameter",
       "argument",
-      "funksjon",
-      "input"
+      "input til funksjon",
+      "sende verdi",
+      "standardverdi",
+      "default parameter",
+      "flere parametere"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nfunction hilsen(navn) { return `Hei, ${navn}!`; }\nvis(hilsen(\"Ada\"));"
-    },
-    "lesson": "#/javascript/basic/js-parameters"
+    "lesson": "#/javascript/basic/js-parameters",
+    "example": "examples/reference/tipskalkulator",
+    "projectTitle": "Tipskalkulator med funksjoner",
+    "tryIt": "`beregnTips(belop, prosent)` har to parametere. Når den kalles med `beregnTips(600, 10)`, blir `belop` 600 og `prosent` 10. Gi `prosent` standardverdien 10: `prosent = 10`.",
+    "examples": [
+      {
+        "title": "Parameter med standardverdi",
+        "code": "function hils(navn = \"Gjest\") {\n  return \"Hei, \" + navn;\n}\nhils();        // \"Hei, Gjest\"\nhils(\"Ola\");   // \"Hei, Ola\""
+      }
+    ]
   },
   {
     "id": "js-return",
@@ -550,19 +758,31 @@
     ],
     "keywords": [
       "return",
+      "returnere",
+      "gi tilbake",
+      "svar fra funksjon",
       "returverdi",
-      "resultat"
+      "avslutte funksjon",
+      "funksjon gir undefined"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nfunction total(pris, antall) { return pris * antall; }\nvis(total(25, 4));"
-    },
-    "lesson": "#/javascript/basic/js-return"
+    "lesson": "#/javascript/basic/js-return",
+    "example": "examples/reference/tipskalkulator",
+    "projectTitle": "Tipskalkulator med funksjoner",
+    "tryIt": "`beregnTips` bruker `return` for å gi et svar tilbake. Fjern ordet `return` og se at resultatet blir `NaN`, fordi funksjonen da gir `undefined`.",
+    "examples": [
+      {
+        "title": "Gi tilbake et svar",
+        "code": "function areal(b, h) {\n  return b * h;\n}\nconst rom = areal(4, 5); // 20"
+      },
+      {
+        "title": "Stopp tidlig",
+        "code": "function lagre() {\n  if (!felt.value) return; // ingenting å lagre\n  …\n}"
+      }
+    ]
   },
   {
     "id": "js-scope",
@@ -583,19 +803,32 @@
     "keywords": [
       "scope",
       "rekkevidde",
-      "variabel",
-      "closure"
+      "synlighet",
+      "lokal variabel",
+      "global variabel",
+      "is not defined",
+      "blokk",
+      "variabel forsvinner",
+      "variabel nullstilles"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst navn = \"Ada\";\nfunction hils() { const melding = `Hei, ${navn}`; return melding; }\nvis(hils());"
-    },
-    "lesson": "#/javascript/advanced/js-scope"
+    "lesson": "#/javascript/advanced/js-scope",
+    "example": "examples/reference/scope-hus",
+    "projectTitle": "Variabler inni og utenfor funksjoner",
+    "tryIt": "Klikk flere ganger. `totaltAntall` ligger utenfor funksjonen og husker verdien. `iDetteKlikket` lages på nytt hver gang og er alltid 1. Fjern `//` foran `console.log(partall)` og se feilen.",
+    "examples": [
+      {
+        "title": "Variabelen må ligge utenfor for å huske",
+        "code": "// Feil: starter på 0 hver gang\nknapp.onclick = () => { let antall = 0; antall++; };\n\n// Riktig\nlet antall = 0;\nknapp.onclick = () => { antall++; };"
+      },
+      {
+        "title": "Blokk-scope med let og const",
+        "code": "if (true) {\n  const hemmelig = 42;\n}\nconsole.log(hemmelig); // ReferenceError"
+      }
+    ]
   },
   {
     "id": "js-templates",
@@ -614,21 +847,34 @@
       "Template literals"
     ],
     "keywords": [
-      "template",
-      "literal",
+      "template literal",
+      "template string",
       "backtick",
-      "tekst",
-      "variabel"
+      "`",
+      "${}",
+      "sette inn variabel i tekst",
+      "flere linjer tekst",
+      "string interpolation",
+      "mal"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst navn = \"Ada\";\nvis(`Hei, ${navn}!`);"
-    }
+    "example": "examples/reference/bursdagskort",
+    "projectTitle": "Bursdagskort med template literals",
+    "tryIt": "Endre feltene og se kortet oppdatere seg. Teksten lages med backticks og `${…}`. Se at `${alder + 1}` regner ut svaret direkte. Legg til en linje med dagens dato.",
+    "examples": [
+      {
+        "title": "Variabler i tekst",
+        "code": "const tekst = `Hei, ${navn}! Du har ${antall} nye meldinger.`;"
+      },
+      {
+        "title": "Lage HTML",
+        "code": "liste.innerHTML += `<li>${vare.navn} – ${vare.pris} kr</li>`;",
+        "note": "Hvis teksten kommer fra brukeren, bør du lage elementer med `textContent` i stedet."
+      }
+    ]
   },
   {
     "id": "js-console",
@@ -647,22 +893,40 @@
       "console.log()"
     ],
     "keywords": [
-      "console",
-      "log",
+      "console.log",
       "konsoll",
+      "console",
       "feilsøking",
-      "debug"
+      "debug",
+      "debugging",
+      "skrive ut verdi",
+      "utviklerverktøy",
+      "f12",
+      "console.error",
+      "console.table"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconsole.log(\"Regnestykket:\", 3 * 4);\nvis(\"Se konsollen under resultatet.\");"
-    },
-    "lesson": "#/javascript/basic/js-console"
+    "lesson": "#/javascript/basic/js-console",
+    "example": "examples/reference/konsoll-detektiv",
+    "projectTitle": "Finn feilen med konsollen",
+    "tryIt": "Trykk «Regn ut sum». Summen blir rar. Følg `console.log`-linjene i konsollen og finn hvor det går galt. (Hint: se på `typeof`.) Rett feilen.",
+    "examples": [
+      {
+        "title": "Sjekk hva en variabel inneholder",
+        "code": "console.log(\"navn er:\", navn);"
+      },
+      {
+        "title": "Fant koden elementet?",
+        "code": "const knapp = document.querySelector(\"#lagre\");\nconsole.log(knapp); // null betyr at den ikke ble funnet"
+      },
+      {
+        "title": "Flere varianter",
+        "code": "console.table(elever);  // tabell\nconsole.error(\"Noe gikk galt\");\nconsole.warn(\"Pass på\");"
+      }
+    ]
   },
   {
     "id": "js-json-parse",
@@ -681,22 +945,32 @@
       "JSON.parse()"
     ],
     "keywords": [
-      "JSON",
+      "JSON.parse",
       "parse",
-      "lese",
-      "tekst",
-      "data"
+      "lese json",
+      "tekst til objekt",
+      "json til javascript",
+      "unexpected token",
+      "tolke json"
     ],
     "related": [
       "what-is-json",
       "js-json-stringify"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst film = JSON.parse('{\"tittel\":\"Skogsturen\"}');\nvis(film.tittel);"
-    },
-    "lesson": "#/javascript/advanced/js-storage"
+    "lesson": "#/javascript/advanced/js-storage",
+    "example": "examples/reference/turdata-json",
+    "projectTitle": "Turlogg som JSON",
+    "tryIt": "`JSON.parse` gjør teksten i `<pre id=\"kilde\">` om til et objekt, så vi kan bruke `tur.tittel`. Fjern et anførselstegn i HTML-fanen og se feilen i konsollen.",
+    "examples": [
+      {
+        "title": "Les lagret data",
+        "code": "const tekst = localStorage.getItem(\"innstillinger\");\nconst innstillinger = JSON.parse(tekst) ?? {};"
+      },
+      {
+        "title": "Sikkert mot ødelagt JSON",
+        "code": "try {\n  const data = JSON.parse(tekst);\n} catch {\n  console.error(\"Ugyldig JSON\");\n}"
+      }
+    ]
   },
   {
     "id": "js-json-stringify",
@@ -715,22 +989,32 @@
       "JSON.stringify()"
     ],
     "keywords": [
-      "JSON",
+      "JSON.stringify",
       "stringify",
-      "objekt",
-      "til",
-      "tekst"
+      "objekt til tekst",
+      "lagre objekt",
+      "javascript til json",
+      "skrive json",
+      "serialisere"
     ],
     "related": [
       "what-is-json",
       "js-json-parse"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst film = { tittel: \"Skogsturen\" };\nvis(JSON.stringify(film));"
-    },
-    "lesson": "#/javascript/advanced/js-storage"
+    "lesson": "#/javascript/advanced/js-storage",
+    "example": "examples/reference/turdata-json",
+    "projectTitle": "Turlogg som JSON",
+    "tryIt": "Trykk «Gjør om til JSON». Objektet blir pen tekst med `JSON.stringify(nyTur, null, 2)`. Fjern `null, 2` og se at alt havner på én linje.",
+    "examples": [
+      {
+        "title": "Lagre i localStorage",
+        "code": "localStorage.setItem(\"kurv\", JSON.stringify(kurv));"
+      },
+      {
+        "title": "Se innholdet i et objekt",
+        "code": "console.log(JSON.stringify(bruker, null, 2));"
+      }
+    ]
   },
   {
     "id": "js-promise",
@@ -751,19 +1035,32 @@
     "keywords": [
       "promise",
       "løfte",
+      "then",
       "asynkron",
-      "then"
+      "vente på",
+      "senere",
+      "resolve",
+      "pending",
+      ".then .catch"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nPromise.resolve(\"Data er klare\").then(tekst => vis(tekst));"
-    },
-    "lesson": "#/javascript/advanced/js-async"
+    "lesson": "#/javascript/advanced/js-async",
+    "example": "examples/reference/vaermelding",
+    "projectTitle": "Værmelding som hentes med fetch",
+    "tryIt": "`vent(800)` returnerer et Promise, et løfte om at noe blir ferdig senere. Det gjør `fetch` også. Se kommentaren nederst for den samme koden skrevet med `.then`.",
+    "examples": [
+      {
+        "title": "Bruk et Promise med then",
+        "code": "fetch(\"data.json\")\n  .then(svar => svar.json())\n  .then(data => console.log(data))\n  .catch(feil => console.error(feil));"
+      },
+      {
+        "title": "Lag en pause",
+        "code": "const vent = ms => new Promise(ferdig => setTimeout(ferdig, ms));\nawait vent(1000); // ett sekund"
+      }
+    ]
   },
   {
     "id": "js-async",
@@ -783,19 +1080,30 @@
     ],
     "keywords": [
       "async",
-      "asynkron",
-      "funksjon"
+      "async function",
+      "asynkron funksjon",
+      "await is only valid",
+      "async await",
+      "asynkron kode"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nasync function hentHilsen() { return \"Hei!\"; }\nvis(await hentHilsen());"
-    },
-    "lesson": "#/javascript/advanced/js-async"
+    "lesson": "#/javascript/advanced/js-async",
+    "example": "examples/reference/vaermelding",
+    "projectTitle": "Værmelding som hentes med fetch",
+    "tryIt": "`hentVaer` er en `async function`. Bare da kan du bruke `await` inni den. Fjern ordet `async` og se feilen.",
+    "examples": [
+      {
+        "title": "Asynkron funksjon",
+        "code": "async function lastBrukere() {\n  const svar = await fetch(\"brukere.json\");\n  return svar.json();\n}"
+      },
+      {
+        "title": "Async pilfunksjon i en lytter",
+        "code": "knapp.addEventListener(\"click\", async () => {\n  const data = await lastBrukere();\n});"
+      }
+    ]
   },
   {
     "id": "js-await",
@@ -816,18 +1124,30 @@
     "keywords": [
       "await",
       "vente",
-      "asynkron"
+      "vent på svar",
+      "pause kode",
+      "async await",
+      "promise pending",
+      "vente på fetch"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst svar = await Promise.resolve(\"Ferdig\");\nvis(svar);"
-    },
-    "lesson": "#/javascript/advanced/js-async"
+    "lesson": "#/javascript/advanced/js-async",
+    "example": "examples/reference/vaermelding",
+    "projectTitle": "Værmelding som hentes med fetch",
+    "tryIt": "Hver `await` venter på at noe blir ferdig før neste linje kjører. Derfor vises «Henter …» først. Fjern `await` foran `vent(800)` og se at pausen forsvinner.",
+    "examples": [
+      {
+        "title": "Vent, så bruk svaret",
+        "code": "const svar = await fetch(url);\nconst data = await svar.json();\nvis(data);"
+      },
+      {
+        "title": "Glemt await",
+        "code": "const data = svar.json();\nconsole.log(data); // Promise { <pending> } – ikke dataene!"
+      }
+    ]
   },
   {
     "id": "js-try",
@@ -848,20 +1168,33 @@
     "keywords": [
       "try",
       "catch",
-      "feil",
-      "håndtering",
-      "exception"
+      "finally",
+      "throw",
+      "feilhåndtering",
+      "fange feil",
+      "error handling",
+      "unngå krasj",
+      "feilmelding",
+      "Error"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\ntry {\n  JSON.parse(\"ugyldig JSON\");\n} catch (error) {\n  vis(\"Kunne ikke lese dataene.\");\n}"
-    },
-    "lesson": "#/javascript/advanced/js-errors"
+    "lesson": "#/javascript/advanced/js-errors",
+    "example": "examples/reference/trygg-innlesing",
+    "projectTitle": "Innlesing som tåler feil",
+    "tryIt": "Trykk «Les inn». Det virker. Ødelegg JSON-en og prøv igjen. `catch` fanger feilen og viser en vennlig melding i stedet for at koden stopper. Fjern `\"tema\"` for å se `throw` i bruk.",
+    "examples": [
+      {
+        "title": "Henting som kan feile",
+        "code": "try {\n  const svar = await fetch(url);\n  if (!svar.ok) throw new Error(\"Fant ikke data\");\n  vis(await svar.json());\n} catch (feil) {\n  melding.textContent = \"Noe gikk galt. Prøv igjen.\";\n}"
+      },
+      {
+        "title": "Lag din egen feil",
+        "code": "if (alder < 0) throw new Error(\"Alder kan ikke være negativ\");"
+      }
+    ]
   },
   {
     "id": "js-map",
@@ -881,18 +1214,34 @@
     ],
     "keywords": [
       "map",
-      "array",
-      "omforme"
+      "omforme",
+      "gjøre om hvert element",
+      "array map",
+      "transformere",
+      "ny liste fra liste",
+      "lage html fra liste"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst priser = [10, 20, 30];\nvis(priser.map(pris => pris * 2).join(\", \"));"
-    }
+    "example": "examples/reference/filmliste",
+    "projectTitle": "Filmliste med map og filter",
+    "tryIt": "`valgte.map(...)` gjør hver film om til en tekstlinje. Endre map-funksjonen så den viser `\"⭐\".repeat(film.terning)` i stedet for tallet.",
+    "examples": [
+      {
+        "title": "Regn om alle verdiene",
+        "code": "const priser = [100, 250, 80];\nconst medMva = priser.map(p => p * 1.25); // [125, 312.5, 100]"
+      },
+      {
+        "title": "Hent ut én egenskap",
+        "code": "const navn = elever.map(e => e.navn); // [\"Ada\", \"Linus\"]"
+      },
+      {
+        "title": "Lag HTML fra data",
+        "code": "liste.innerHTML = varer.map(v => `<li>${v.navn}</li>`).join(\"\");"
+      }
+    ]
   },
   {
     "id": "js-filter",
@@ -913,18 +1262,34 @@
     "keywords": [
       "filter",
       "filtrere",
-      "array",
-      "søk"
+      "sortere ut",
+      "finne alle som",
+      "array filter",
+      "søk i liste",
+      "fjerne fra liste",
+      "find"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nconst priser = [10, 20, 30];\nvis(priser.filter(pris => pris <= 20).join(\", \"));"
-    }
+    "example": "examples/reference/filmliste",
+    "projectTitle": "Filmliste med map og filter",
+    "tryIt": "Dra i skyveknappen og kryss av for barnefilmer. `filmer.filter(...)` lager en ny liste med bare filmene som passer. Den opprinnelige listen endres ikke. Lag et filter for filmer som starter med «K».",
+    "examples": [
+      {
+        "title": "Bare de som passer",
+        "code": "const voksne = personer.filter(p => p.alder >= 18);"
+      },
+      {
+        "title": "Fjern ett element",
+        "code": "oppgaver = oppgaver.filter(o => o.id !== idSomSkalBort);"
+      },
+      {
+        "title": "Søk i tekst",
+        "code": "const treff = varer.filter(v => v.navn.toLowerCase().includes(sok));"
+      }
+    ]
   },
   {
     "id": "js-import-export",
@@ -945,19 +1310,37 @@
     "keywords": [
       "import",
       "export",
-      "moduler",
-      "filer"
+      "modul",
+      "module",
+      "dele kode i filer",
+      "export default",
+      "type module",
+      "flere js filer",
+      "es modules"
     ],
     "related": [
       "js-function",
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": "label { display: block; margin-top: 1rem; }",
-      "js": "// Hjelper for å vise resultatet i eksempelet:\nconst vis = verdi => document.querySelector(\"#resultat\").textContent = String(verdi);\n\nexport function dobbel(tall) { return tall * 2; }\n// I en annen fil: import { dobbel } from \"./regning.js\";\nvis(dobbel(4));"
-    },
-    "lesson": "#/javascript/advanced/js-modules"
+    "lesson": "#/javascript/advanced/js-modules",
+    "example": "examples/reference/moduler",
+    "projectTitle": "Kode delt i moduler",
+    "tryIt": "«Filen» `matte.js` eksporterer `leggSammen`, `MOMS` og en default-funksjon. Hovedkoden importerer dem. Legg til en ny `export function ganger(a, b)` og bruk den.",
+    "examples": [
+      {
+        "title": "matte.js",
+        "code": "export function leggSammen(a, b) {\n  return a + b;\n}\nexport default function moms(belop) {\n  return belop * 0.25;\n}"
+      },
+      {
+        "title": "main.js",
+        "code": "import moms, { leggSammen } from \"./matte.js\";\nconsole.log(leggSammen(2, 3));"
+      },
+      {
+        "title": "HTML må bruke type=\"module\"",
+        "code": "<script type=\"module\" src=\"main.js\"></script>",
+        "note": "Moduler virker ikke når du åpner HTML-filen direkte fra disken. Bruk en lokal server, for eksempel Live Server i VS Code."
+      }
+    ]
   },
   {
     "id": "dom-query-all",
@@ -977,22 +1360,36 @@
     ],
     "keywords": [
       "querySelectorAll",
-      "query",
-      "selector",
-      "alle",
-      "elementer"
+      "alle elementer",
+      "flere elementer",
+      "NodeList",
+      "liste med elementer",
+      "velge alle knapper",
+      "for hver knapp"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "const punkter = document.querySelectorAll(\"li\");\npunkter.forEach(punkt => punkt.classList.add(\"featured\"));\ndocument.querySelector(\"#resultat\").textContent = `${punkter.length} treff`;"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/finn-elementer",
+    "projectTitle": "Finn elementer på siden",
+    "tryIt": "Skriv `.fravaer` og trykk på knappen. `querySelectorAll` finner alle treffene, og løkken markerer dem. Prøv `.elev`.",
+    "examples": [
+      {
+        "title": "Gjør noe med alle",
+        "code": "for (const bilde of document.querySelectorAll(\"img\")) {\n  bilde.loading = \"lazy\";\n}"
+      },
+      {
+        "title": "Tell treff",
+        "code": "const antall = document.querySelectorAll(\".ferdig\").length;"
+      },
+      {
+        "title": "Vanlig feil",
+        "code": "document.querySelectorAll(\"button\").addEventListener(…); // Feil!\n// En liste har ikke addEventListener – bruk en løkke."
+      }
+    ]
   },
   {
     "id": "dom-by-id",
@@ -1012,20 +1409,31 @@
     ],
     "keywords": [
       "getElementById",
-      "finn",
-      "id"
+      "get element by id",
+      "finn element med id",
+      "hente element id",
+      "document getelementbyid"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "const resultat = document.getElementById(\"resultat\");\nresultat.textContent = \"Funnet med id\";"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/id-adresser",
+    "projectTitle": "id: ett element, én adresse",
+    "tryIt": "Se JS-fanen: `getElementById(\"bytt\")` finner knappen. Legg merke til at det ikke er `#` foran id-en her. Trykk på knappen.",
+    "examples": [
+      {
+        "title": "To måter å gjøre det samme på",
+        "code": "document.getElementById(\"meny\");\ndocument.querySelector(\"#meny\");",
+        "note": "`getElementById` tar bare navnet. `querySelector` trenger `#`."
+      },
+      {
+        "title": "Sjekk om elementet finnes",
+        "code": "const boks = document.getElementById(\"varsel\");\nif (boks) boks.hidden = false;"
+      }
+    ]
   },
   {
     "id": "dom-innerhtml",
@@ -1045,22 +1453,32 @@
     ],
     "keywords": [
       "innerHTML",
-      "textContent",
-      "html",
-      "tekst",
-      "sikkerhet"
+      "sette inn html",
+      "html fra javascript",
+      "xss",
+      "sikkerhet",
+      "innerHTML vs textContent",
+      "lage html med js"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "document.querySelector(\"#resultat\").innerHTML = \"<strong>Fast, betrodd eksempeltekst</strong>\";"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/endre-tekst",
+    "projectTitle": "Endre tekst trygt",
+    "tryIt": "Trykk «Vis med innerHTML». Nå blir `<b>Ola</b>` fet. Det betyr at brukeren kan legge inn HTML på siden din. Handlelisten viser når innerHTML er greit: HTML-en er skrevet av deg.",
+    "examples": [
+      {
+        "title": "Greit: din egen HTML",
+        "code": "kort.innerHTML = \"<h2>Tilbud</h2><p>Bare i dag!</p>\";"
+      },
+      {
+        "title": "Farlig: tekst fra brukeren",
+        "code": "kommentar.innerHTML = felt.value;   // kan kjøre skadelig kode\nkommentar.textContent = felt.value; // trygt"
+      }
+    ]
   },
   {
     "id": "dom-style",
@@ -1080,22 +1498,38 @@
     ],
     "keywords": [
       "style",
-      "endre",
-      "stil",
-      "javascript",
-      "farge"
+      "element.style",
+      "endre css med javascript",
+      "endre farge javascript",
+      "inline stil",
+      "camelCase css",
+      "sette bredde js",
+      "dynamisk stil"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "document.querySelector(\"#resultat\").style.backgroundColor = \"#e9f0e9\";"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/fargevelger-stil",
+    "projectTitle": "Tilpass et kort med style",
+    "tryIt": "Dra i kontrollene. JavaScript setter `kort.style.…` direkte. CSS-navn med bindestrek blir camelCase: `background-color` blir `backgroundColor`. Prøv å fjerne `+ \"px\"` og se at størrelsen slutter å virke.",
+    "examples": [
+      {
+        "title": "Verdier som regnes ut",
+        "code": "fremdrift.style.width = prosent + \"%\";"
+      },
+      {
+        "title": "Fjern en stil igjen",
+        "code": "kort.style.backgroundColor = \"\";"
+      },
+      {
+        "title": "Ofte bedre: bytt klasse",
+        "code": "kort.classList.add(\"valgt\"); // stilen står i CSS",
+        "note": "Bruk `style` når verdien regnes ut. Til faste utseender er klasser ryddigere."
+      }
+    ]
   },
   {
     "id": "dom-create",
@@ -1115,20 +1549,32 @@
     ],
     "keywords": [
       "createElement",
-      "lage",
-      "element"
+      "lage element",
+      "nytt element",
+      "opprette element",
+      "lage html med javascript",
+      "dynamisk element",
+      "legge til element"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "const punkt = document.createElement(\"li\");\npunkt.textContent = \"JavaScript\";\ndocument.querySelector(\"ul\").append(punkt);"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/gjoremalsliste",
+    "projectTitle": "Gjøremålsliste",
+    "tryIt": "Legg til noen gjøremål. Hvert gjøremål lages med `document.createElement(\"li\")`. Elementet finnes ikke på siden før det blir lagt til med `append`.",
+    "examples": [
+      {
+        "title": "Lag, fyll og sett inn",
+        "code": "const p = document.createElement(\"p\");\np.textContent = \"Hei!\";\np.className = \"melding\";\ndocument.body.append(p);"
+      },
+      {
+        "title": "Bilde",
+        "code": "const img = document.createElement(\"img\");\nimg.src = \"katt.jpg\";\nimg.alt = \"En katt som sover\";\ngalleri.append(img);"
+      }
+    ]
   },
   {
     "id": "dom-append",
@@ -1148,21 +1594,34 @@
     ],
     "keywords": [
       "append",
-      "legg",
-      "til",
-      "dom"
+      "appendChild",
+      "prepend",
+      "sette inn",
+      "legge til på siden",
+      "legge element inn i",
+      "før",
+      "etter",
+      "insertAdjacentElement"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "document.querySelector(\"#resultat\").append(\" En ekstra tekst.\");"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/gjoremalsliste",
+    "projectTitle": "Gjøremålsliste",
+    "tryIt": "`punkt.append(tekst, slett)` setter teksten og knappen inn i punktet. Deretter setter `liste.append(punkt)` punktet inn i listen. Bytt til `liste.prepend(punkt)`. Da havner nye gjøremål øverst.",
+    "examples": [
+      {
+        "title": "Sist eller først",
+        "code": "liste.append(nyttPunkt);  // nederst\nliste.prepend(nyttPunkt); // øverst"
+      },
+      {
+        "title": "Flere ting på én gang",
+        "code": "kort.append(tittel, bilde, \"Litt tekst\");"
+      }
+    ]
   },
   {
     "id": "dom-remove",
@@ -1182,20 +1641,36 @@
     ],
     "keywords": [
       "remove",
-      "fjern",
-      "element"
+      "fjerne element",
+      "slette element",
+      "removeChild",
+      "ta bort fra siden",
+      "slett knapp",
+      "tømme liste"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "document.querySelector(\"button\").addEventListener(\"click\", () => { document.querySelector(\"li\")?.remove(); });"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/gjoremalsliste",
+    "projectTitle": "Gjøremålsliste",
+    "tryIt": "Trykk ✕ på et gjøremål. `punkt.remove()` fjerner det fra siden. Når listen blir tom, vises meldingen igjen.",
+    "examples": [
+      {
+        "title": "Fjern et element",
+        "code": "document.querySelector(\"#varsel\").remove();"
+      },
+      {
+        "title": "Slett-knapp i hvert kort",
+        "code": "knapp.addEventListener(\"click\", () => {\n  knapp.closest(\".kort\").remove();\n});"
+      },
+      {
+        "title": "Tøm alt inni",
+        "code": "liste.replaceChildren(); // eller liste.textContent = \"\""
+      }
+    ]
   },
   {
     "id": "dom-click",
@@ -1216,19 +1691,32 @@
     "keywords": [
       "click",
       "klikk",
-      "knapp"
+      "trykk på knapp",
+      "onclick",
+      "knapp gjør noe",
+      "klikk hendelse",
+      "museklikk",
+      "tap"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "document.querySelector(\"button\").addEventListener(\"click\", () => { document.querySelector(\"#resultat\").textContent = \"Aktivert\"; });"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/klikkteller",
+    "projectTitle": "Klikkteller og like-knapp",
+    "tryIt": "Klikk på «Klikk meg!». Telleren øker. Prøv også Tab og mellomrom. `click` skjer også fra tastaturet på en ekte knapp. Lag en «Nullstill»-knapp.",
+    "examples": [
+      {
+        "title": "Klikk på knapp",
+        "code": "knapp.addEventListener(\"click\", () => {\n  meny.hidden = !meny.hidden;\n});"
+      },
+      {
+        "title": "Hvilken knapp ble trykket?",
+        "code": "liste.addEventListener(\"click\", event => {\n  const knapp = event.target.closest(\"button\");\n  if (knapp) slett(knapp.dataset.id);\n});"
+      }
+    ]
   },
   {
     "id": "dom-input",
@@ -1247,22 +1735,34 @@
       "input-hendelsen"
     ],
     "keywords": [
-      "input",
-      "skrive",
-      "verdi",
-      "event"
+      "input event",
+      "oninput",
+      "mens man skriver",
+      "live oppdatering",
+      "tegnteller",
+      "søk mens du skriver",
+      "sanntid",
+      "tastetrykk felt"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "document.querySelector(\"input\").addEventListener(\"input\", event => { document.querySelector(\"#resultat\").textContent = event.target.value; });"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/tilbakemelding",
+    "projectTitle": "Tilbakemelding med tegnteller",
+    "tryIt": "Skriv i tekstboksen. Telleren og forhåndsvisningen oppdateres for hvert tegn, fordi koden lytter på `input`. Bytt `\"input\"` til `\"change\"` og se forskjellen.",
+    "examples": [
+      {
+        "title": "Live søk i en liste",
+        "code": "sok.addEventListener(\"input\", () => {\n  for (const punkt of punkter) {\n    punkt.hidden = !punkt.textContent.includes(sok.value);\n  }\n});"
+      },
+      {
+        "title": "Skyveknapp som viser verdien",
+        "code": "<input type=\"range\" id=\"volum\">\n<output id=\"verdi\"></output>\n\nvolum.addEventListener(\"input\", () => verdi.textContent = volum.value);"
+      }
+    ]
   },
   {
     "id": "dom-change",
@@ -1282,20 +1782,33 @@
     ],
     "keywords": [
       "change",
+      "onchange",
       "endring",
-      "felt"
+      "valg endret",
+      "select endret",
+      "checkbox endret",
+      "change vs input",
+      "når brukeren velger"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "document.querySelector(\"input\").addEventListener(\"change\", event => { document.querySelector(\"#resultat\").textContent = \"Bekreftet: \" + event.target.value; });"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/billettpris",
+    "projectTitle": "Billettpris som oppdateres",
+    "tryIt": "Bytt film, endre antallet eller kryss av for popcorn. Summen regnes ut på nytt ved hver `change`. Skriv et tall i antall-feltet. Summen endres først når du forlater feltet.",
+    "examples": [
+      {
+        "title": "Reagere på et nytt valg",
+        "code": "select.addEventListener(\"change\", () => {\n  console.log(\"Du valgte\", select.value);\n});"
+      },
+      {
+        "title": "Mørk modus med en avkrysningsboks",
+        "code": "bryter.addEventListener(\"change\", () => {\n  document.body.classList.toggle(\"mork\", bryter.checked);\n});"
+      }
+    ]
   },
   {
     "id": "dom-submit",
@@ -1315,20 +1828,34 @@
     ],
     "keywords": [
       "submit",
-      "sende",
-      "skjema"
+      "sende skjema",
+      "onsubmit",
+      "skjema sendes",
+      "når skjemaet sendes",
+      "enter sender",
+      "submit event",
+      "skjema javascript"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Skjemademo</h1>\n<form>\n  <label for=\"navn\">Navn</label>\n  <input id=\"navn\" name=\"navn\" value=\"Ada\">\n  <button>Send</button>\n</form>\n<p id=\"resultat\" role=\"status\"></p>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "document.querySelector(\"form\").addEventListener(\"submit\", event => { event.preventDefault(); document.querySelector(\"#resultat\").textContent = \"Behandlet lokalt\"; });"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/kontaktskjema",
+    "projectTitle": "Kontaktskjema med JavaScript",
+    "tryIt": "Fyll ut og send skjemaet. `submit` skjer både når du trykker på knappen og når du trykker Enter i et felt. Se hvordan kvitteringen vises.",
+    "examples": [
+      {
+        "title": "Lytt på skjemaet, ikke på knappen",
+        "code": "skjema.addEventListener(\"submit\", event => {\n  event.preventDefault();\n  // …\n});",
+        "note": "Lytter du på `submit`, får du med deg både klikk og Enter."
+      },
+      {
+        "title": "Nullstill skjemaet etterpå",
+        "code": "skjema.reset();"
+      }
+    ]
   },
   {
     "id": "dom-prevent",
@@ -1348,20 +1875,32 @@
     ],
     "keywords": [
       "preventDefault",
-      "standardhandling",
-      "avbryt"
+      "prevent default",
+      "stoppe standard",
+      "siden laster på nytt",
+      "side refresh",
+      "hindre innsending",
+      "stopp lenke"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Skjemademo</h1>\n<form>\n  <label for=\"navn\">Navn</label>\n  <input id=\"navn\" name=\"navn\" value=\"Ada\">\n  <button>Send</button>\n</form>\n<p id=\"resultat\" role=\"status\"></p>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "document.querySelector(\"form\").addEventListener(\"submit\", event => { event.preventDefault(); document.querySelector(\"#resultat\").textContent = \"Ingen navigasjon ved innsending.\"; });"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/kontaktskjema",
+    "projectTitle": "Kontaktskjema med JavaScript",
+    "tryIt": "Første linje i lytteren er `event.preventDefault()`. Kommenter den ut med `//` og send skjemaet. Da prøver nettleseren å sende det på vanlig måte, og det blir stoppet i verkstedet.",
+    "examples": [
+      {
+        "title": "Hindre at siden lastes på nytt",
+        "code": "skjema.addEventListener(\"submit\", event => {\n  event.preventDefault();\n});"
+      },
+      {
+        "title": "Lenke som åpner noe i stedet for å navigere",
+        "code": "lenke.addEventListener(\"click\", event => {\n  event.preventDefault();\n  dialog.showModal();\n});"
+      }
+    ]
   },
   {
     "id": "dom-dataset",
@@ -1381,20 +1920,32 @@
     ],
     "keywords": [
       "dataset",
-      "data",
-      "attributt"
+      "lese data attributt",
+      "element.dataset",
+      "data- i javascript",
+      "camelCase dataset",
+      "hvilken knapp ble trykket"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "const knapp = document.querySelector(\"button\");\nknapp.dataset.filmId = \"42\";\ndocument.querySelector(\"#resultat\").textContent = knapp.dataset.filmId;"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/filtrer-produkter",
+    "projectTitle": "Filtrer produkter med data-attributter",
+    "tryIt": "Se JS-fanen: `knapp.dataset.vis` leser `data-vis`, og `produkt.dataset.kategori` leser `data-kategori`. Lag en knapp for en ny kategori.",
+    "examples": [
+      {
+        "title": "Les og skriv",
+        "code": "// <li data-produkt-id=\"42\">\nli.dataset.produktId;      // \"42\"\nli.dataset.produktId = 43; // endrer attributtet",
+        "note": "Bindestrek i HTML blir camelCase i JavaScript."
+      },
+      {
+        "title": "Én lytter for mange knapper",
+        "code": "for (const knapp of knapper) {\n  knapp.addEventListener(\"click\", () => velg(knapp.dataset.farge));\n}"
+      }
+    ]
   },
   {
     "id": "dom-focus",
@@ -1413,22 +1964,36 @@
       "focus()"
     ],
     "keywords": [
-      "focus",
+      "focus()",
       "fokus",
-      "tastatur",
-      "flytte"
+      "sette fokus",
+      "markør i felt",
+      "autofocus",
+      "flytte fokus",
+      "blur",
+      "tastaturbruker",
+      "fokus på feil"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Prøv JavaScript</h1>\n<p id=\"resultat\">Resultatet vises her.</p>\n<button id=\"knapp\">Prøv</button>\n<label for=\"felt\">Skriv noe</label>\n<input id=\"felt\">\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "document.querySelector(\"button\").addEventListener(\"click\", () => document.querySelector(\"input\").focus());"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/fokusstyring",
+    "projectTitle": "Send brukeren dit de skal",
+    "tryIt": "Trykk «🔍 Søk». Markøren hopper rett inn i søkefeltet med `.focus()`. Send registreringen uten @, så flyttes fokus til feltet med feilen.",
+    "examples": [
+      {
+        "title": "Fokus når noe åpnes",
+        "code": "dialog.showModal();\ndialog.querySelector(\"input\").focus();"
+      },
+      {
+        "title": "Fokus på en overskrift (ikke klikkbar)",
+        "code": "<h2 id=\"resultater\" tabindex=\"-1\">Resultater</h2>\n\ndocument.querySelector(\"#resultater\").focus();",
+        "note": "`tabindex=\"-1\"` gjør at elementet kan få fokus fra JavaScript, men ikke med Tab."
+      }
+    ]
   },
   {
     "id": "dom-formdata",
@@ -1448,21 +2013,36 @@
     ],
     "keywords": [
       "FormData",
-      "skjema",
-      "name",
-      "verdi"
+      "form data",
+      "skjemadata",
+      "hente alle felt",
+      "lese skjema",
+      "data.get",
+      "skjema til objekt"
     ],
     "related": [
       "dom",
       "dom-queryselector",
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Skjemademo</h1>\n<form>\n  <label for=\"navn\">Navn</label>\n  <input id=\"navn\" name=\"navn\" value=\"Ada\">\n  <button>Send</button>\n</form>\n<p id=\"resultat\" role=\"status\"></p>",
-      "css": ".featured { border: 2px solid #174f42; padding: .5rem; } label { display: block; margin-top: 1rem; }",
-      "js": "document.querySelector(\"form\").addEventListener(\"submit\", event => { event.preventDefault(); const data = new FormData(event.currentTarget); document.querySelector(\"#resultat\").textContent = data.get(\"navn\"); });"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-list"
+    "lesson": "#/javascript/intermediate/js-dom-list",
+    "example": "examples/reference/kontaktskjema",
+    "projectTitle": "Kontaktskjema med JavaScript",
+    "tryIt": "`new FormData(skjema)` henter alle feltene på én gang. Legg til et felt med `name=\"telefon\"` og vis det i kvitteringen med `data.get(\"telefon\")`.",
+    "examples": [
+      {
+        "title": "Hent én verdi",
+        "code": "const data = new FormData(skjema);\nconst epost = data.get(\"epost\");"
+      },
+      {
+        "title": "Gjør om til et vanlig objekt",
+        "code": "const verdier = Object.fromEntries(new FormData(skjema));\n// { navn: \"Ola\", epost: \"ola@test.no\", … }"
+      },
+      {
+        "title": "Alle avkryssede bokser",
+        "code": "const fyll = new FormData(skjema).getAll(\"fyll\"); // [\"ost\", \"sopp\"]"
+      }
+    ]
   },
   {
     "id": "a11y-aria-label",
@@ -1481,22 +2061,38 @@
       "aria-label"
     ],
     "keywords": [
-      "tilgjengelig",
-      "navn",
-      "skjermleser",
-      "label"
+      "aria-label",
+      "navn på knapp",
+      "ikonknapp",
+      "knapp uten tekst",
+      "skjermleser navn",
+      "tilgjengelig navn",
+      "hamburger meny navn",
+      "lukk knapp x"
     ],
     "related": [
       "html-label",
       "html-button",
       "html-dialog"
     ],
-    "files": {
-      "html": "<button aria-label=\"Lukk\">×</button>",
-      "css": "",
-      "js": ""
-    },
-    "lesson": "#/html/advanced/html-names"
+    "lesson": "#/html/advanced/html-names",
+    "example": "examples/reference/ikonknapper",
+    "projectTitle": "Verktøylinje med ikonknapper",
+    "tryIt": "Tabb gjennom verktøylinjen. Knappene med `aria-label` får et tydelig navn. Stjerneknappen mangler navn. Gi den `aria-label=\"Legg til i favoritter\"`.",
+    "examples": [
+      {
+        "title": "Lukkeknapp med kryss",
+        "code": "<button type=\"button\" aria-label=\"Lukk\">✕</button>"
+      },
+      {
+        "title": "Skille to menyer",
+        "code": "<nav aria-label=\"Hovedmeny\">…</nav>\n<nav aria-label=\"Brødsmuler\">…</nav>"
+      },
+      {
+        "title": "Synlig tekst er ofte best",
+        "code": "<button>🗑 Slett</button>  <!-- alle ser og hører det samme -->"
+      }
+    ]
   },
   {
     "id": "a11y-aria-describedby",
@@ -1515,21 +2111,33 @@
       "aria-describedby"
     ],
     "keywords": [
-      "hjelpetekst",
+      "aria-describedby",
       "beskrivelse",
-      "aria"
+      "hjelpetekst",
+      "feilmelding skjermleser",
+      "koble hint til felt",
+      "instruksjon felt",
+      "aria-invalid"
     ],
     "related": [
       "html-label",
       "html-button",
       "html-dialog"
     ],
-    "files": {
-      "html": "<label for=\"kode\">Kode</label><input id=\"kode\" aria-describedby=\"hjelp\">\n<p id=\"hjelp\">Skriv fire siffer.</p>",
-      "css": "",
-      "js": ""
-    },
-    "lesson": "#/html/advanced/html-names"
+    "lesson": "#/html/advanced/html-names",
+    "example": "examples/reference/passordhjelp",
+    "projectTitle": "Passordfelt med hjelpetekst",
+    "tryIt": "Feltet peker til både kravet og feilmeldingen med `aria-describedby=\"krav feil\"`. Trykk «Lagre» med et kort passord og se at feilen leses opp sammen med navnet.",
+    "examples": [
+      {
+        "title": "Hint til et felt",
+        "code": "<label for=\"tlf\">Telefon</label>\n<input id=\"tlf\" aria-describedby=\"tlf-hint\">\n<p id=\"tlf-hint\">8 siffer, uten landkode.</p>"
+      },
+      {
+        "title": "Feilmelding som blir lest opp",
+        "code": "felt.setAttribute(\"aria-invalid\", \"true\");\nfeil.textContent = \"Skriv en gyldig e-post.\";\n// feltet har aria-describedby=\"feil\""
+      }
+    ]
   },
   {
     "id": "a11y-aria-expanded",
@@ -1548,22 +2156,35 @@
       "aria-expanded"
     ],
     "keywords": [
-      "åpen",
-      "lukket",
+      "aria-expanded",
       "utvidet",
-      "aria"
+      "åpen lukket",
+      "hamburgermeny",
+      "mobilmeny",
+      "nedtrekksmeny",
+      "toggle meny",
+      "aria-controls",
+      "trekkspill"
     ],
     "related": [
       "html-label",
       "html-button",
       "html-dialog"
     ],
-    "files": {
-      "html": "<button aria-expanded=\"false\" aria-controls=\"detaljer\">Vis detaljer</button>\n<p id=\"detaljer\" hidden>Her er detaljene.</p>",
-      "css": "",
-      "js": "document.querySelector(\"button\").onclick = event => { const p = document.querySelector(\"p\"); p.hidden = !p.hidden; event.currentTarget.setAttribute(\"aria-expanded\", String(!p.hidden)); };"
-    },
-    "lesson": "#/html/advanced/html-names"
+    "lesson": "#/html/advanced/html-names",
+    "example": "examples/reference/mobilmeny",
+    "projectTitle": "Mobilmeny som åpnes og lukkes",
+    "tryIt": "Trykk «Meny». `aria-expanded` bytter mellom `false` og `true`, og CSS bruker den samme verdien til stilen. Trykk Escape for å lukke.",
+    "examples": [
+      {
+        "title": "Knapp som styrer et område",
+        "code": "<button aria-expanded=\"false\" aria-controls=\"filter\">Filter</button>\n<div id=\"filter\" hidden>…</div>"
+      },
+      {
+        "title": "Oppdater begge deler",
+        "code": "knapp.setAttribute(\"aria-expanded\", String(apen));\npanel.hidden = !apen;"
+      }
+    ]
   },
   {
     "id": "a11y-aria-live",
@@ -1582,23 +2203,37 @@
       "aria-live og status"
     ],
     "keywords": [
-      "status",
-      "aria",
-      "live",
-      "dynamisk",
-      "melding"
+      "aria-live",
+      "role status",
+      "live region",
+      "lese opp endringer",
+      "statusmelding",
+      "varsel skjermleser",
+      "polite",
+      "assertive",
+      "role alert",
+      "toast"
     ],
     "related": [
       "html-label",
       "html-button",
       "html-dialog"
     ],
-    "files": {
-      "html": "<button>Lagre</button>\n<p role=\"status\" id=\"melding\"></p>",
-      "css": "",
-      "js": "document.querySelector(\"button\").onclick = () => document.querySelector(\"#melding\").textContent = \"Endringen er lagret i dette eksempelet.\";"
-    },
-    "lesson": "#/html/advanced/html-names"
+    "lesson": "#/html/advanced/html-names",
+    "example": "examples/reference/handlekurv-status",
+    "projectTitle": "Handlekurv som melder fra",
+    "tryIt": "Legg varer i kurven. Meldingen står i et `role=\"status\"`-område, og derfor leser en skjermleser den opp selv om fokus blir på knappen. Uten dette ville en blind bruker ikke merket at noe skjedde.",
+    "examples": [
+      {
+        "title": "Høflig melding",
+        "code": "<p role=\"status\"></p>  <!-- = aria-live=\"polite\" -->\nstatus.textContent = \"Lagret.\";"
+      },
+      {
+        "title": "Viktig feil som avbryter",
+        "code": "<p role=\"alert\"></p>   <!-- = aria-live=\"assertive\" -->",
+        "note": "Området må finnes på siden før teksten endres. Ellers blir den ofte ikke lest opp."
+      }
+    ]
   },
   {
     "id": "a11y-keyboard",
@@ -1618,21 +2253,35 @@
     ],
     "keywords": [
       "tastatur",
-      "keyboard",
+      "tastaturnavigasjon",
       "tab",
-      "fokus"
+      "uten mus",
+      "keyboard",
+      "skip link",
+      "hopp til innhold",
+      "tabindex",
+      "enter mellomrom",
+      "tastaturfelle"
     ],
     "related": [
       "html-label",
       "html-button",
       "html-dialog"
     ],
-    "files": {
-      "html": "<a href=\"#innhold\">Hopp til innhold</a>\n<main id=\"innhold\" tabindex=\"-1\">\n  <h1>Hovedinnhold</h1>\n  <button>En handling</button>\n</main>",
-      "css": "",
-      "js": ""
-    },
-    "lesson": "#/html/advanced/html-names"
+    "lesson": "#/html/advanced/html-names",
+    "example": "examples/reference/tastaturnavigasjon",
+    "projectTitle": "Bruk siden uten mus",
+    "tryIt": "Klikk i resultatet og trykk Tab gjentatte ganger. Den første lenken «Hopp til innhold» dukker opp. Den falske div-knappen kan ikke nås. Den ekte knappen virker med både Enter og mellomrom.",
+    "examples": [
+      {
+        "title": "Hopp-lenke øverst på siden",
+        "code": "<a href=\"#innhold\" class=\"hopp\">Hopp til innhold</a>\n…\n<main id=\"innhold\" tabindex=\"-1\">"
+      },
+      {
+        "title": "Test selv",
+        "code": "Legg bort musa. Bruk Tab, Shift+Tab, Enter, mellomrom, piltaster og Escape.\nKommer du til alt? Ser du hvor du er?"
+      }
+    ]
   },
   {
     "id": "a11y-contrast",
@@ -1652,21 +2301,39 @@
     ],
     "keywords": [
       "kontrast",
-      "farge",
-      "wcag",
-      "lesbarhet"
+      "contrast",
+      "lesbarhet",
+      "farge kontrast",
+      "grå tekst",
+      "svaksynt",
+      "wcag kontrast",
+      "4.5:1",
+      "fargeblind",
+      "lys tekst"
     ],
     "related": [
       "html-label",
       "html-button",
       "html-dialog"
     ],
-    "files": {
-      "html": "<p class=\"melding\">Lagret: Oppgaven er tatt vare på.</p>",
-      "css": ".melding { color: #174f42; background: #e9f0e9; padding: 1rem; }",
-      "js": ""
-    },
-    "lesson": "#/html/advanced/html-names"
+    "lesson": "#/html/advanced/html-names",
+    "example": "examples/reference/kontrastsjekk",
+    "projectTitle": "Kontrastsjekk av tekst og bakgrunn",
+    "tryIt": "Den grå teksten på hvit bakgrunn er ikke god nok. Velg en mørkere tekstfarge til du får ✅. Prøv også lys tekst på mørk bakgrunn.",
+    "examples": [
+      {
+        "title": "Grått som fortsatt er lesbart",
+        "code": "color: #595959; /* 7 : 1 på hvitt */\ncolor: #999999; /* 2.8 : 1 – for lavt */"
+      },
+      {
+        "title": "Ikke bruk bare farge til å vise mening",
+        "code": "<!-- Fargeblinde ser kanskje ikke forskjell -->\n<span style=\"color:red\">Feil</span>\n\n<!-- Bedre: tekst eller ikon i tillegg -->\n<span class=\"feil\">❌ Feil: e-post mangler @</span>"
+      },
+      {
+        "title": "Sjekk kontrasten i nettleseren",
+        "code": "Høyreklikk → Inspiser → klikk på fargen i Styles → se «Contrast ratio»"
+      }
+    ]
   },
   {
     "id": "a11y-reduced-motion",
@@ -1686,20 +2353,33 @@
     ],
     "keywords": [
       "prefers-reduced-motion",
-      "animasjon",
-      "bevegelse"
+      "reduser bevegelse",
+      "redusert bevegelse",
+      "animasjon kvalm",
+      "svimmel",
+      "skru av animasjon",
+      "bevegelsessensitiv",
+      "vestibulær"
     ],
     "related": [
       "html-label",
       "html-button",
       "html-dialog"
     ],
-    "files": {
-      "html": "<button>En rolig knapp</button>",
-      "css": "button { transition: transform 200ms; } button:hover { transform: translateY(-2px); } @media (prefers-reduced-motion: reduce) { button { transition: none; } button:hover { transform: none; } }",
-      "js": ""
-    },
-    "lesson": "#/html/advanced/html-names"
+    "lesson": "#/html/advanced/html-names",
+    "example": "examples/reference/rolig-animasjon",
+    "projectTitle": "Animasjon som respekterer brukeren",
+    "tryIt": "Kryss av for «Simuler». Banneren slutter å gli, og spinneren roer seg ned. Samme regler ligger i `@media (prefers-reduced-motion: reduce)` og slår inn hvis du har skrudd på innstillingen i operativsystemet.",
+    "examples": [
+      {
+        "title": "Skru av store animasjoner",
+        "code": "@media (prefers-reduced-motion: reduce) {\n  .hero { animation: none; }\n  html { scroll-behavior: auto; }\n}"
+      },
+      {
+        "title": "Sjekk i JavaScript",
+        "code": "if (!matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n  startKarusell();\n}"
+      }
+    ]
   },
   {
     "id": "a11y-semantic",
@@ -1718,22 +2398,35 @@
       "Semantisk HTML"
     ],
     "keywords": [
+      "semantisk html",
       "semantikk",
-      "universell",
-      "utforming",
-      "struktur"
+      "riktig element",
+      "landemerker",
+      "landmarks",
+      "skjermleser struktur",
+      "div suppe",
+      "meningsfull html",
+      "seo"
     ],
     "related": [
       "html-label",
       "html-button",
       "html-dialog"
     ],
-    "files": {
-      "html": "<main>\n  <h1>En tydelig side</h1>\n  <section>\n    <h2>Tips</h2>\n    <p>Bruk elementet som passer innholdet.</p>\n  </section>\n</main>",
-      "css": "",
-      "js": ""
-    },
-    "lesson": "#/html/advanced/html-names"
+    "lesson": "#/html/advanced/html-names",
+    "example": "examples/reference/semantisk-blogg",
+    "projectTitle": "En blogg med semantiske områder",
+    "tryIt": "Trykk på «Vis områdene». Hvert område har et navn som skjermlesere og søkemotorer forstår. Prøv å bytte `<nav>` til `<div>`. Da ser siden lik ut, men betydningen forsvinner.",
+    "examples": [
+      {
+        "title": "Uten og med semantikk",
+        "code": "<!-- Vanskelig å forstå for skjermlesere -->\n<div class=\"top\"><div class=\"menu\">…</div></div>\n\n<!-- Tydelig -->\n<header><nav>…</nav></header>"
+      },
+      {
+        "title": "Ekte knapp i stedet for div",
+        "code": "<div onclick=\"lagre()\">Lagre</div>  <!-- kan ikke nås med tastatur -->\n<button type=\"button\">Lagre</button>  <!-- virker med Tab og Enter -->"
+      }
+    ]
   },
   {
     "id": "a11y-focus-order",
@@ -1752,22 +2445,33 @@
       "Fokusrekkefølge"
     ],
     "keywords": [
-      "focus",
-      "order",
-      "fokus",
-      "rekkefølge",
-      "tab"
+      "fokusrekkefølge",
+      "focus order",
+      "tab rekkefølge",
+      "tabindex",
+      "rekkefølge i html",
+      "order css",
+      "logisk rekkefølge",
+      "hopper rart"
     ],
     "related": [
       "html-label",
       "html-button",
       "html-dialog"
     ],
-    "files": {
-      "html": "<label for=\"navn\">Navn</label>\n<input id=\"navn\">\n<button>Lagre</button>\n<a href=\"#tips\">Les tips</a>\n<p id=\"tips\">Et tips.</p>",
-      "css": "",
-      "js": ""
-    },
-    "lesson": "#/html/advanced/html-names"
+    "lesson": "#/html/advanced/html-names",
+    "example": "examples/reference/tastaturnavigasjon",
+    "projectTitle": "Bruk siden uten mus",
+    "tryIt": "Tabb deg til knappene A og B. B står først på skjermen, men A får fokus først, fordi `row-reverse` bare snur utseendet. Fjern `flex-direction: row-reverse` slik at rekkefølgen stemmer.",
+    "examples": [
+      {
+        "title": "Unngå positiv tabindex",
+        "code": "<input tabindex=\"3\">  <!-- lager kaos -->\n<input>               <!-- følg HTML-rekkefølgen -->"
+      },
+      {
+        "title": "Visuell og logisk rekkefølge bør være like",
+        "code": ".kort { display: flex; }\n.bilde { order: -1; } /* flytter bildet visuelt – fokus følger fortsatt HTML */"
+      }
+    ]
   }
 ]

@@ -1,0 +1,4 @@
+details { border: 1px solid #c8d2cb; border-radius: 8px; padding: .6rem 1rem; margin-bottom: .6rem; }
+summary { font-weight: 600; cursor: pointer; }
+details[open] { background: #f3f1ea; }
+details[open] summary { color: #174f42; margin-bottom: .4rem; }

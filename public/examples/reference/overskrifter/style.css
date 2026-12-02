@@ -1,0 +1,11 @@
+h1 { font-size: 2.2rem; color: #174f42; }
+h2 { font-size: 1.6rem; border-bottom: 2px solid #174f42; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.05rem; }
+h5, h6 { font-size: .95rem; text-transform: uppercase; letter-spacing: .05em; }
+nav { background: #f3f1ea; padding: .5rem 1rem; border-radius: 8px; }
+nav h2 { border: 0; font-size: 1rem; }
+#innhold li { list-style: none; }
+.niva-3 { margin-left: 1rem; }
+.niva-4 { margin-left: 2rem; }
+.niva-5, .niva-6 { margin-left: 3rem; }

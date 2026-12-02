@@ -1,0 +1,13 @@
+.beholder {
+  display: flex;          /* barna legger seg på rad */
+  gap: .5rem;
+  min-height: 180px;
+  background: #f3f1ea;
+  border: 2px dashed #b9c4bd;
+  padding: .5rem;
+}
+.ting { background: #174f42; color: white; padding: 1rem 1.5rem; font-weight: bold; border-radius: 6px; }
+.hoy { padding-block: 2.5rem; }
+.valg { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1rem; }
+.valg label { display: grid; font-family: monospace; font-size: .85rem; }
+pre { background: #172b26; color: #e9f0e9; padding: .8rem; border-radius: 6px; }

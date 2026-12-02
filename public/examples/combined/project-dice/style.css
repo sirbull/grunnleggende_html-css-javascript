@@ -1,0 +1,23 @@
+button {
+  font: inherit;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #b34524;
+  outline-offset: 3px;
+}
+#terning {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 6rem;
+  height: 6rem;
+  margin-bottom: 1rem;
+  border: 3px solid #174f42;
+  border-radius: 1rem;
+  font-size: 3rem;
+  font-weight: bold;
+  color: #174f42;
+  background: #f4f8f6;
+}

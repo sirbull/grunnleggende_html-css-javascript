@@ -1,0 +1,2 @@
+.paere { font-size: 5rem; filter: grayscale(1) opacity(.4); transition: filter .3s; }
+.paere.pa { filter: drop-shadow(0 0 20px gold); }

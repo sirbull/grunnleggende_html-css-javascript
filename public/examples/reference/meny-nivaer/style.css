@@ -1,0 +1,10 @@
+/* Etterkommer (mellomrom): ALLE lenker inni .meny, uansett hvor dypt */
+.meny a { color: #174f42; text-decoration: none; font-weight: 600; }
+
+/* Barn (>): bare <li> som ligger rett under den ytterste listen */
+.meny > ul > li { display: inline-block; margin-right: 1.5rem; vertical-align: top; }
+.meny ul ul { padding-left: 1rem; font-size: .9rem; }
+
+/* Sammenlign: */
+.kort p { border-left: 4px solid #c8d2cb; padding-left: .5rem; }   /* begge avsnittene */
+.kort > p { background: #fff1a8; }                                 /* bare det direkte barnet */

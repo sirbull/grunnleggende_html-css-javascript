@@ -1,0 +1,21 @@
+body { background: #eef1ee; }
+.kort {
+  max-width: 260px;
+  background: white;
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 16px;                                  /* runde hjørner */
+  box-shadow: 0 4px 6px rgb(0 0 0 / .06),               /* tett skygge */
+              0 12px 28px rgb(0 0 0 / .12);             /* myk skygge langt ut */
+}
+.avatar {
+  width: 80px; height: 80px; margin: 0 auto;
+  border-radius: 50%;                                   /* sirkel */
+  background: #174f42; color: white;
+  display: grid; place-items: center; font-size: 1.6rem; font-weight: bold;
+  box-shadow: 0 0 0 4px white, 0 0 0 7px #f2c14e;       /* to «ringer» rundt */
+}
+button {
+  border: 0; background: #174f42; color: white; padding: .5rem 1.5rem;
+  border-radius: 999px;                                 /* pilleform */
+}

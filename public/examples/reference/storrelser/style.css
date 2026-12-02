@@ -1,0 +1,6 @@
+div { padding: .8rem; margin-bottom: .8rem; border-radius: 8px; }
+.banner { min-height: 120px; background: #f2c14e; }
+.artikkel { max-width: 30rem; background: #e9f0e9; }
+.fast { width: 400px; background: #fbe3c4; }
+.halv { width: 50%; background: #cfe3f0; }
+.kvadrat { width: 100px; height: 100px; background: #174f42; color: white; }

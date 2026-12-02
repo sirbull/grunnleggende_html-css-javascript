@@ -1,0 +1,4 @@
+label { display: inline-block; margin-right: .3rem; }
+input[type=color] { vertical-align: middle; margin-right: 1rem; }
+.prove { padding: 1rem; border-radius: 8px; border: 1px solid #ccc; margin: 1rem 0; }
+.stor { font-size: 1.5rem; font-weight: bold; }

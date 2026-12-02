@@ -1,0 +1,11 @@
+/* * velger alle elementer */
+* {
+  box-sizing: border-box;
+  margin-top: 0;
+}
+
+/* Elementvelgere: treffer ALLE av den typen */
+h1 { color: #174f42; }
+h2 { color: #a13e1d; border-bottom: 1px solid currentColor; }
+p { line-height: 1.7; margin-bottom: 1rem; }
+button { background: #174f42; color: white; border: 0; padding: .5rem 1rem; }

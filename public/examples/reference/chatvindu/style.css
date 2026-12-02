@@ -1,0 +1,16 @@
+.chat {
+  height: 150px;
+  overflow-y: auto;      /* scrollfelt når innholdet er høyere enn boksen */
+  border: 1px solid #c8d2cb;
+  border-radius: 8px;
+  padding: 0 .8rem;
+  background: #f3f1ea;
+}
+.kuttet {
+  width: 220px;
+  white-space: nowrap;
+  overflow: hidden;      /* skjul det som stikker ut */
+  text-overflow: ellipsis;
+  border: 1px solid #c8d2cb;
+  padding: .3rem;
+}

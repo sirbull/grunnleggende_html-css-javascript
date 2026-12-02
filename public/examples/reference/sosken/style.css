@@ -1,0 +1,9 @@
+/* + : avsnittet som kommer RETT etter en overskrift */
+h1 + p, h2 + p { font-size: 1.2rem; font-weight: 600; color: #174f42; }
+
+/* ~ : alle avsnitt som kommer etter h2 (på samme nivå) */
+h2 ~ p { border-left: 3px solid #f2c14e; padding-left: .5rem; }
+
+/* Skjult tips vises når avkrysningsboksen foran er krysset av */
+.tips { display: none; }
+label:has(#vis:checked) + .tips { display: block; }

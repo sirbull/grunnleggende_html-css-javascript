@@ -1,0 +1,13 @@
+button, a { display: inline-block; padding: .6rem 1rem; border: 2px solid #174f42; border-radius: 8px; background: white; color: #174f42; text-decoration: none; font-weight: 600; }
+
+/* :hover – musen er over elementet */
+button:hover, a:hover { background: #174f42; color: white; }
+
+/* :focus – elementet er valgt (klikk ELLER tastatur) */
+input:focus { background: #fff8d6; border-color: #a13e1d; }
+
+/* :focus-visible – bare når nettleseren mener fokus bør vises (typisk tastatur) */
+button:focus-visible, a:focus-visible { outline: 4px solid #a13e1d; outline-offset: 3px; }
+
+input { padding: .5rem; border: 2px solid #8a9a90; border-radius: 6px; outline: none; display: block; }
+label { display: block; margin-top: 1rem; }

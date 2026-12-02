@@ -102,3 +102,32 @@ test('search distinguishes punctuation and natural phrases', () => {
   assert.equal(searchEntries(entries, 'class inni class')[0].id, 'class');
   assert.equal(searchEntries(entries, '', 'html').length, 0);
 });
+
+test('reference search finds loose Norwegian phrasing and ranks the best article first', () => {
+  const manifest = JSON.parse(readFileSync('public/content/reference/manifest.json', 'utf8'));
+  const entries = manifest.files.flatMap(file => JSON.parse(readFileSync(`public/${file}`, 'utf8')));
+  const first = query => searchEntries(entries, query)[0]?.id;
+  assert.equal(first('hvordan lager jeg en lenke'), 'html-a');
+  assert.equal(first('lenker'), 'html-a');
+  assert.equal(first('runde hjørner'), 'css-border-radius');
+  assert.equal(first('ved siden av hverandre'), 'css-flexbox');
+  assert.equal(first('siden laster på nytt'), 'dom-prevent');
+  assert.equal(first('popup'), 'html-dialog');
+  assert.equal(first('lagre i nettleseren'), 'dom-storage');
+  assert.equal(first('fetsh'), 'dom-fetch');
+  assert.equal(first('margn'), 'css-margin');
+  assert.equal(first('tabell'), 'html-table');
+  assert.equal(first('h2'), 'html-h2');
+  // Generelle ord skal gi et utvalg, ikke hele ordlisten.
+  for (const query of ['html', 'tekst', 'knapp', 'liste', 'farge']) assert.ok(searchEntries(entries, query).length <= 20, query);
+});
+
+test('every reference article has its own project, examples and search words', () => {
+  const manifest = JSON.parse(readFileSync('public/content/reference/manifest.json', 'utf8'));
+  for (const entry of manifest.files.flatMap(file => JSON.parse(readFileSync(`public/${file}`, 'utf8')))) {
+    assert.match(entry.example || '', /^examples\/reference\/[a-z0-9-]+$/, entry.id);
+    assert.ok(entry.projectTitle && entry.tryIt, `${entry.id} mangler prosjekttekst`);
+    assert.ok(entry.examples?.length >= 1, `${entry.id} mangler eksempler`);
+    assert.ok(entry.keywords?.length >= 3, `${entry.id} har for få nøkkelord`);
+  }
+});

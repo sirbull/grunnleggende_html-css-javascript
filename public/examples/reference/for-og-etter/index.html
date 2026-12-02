@@ -1,0 +1,21 @@
+<div class="kolonner">
+  <section>
+    <h2>❌ Før</h2>
+    <div class="tittel">Meld deg på</div>
+    <input placeholder="Navn">
+    <div class="knapp" onclick="this.textContent='Sendt'">Send</div>
+    <p class="lys">Feltet må fylles ut</p>
+  </section>
+
+  <section>
+    <h2>✅ Etter</h2>
+    <h3>Meld deg på</h3>
+    <label for="navn">Navn</label>
+    <input id="navn" required aria-describedby="hint">
+    <p id="hint">Feltet må fylles ut</p>
+    <button type="button" id="send">Send</button>
+  </section>
+</div>
+
+<p>Prøv begge sidene <strong>bare med tastaturet</strong> (Tab, Enter, mellomrom).</p>
+<p>Skjermleseren hører i «Etter»: <output id="opplest"></output></p>

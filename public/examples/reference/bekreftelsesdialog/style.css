@@ -1,0 +1,4 @@
+dialog { border: 0; border-radius: 12px; padding: 1.5rem; max-width: 20rem; box-shadow: 0 10px 40px rgb(0 0 0 / .3); }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+dialog h2 { margin-top: 0; }
+.fare { background: #b3261e; color: white; border: 0; padding: .4rem .8rem; border-radius: 6px; }

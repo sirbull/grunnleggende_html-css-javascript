@@ -1,0 +1,18 @@
+/* background: en fargeovergang (gradient) bak hele plakaten */
+.plakat {
+  background: linear-gradient(135deg, #0b3d5c, #174f42 50%, #6bd1a4);
+  color: white; /* color = tekstfargen */
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+}
+.plakat h1 { color: #f2c14e; margin: 0; font-size: 2.5rem; }
+
+.farger { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .5rem; margin-top: 1rem; }
+.farge { padding: 1.5rem .5rem; border-radius: 8px; font-family: monospace; text-align: center; }
+
+/* background-color med fire ulike måter å skrive farger på */
+.hex { background-color: #174f42; color: white; }
+.rgb { background-color: rgb(242 193 78); color: #3b2f1e; }
+.hsl { background-color: hsl(12 70% 37%); color: white; }
+.navn { background-color: tomato; color: white; }

@@ -24,12 +24,17 @@
       "markeringsspråk"
     ],
     "keywords": [
-      "innhold",
+      "html",
+      "hva er html",
       "struktur",
-      "språk",
+      "markup",
       "tagger",
-      "elementer",
-      "nettside"
+      "nettside fra bunnen",
+      "grunnmur",
+      "første nettside",
+      "html fil",
+      "html dokument",
+      "innhold"
     ],
     "related": [
       "what-is-css",
@@ -38,11 +43,21 @@
       "html-element"
     ],
     "lesson": "#/html/basic/intro",
-    "files": {
-      "html": "<main>\n  <h1>Min nettside</h1>\n  <p>Her lærer jeg webutvikling.</p>\n  <a href=\"#tips\">Se tipsene</a>\n  <h2 id=\"tips\">Start med strukturen</h2>\n</main>",
-      "css": "",
-      "js": ""
-    }
+    "example": "examples/reference/sidens-skjelett",
+    "projectTitle": "Sidens skjelett: head og body",
+    "tryIt": "Prosjektet viser hvordan en hel HTML-fil er bygd opp, og hva nettleseren leser ut av den. Prøv å legge til et nytt avsnitt i HTML-fanen og se at tallet for «elementer inni body» øker.",
+    "examples": [
+      {
+        "title": "Den minste nyttige HTML-siden",
+        "code": "<!doctype html>\n<html lang=\"nb\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Min første side</title>\n  </head>\n  <body>\n    <h1>Hei, verden!</h1>\n    <p>Dette er min første nettside.</p>\n  </body>\n</html>",
+        "note": "Lagre dette som `index.html` og åpne filen i nettleseren. Mer trenger du ikke for å ha en ekte nettside."
+      },
+      {
+        "title": "HTML beskriver hva innholdet er",
+        "code": "<h1>Pannekaker</h1>\n<p>Til fire personer.</p>\n<ol>\n  <li>Visp egg og melk.</li>\n  <li>Rør inn mel.</li>\n</ol>",
+        "note": "HTML sier ikke hvordan ting skal se ut. Det sier at dette er en overskrift, et avsnitt og en nummerert liste. Utseendet kommer fra CSS."
+      }
+    ]
   },
   {
     "id": "what-is-css",
@@ -69,11 +84,16 @@
       "utseende på nettside"
     ],
     "keywords": [
+      "css",
+      "hva er css",
       "stil",
-      "farge",
-      "layout",
+      "utseende",
       "design",
-      "responsiv"
+      "pynte nettside",
+      "styling",
+      "stilark",
+      "farger og layout",
+      "gjøre siden pen"
     ],
     "related": [
       "what-is-html",
@@ -82,11 +102,20 @@
       "css-cascade"
     ],
     "lesson": "#/css/basic/css-intro",
-    "files": {
-      "html": "<main>\n  <h1>En liten nettside</h1>\n  <p>CSS former utseendet.</p>\n</main>",
-      "css": "h1 {\n  color: #174f42;\n  font-size: 2rem;\n}\nmain {\n  max-width: 45ch;\n  padding: 1rem;\n}",
-      "js": ""
-    }
+    "example": "examples/reference/css-av-og-pa",
+    "projectTitle": "Samme HTML, med og uten CSS",
+    "tryIt": "Trykk «Slå CSS av». Innholdet er det samme, men alt utseendet forsvinner. Det er CSS sin jobb. Slå CSS på igjen og endre bakgrunnsfargen på `header`.",
+    "examples": [
+      {
+        "title": "En CSS-regel",
+        "code": "h1 {\n  color: darkgreen;\n  font-size: 2rem;\n}",
+        "note": "`h1` er velgeren. Inni klammene står egenskaper og verdier."
+      },
+      {
+        "title": "Tre måter å legge til CSS på",
+        "code": "<link rel=\"stylesheet\" href=\"style.css\">   <!-- egen fil (best) -->\n<style> h1 { color: red; } </style>        <!-- i head -->\n<h1 style=\"color: red\">Hei</h1>           <!-- på ett element -->"
+      }
+    ]
   },
   {
     "id": "what-is-javascript",
@@ -113,11 +142,15 @@
       "oppførsel på nettside"
     ],
     "keywords": [
-      "handling",
-      "logikk",
-      "interaktivitet",
+      "javascript",
+      "js",
+      "hva er javascript",
       "programmering",
-      "data"
+      "interaktiv",
+      "gjøre siden levende",
+      "koding",
+      "skript",
+      "java vs javascript"
     ],
     "related": [
       "what-is-html",
@@ -127,11 +160,19 @@
       "js-function"
     ],
     "lesson": "#/javascript/basic/js-intro",
-    "files": {
-      "html": "<h1>En interaktiv side</h1>\n<p>Klar til å prøve.</p>\n<button>Trykk her</button>",
-      "css": "",
-      "js": "const knapp = document.querySelector(\"button\");\nknapp.addEventListener(\"click\", () => {\n  document.querySelector(\"p\").textContent = \"Du fikk siden til å reagere!\";\n});"
-    }
+    "example": "examples/reference/js-lyspaere",
+    "projectTitle": "En lyspære du kan skru av og på",
+    "tryIt": "Trykk på knappen. JavaScript finner elementene, lytter etter klikk og endrer siden. Det er de tre stegene i nesten alt JS gjør på en nettside. Endre teksten «Skru på» til noe annet.",
+    "examples": [
+      {
+        "title": "Finn, lytt og endre",
+        "code": "const knapp = document.querySelector(\"button\");      // finn\nknapp.addEventListener(\"click\", () => {             // lytt\n  document.body.style.background = \"lightyellow\";   // endre\n});"
+      },
+      {
+        "title": "Regne og ta valg",
+        "code": "const alder = 15;\nif (alder >= 13) {\n  console.log(\"Du kan lage en konto.\");\n}"
+      }
+    ]
   },
   {
     "id": "what-is-json",
@@ -146,15 +187,47 @@
     "when": "Bruk JSON når strukturerte data skal lagres som tekst eller sendes mellom programmer, for eksempel i en fil eller et API-svar.",
     "mistakes": "Ikke bland JSON-tekst med et JavaScript-objekt. JSON tillater ikke kommentarer, enkle anførselstegn, umerkede egenskapsnavn eller komma etter siste verdi.",
     "syntax": "{\n  \"tittel\": \"Skogsturen\",\n  \"lengdeKm\": 3,\n  \"åpen\": true,\n  \"tema\": [\"natur\", \"tur\"]\n}",
-    "aliases": ["json", "hva er json", "hva står json for", "javascript object notation", "json format", "json fil", "dataformat"],
-    "keywords": ["strukturert data", "tekstformat", "objekt", "liste", "lagring", "utveksling"],
-    "related": ["js-json-parse", "js-json-stringify", "dom-storage", "what-is-javascript"],
+    "aliases": [
+      "json",
+      "hva er json",
+      "hva står json for",
+      "javascript object notation",
+      "json format",
+      "json fil",
+      "dataformat"
+    ],
+    "keywords": [
+      "json",
+      "hva er json",
+      "dataformat",
+      "javascript object notation",
+      "api data",
+      "json fil",
+      "lagre data",
+      "sende data",
+      "json format"
+    ],
+    "related": [
+      "js-json-parse",
+      "js-json-stringify",
+      "dom-storage",
+      "what-is-javascript"
+    ],
     "lesson": "#/javascript/advanced/js-storage",
-    "files": {
-      "html": "<h1>JSON som tekst</h1>\n<pre id=\"kilde\">{\"tittel\":\"Skogsturen\",\"lengdeKm\":3}</pre>\n<p id=\"resultat\">Leser data …</p>",
-      "css": "pre { white-space: pre-wrap; }",
-      "js": "const jsonTekst = document.querySelector(\"#kilde\").textContent;\nconst tur = JSON.parse(jsonTekst);\ndocument.querySelector(\"#resultat\").textContent = `${tur.tittel}: ${tur.lengdeKm} km`;"
-    }
+    "example": "examples/reference/turdata-json",
+    "projectTitle": "Turlogg som JSON",
+    "tryIt": "Øverst ser du JSON som tekst. JavaScript leser teksten med `JSON.parse` og viser turen. Fyll inn en ny tur og gjør den om til JSON. Se at nøklene får anførselstegn.",
+    "examples": [
+      {
+        "title": "Slik ser JSON ut",
+        "code": "{\n  \"navn\": \"Ada\",\n  \"alder\": 36,\n  \"hobbyer\": [\"matte\", \"poesi\"],\n  \"aktiv\": true\n}",
+        "note": "Nøkler og tekst må ha doble anførselstegn. Kommentarer og komma etter siste verdi er ikke lov."
+      },
+      {
+        "title": "En liste med objekter (vanlig fra et API)",
+        "code": "[\n  { \"id\": 1, \"tittel\": \"Handle\" },\n  { \"id\": 2, \"tittel\": \"Vaske\" }\n]"
+      }
+    ]
   },
   {
     "id": "what-is-accessibility",
@@ -180,10 +253,17 @@
       "funksjonsnedsettelse"
     ],
     "keywords": [
-      "tastatur",
+      "universell utforming",
+      "tilgjengelighet",
+      "accessibility",
+      "a11y",
+      "uu",
+      "alle brukere",
+      "funksjonsnedsettelse",
       "skjermleser",
-      "kontrast",
-      "semantikk"
+      "tastatur",
+      "inkludering",
+      "lovkrav"
     ],
     "related": [
       "a11y-keyboard",
@@ -192,11 +272,19 @@
       "what-is-aria"
     ],
     "lesson": "#/html/advanced/html-names",
-    "files": {
-      "html": "<label for=\"navn\">Fornavn</label>\n<input id=\"navn\" name=\"navn\">\n<button type=\"button\">Lagre navn</button>",
-      "css": "",
-      "js": ""
-    }
+    "example": "examples/reference/for-og-etter",
+    "projectTitle": "Skjema før og etter universell utforming",
+    "tryIt": "Prøv begge skjemaene med bare tastatur. «Send» i «Før» kan ikke nås, feltet har ikke noe navn, og den lyse teksten er nesten usynlig. «Etter» bruker ekte HTML-elementer og virker for alle.",
+    "examples": [
+      {
+        "title": "Fire raske forbedringer",
+        "code": "1. Bruk ekte elementer: <button>, <a>, <label>\n2. Alle bilder har alt-tekst\n3. God fargekontrast\n4. Alt kan brukes med tastatur"
+      },
+      {
+        "title": "Fra div til knapp",
+        "code": "<div class=\"knapp\" onclick=\"send()\">Send</div>\n→\n<button type=\"button\" onclick=\"send()\">Send</button>"
+      }
+    ]
   },
   {
     "id": "what-is-web-api",
@@ -221,10 +309,16 @@
       "grensesnitt"
     ],
     "keywords": [
-      "nettleser",
-      "tjeneste",
-      "fetch",
-      "dom"
+      "web api",
+      "nettleser api",
+      "browser api",
+      "hva er api",
+      "innebygde funksjoner",
+      "navigator",
+      "window",
+      "setTimeout",
+      "geolocation",
+      "clipboard"
     ],
     "related": [
       "dom",
@@ -233,11 +327,19 @@
       "dom-storage"
     ],
     "lesson": "#/javascript/advanced/js-async",
-    "files": {
-      "html": "<h1>Nettleserens API-er</h1>",
-      "css": "",
-      "js": "const overskrift = document.querySelector(\"h1\");\nconsole.log(overskrift.textContent);"
-    }
+    "example": "examples/reference/nettleserens-verktoy",
+    "projectTitle": "Nettleserens innebygde verktøy",
+    "tryIt": "Trykk på knappene. Hver av dem bruker et verktøy som nettleseren gir JavaScript: klokke, språk, vindusstørrelse, timer og lagring. Ingenting av dette er en del av selve JavaScript-språket.",
+    "examples": [
+      {
+        "title": "Noen vanlige Web API-er",
+        "code": "document.querySelector(\"h1\");     // DOM\nfetch(\"data.json\");               // nettverk\nlocalStorage.setItem(\"x\", \"1\");   // lagring\nsetTimeout(gjørNoe, 1000);        // tidtaker\nnavigator.clipboard.writeText(t); // utklippstavle"
+      },
+      {
+        "title": "Finn ut mer",
+        "code": "Søk etter «MDN Web APIs». Der står alle API-ene beskrevet."
+      }
+    ]
   },
   {
     "id": "what-is-wcag",
@@ -261,9 +363,15 @@
       "tilgjengelighetskrav"
     ],
     "keywords": [
-      "tilgjengelighet",
+      "wcag",
       "retningslinjer",
-      "standard"
+      "web content accessibility guidelines",
+      "aa krav",
+      "suksesskriterier",
+      "lovkrav uu",
+      "tilsynet",
+      "uutilsynet",
+      "perceivable operable understandable robust"
     ],
     "related": [
       "what-is-accessibility",
@@ -271,11 +379,19 @@
       "a11y-keyboard"
     ],
     "lesson": "#/html/advanced/html-names",
-    "files": {
-      "html": "<button type=\"button\">En tydelig, navngitt kontroll</button>",
-      "css": "",
-      "js": ""
-    }
+    "example": "examples/reference/for-og-etter",
+    "projectTitle": "Skjema før og etter universell utforming",
+    "tryIt": "«Før»-skjemaet bryter flere WCAG-krav: 1.3.1 (feltet har ikke noe navn), 1.4.3 (kontrast) og 2.1.1 (tastatur). Finn hvilke linjer i «Etter» som retter hvert av kravene.",
+    "examples": [
+      {
+        "title": "De fire prinsippene",
+        "code": "Mulig å oppfatte  – alt-tekst, kontrast, teksting\nMulig å betjene   – tastatur, nok tid, ikke blinkende\nForståelig        – tydelig språk, forutsigbart, hjelp ved feil\nRobust            – gyldig HTML som hjelpemidler forstår"
+      },
+      {
+        "title": "Eksempler på krav (nivå AA)",
+        "code": "1.1.1 Ikke-tekstlig innhold  → alt-tekst på bilder\n1.4.3 Kontrast               → minst 4.5 : 1\n2.1.1 Tastatur               → alt kan brukes uten mus\n2.4.7 Synlig fokus           → man ser hvor man er"
+      }
+    ]
   },
   {
     "id": "what-is-aria",
@@ -299,10 +415,16 @@
       "wai"
     ],
     "keywords": [
-      "skjermleser",
-      "semantikk",
-      "rolle",
-      "tilstand"
+      "aria",
+      "wai-aria",
+      "hva er aria",
+      "aria attributter",
+      "role",
+      "skjermleser info",
+      "aria-pressed",
+      "tilstand",
+      "accessible name",
+      "første regel aria"
     ],
     "related": [
       "what-is-accessibility",
@@ -310,10 +432,18 @@
       "a11y-aria-describedby"
     ],
     "lesson": "#/html/advanced/html-names",
-    "files": {
-      "html": "<button aria-expanded=\"false\" aria-controls=\"tips\">Vis tips</button>\n<p id=\"tips\" hidden>Bruk native HTML først.</p>",
-      "css": "",
-      "js": "document.querySelector(\"button\").onclick = event => { const tips=document.querySelector(\"#tips\");tips.hidden=!tips.hidden;event.currentTarget.setAttribute(\"aria-expanded\",String(!tips.hidden)); };"
-    }
+    "example": "examples/reference/skjermleser-simulator",
+    "projectTitle": "Hva hører en skjermleser?",
+    "tryIt": "Tabb til knappene og trykk på dem. Den svarte boksen viser omtrent hva en skjermleser sier. Ikonet ▶ får et navn fra `aria-label`, og tilstanden kommer fra `aria-pressed` og `aria-expanded`. Fjern `aria-label` og se hva som leses opp.",
+    "examples": [
+      {
+        "title": "Første regel: bruk HTML først",
+        "code": "<div role=\"button\" tabindex=\"0\">Send</div>  <!-- mye ekstra arbeid -->\n<button>Send</button>                         <!-- alt er innebygd -->"
+      },
+      {
+        "title": "ARIA legger til det HTML mangler",
+        "code": "<button aria-label=\"Lukk\">✕</button>         <!-- navn -->\n<button aria-expanded=\"false\">Meny</button>  <!-- tilstand -->\n<p aria-live=\"polite\"></p>                   <!-- les opp endringer -->"
+      }
+    ]
   }
 ]

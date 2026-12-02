@@ -15,6 +15,8 @@ for (const entry of entries) {
   for (const key of ['id','title','sortTitle','category','type','short','syntax','explanation','when','mistakes']) if (!entry[key]) throw new Error(`${entry.id}: mangler ${key}`);
   if (!entry.example && !['html','css','js'].every(k => typeof entry.files?.[k] === 'string')) throw new Error(`${entry.id}: mangler kjørbart eksempel`);
   if (!categories[entry.category]) throw new Error(`${entry.id}: ukjent kategori ${entry.category}`);
+  if (entry.example) await Promise.all(['index.html','style.css','script.js'].map(name => access(file(`${entry.example}/${name}`)).catch(() => { throw new Error(`${entry.id}: mangler ${entry.example}/${name}`); })));
+  for (const example of entry.examples || []) if (!example.title || !example.code) throw new Error(`${entry.id}: et eksempel mangler title eller code`);
 }
 for (const entry of entries) for (const related of entry.related || []) if (!ids.has(related)) throw new Error(`Ukjent relatert oppføring ${related}`);
 let count = 0; const lessonIds = new Set();

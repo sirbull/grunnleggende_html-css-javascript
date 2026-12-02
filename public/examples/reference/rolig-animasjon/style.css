@@ -1,0 +1,19 @@
+.spinner {
+  width: 48px; height: 48px; border: 6px solid #c8d2cb; border-top-color: #174f42; border-radius: 50%;
+  animation: snurr 1s linear infinite;
+}
+@keyframes snurr { to { transform: rotate(360deg); } }
+
+.banner { white-space: nowrap; overflow: hidden; margin: 1rem 0; background: #fff1a8; padding: .5rem; }
+.banner { animation: gli 6s linear infinite; }
+@keyframes gli { from { text-indent: 100%; } to { text-indent: -100%; } }
+
+/* Brukere som har bedt om mindre bevegelse, får rolige versjoner */
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 3s; }
+  .banner { animation: none; text-align: center; }
+}
+
+/* Samme regler, slått på med avkrysningsboksen i verkstedet */
+.rolig .spinner { animation-duration: 3s; }
+.rolig .banner { animation: none; text-align: center; }

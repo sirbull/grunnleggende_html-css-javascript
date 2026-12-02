@@ -1,0 +1,15 @@
+<h1>Turloggen</h1>
+
+<h2>JSON-tekst (slik data sendes og lagres)</h2>
+<pre id="kilde">{"tittel":"Skogsturen","lengdeKm":3}</pre>
+
+<h2>Lest med JSON.parse</h2>
+<p id="resultat">Leser data …</p>
+
+<h2>Legg til en tur</h2>
+<label for="tittel">Tittel</label>
+<input id="tittel" value="Fjellturen">
+<label for="km">Lengde (km)</label>
+<input id="km" type="number" value="8">
+<button type="button" id="lagre">Gjør om til JSON</button>
+<pre id="ut"></pre>

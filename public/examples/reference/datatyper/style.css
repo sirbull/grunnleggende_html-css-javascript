@@ -1,0 +1,3 @@
+table { border-collapse: collapse; }
+th, td { border: 1px solid #c8d2cb; padding: .4rem .7rem; text-align: left; }
+td:last-child { font-family: monospace; color: #a13e1d; }

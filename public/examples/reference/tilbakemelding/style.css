@@ -1,0 +1,4 @@
+textarea { display: block; width: 100%; max-width: 30rem; padding: .6rem; font: inherit; resize: vertical; }
+#teller { color: #4f5f58; font-size: .9rem; }
+#teller.nesten-full { color: #b3261e; font-weight: bold; }
+blockquote { border-left: 4px solid #174f42; margin: 0; padding: .5rem 1rem; background: #f3f1ea; white-space: pre-wrap; }

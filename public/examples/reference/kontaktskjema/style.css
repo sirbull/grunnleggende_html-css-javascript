@@ -1,0 +1,5 @@
+form { display: grid; gap: .3rem; max-width: 24rem; }
+label { font-weight: 600; margin-top: .5rem; }
+input, select, textarea { padding: .5rem; font: inherit; }
+button { margin-top: 1rem; padding: .6rem; background: #174f42; color: white; border: 0; border-radius: 6px; }
+#kvittering { background: #e9f0e9; padding: 1rem; border-radius: 8px; }

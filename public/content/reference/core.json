@@ -11,9 +11,18 @@
     "mistakes": "Ikke bland taggen med hele elementet. Taggen er selve markøren, for eksempel <h2>.",
     "keywords": [
       "element",
-      "tag",
       "tagg",
-      "byggestein"
+      "tag",
+      "åpningstagg",
+      "sluttagg",
+      "avslutningstagg",
+      "start tag",
+      "end tag",
+      "html element",
+      "nøsting",
+      "nested",
+      "foreldre",
+      "barn"
     ],
     "aliases": [
       "element tag tagg byggestein"
@@ -24,12 +33,27 @@
     "related": [
       "html-h2"
     ],
-    "files": {
-      "html": "<h2>En overskrift</h2>",
-      "css": ".featured { background: #e9f0e9; border: 2px solid #174f42; padding: 1rem; }",
-      "js": ""
-    },
-    "lesson": "#/html/basic/html-elements"
+    "lesson": "#/html/basic/html-elements",
+    "example": "examples/reference/sidens-skjelett",
+    "projectTitle": "Sidens skjelett: head og body",
+    "tryIt": "Se hvordan hver tagg blir et element på siden. Legg til `<p>Åpent hver dag</p>` under overskriften og se at tallet for elementer øker.",
+    "examples": [
+      {
+        "title": "Åpningstagg, innhold og sluttagg",
+        "code": "<p>Dette er et avsnitt.</p>\n<!-- ^ åpner      ^ innhold   ^ lukker -->",
+        "note": "Sluttaggen har en skråstrek: `</p>`."
+      },
+      {
+        "title": "Elementer inni elementer",
+        "code": "<p>Kafeen er <strong>stengt</strong> i dag.</p>",
+        "note": "`strong` ligger inni `p`. Det indre elementet må lukkes før det ytre."
+      },
+      {
+        "title": "Tomme elementer",
+        "code": "<img src=\"kaffe.jpg\" alt=\"En kopp kaffe\">\n<br>\n<input type=\"text\">",
+        "note": "Noen elementer har ikke innhold og trenger ingen sluttagg."
+      }
+    ]
   },
   {
     "id": "html-h2",
@@ -43,13 +67,16 @@
     "mistakes": "Ikke velg h2 bare fordi skriftstørrelsen ser riktig ut.",
     "keywords": [
       "h2",
-      "<h2>",
-      "overskrift",
       "underoverskrift",
-      "heading"
+      "mellomtittel",
+      "overskrift nivå 2",
+      "heading 2",
+      "del av siden"
     ],
     "aliases": [
-      "h2 <h2> overskrift underoverskrift heading"
+      "h2 <h2> overskrift underoverskrift heading",
+      "h2",
+      "<h2>"
     ],
     "sortTitle": "h2: underoverskrift",
     "displayCode": "<h2>Filmer jeg liker</h2>",
@@ -57,12 +84,16 @@
     "related": [
       "css-type-selector"
     ],
-    "files": {
-      "html": "<h2>Filmer jeg liker</h2>",
-      "css": ".featured { background: #e9f0e9; border: 2px solid #174f42; padding: 1rem; }",
-      "js": ""
-    },
-    "lesson": "#/html/basic/html-elements"
+    "lesson": "#/html/basic/html-elements",
+    "example": "examples/reference/overskrifter",
+    "projectTitle": "Oppskrift med innholdsfortegnelse",
+    "tryIt": "Hver oppskrift starter med en `<h2>`. Innholdslisten bygges automatisk fra overskriftene. Legg til `<h2>Kanelsnurrer</h2>` nederst og se at listen oppdateres.",
+    "examples": [
+      {
+        "title": "Dele en side i hoveddeler",
+        "code": "<h1>Bollebok</h1>\n<h2>Hveteboller</h2>\n…\n<h2>Skoleboller</h2>"
+      }
+    ]
   },
   {
     "id": "html-class",
@@ -76,29 +107,39 @@
     "mistakes": "Ikke skriv punktum i HTML-attributtet: class=\"card\", ikke class=\".card\".",
     "keywords": [
       "class",
-      "css",
-      "class",
       "klasse",
-      "html",
-      "klasser",
-      "style",
-      "class"
+      "class attributt",
+      "flere klasser",
+      "gjenbruke stil",
+      "gruppe av elementer",
+      "class vs id",
+      "klassenavn"
     ],
-    "aliases": [
-      "class css class klasse html klasser style class"
-    ],
+    "aliases": [],
     "sortTitle": "class-attributtet",
     "displayCode": "<div class=\"card featured\">Viktig kort</div>",
     "english": "",
     "related": [
       "css-class-selector"
     ],
-    "files": {
-      "html": "<div class=\"card featured\">Viktig kort</div>",
-      "css": ".featured { background: #e9f0e9; border: 2px solid #174f42; padding: 1rem; }",
-      "js": ""
-    },
-    "lesson": "#/html/basic/html-elements"
+    "lesson": "#/html/basic/html-elements",
+    "example": "examples/reference/klasser",
+    "projectTitle": "Kort med klasser",
+    "tryIt": "Alle kortene har `class=\"kort\"`. Det midterste har to klasser: `class=\"kort anbefalt\"`. Legg `anbefalt` på «Familie» også.",
+    "examples": [
+      {
+        "title": "Samme klasse på flere elementer",
+        "code": "<p class=\"advarsel\">Husk sko!</p>\n<p class=\"advarsel\">Husk vann!</p>"
+      },
+      {
+        "title": "Flere klasser med mellomrom",
+        "code": "<button class=\"knapp knapp-stor knapp-fare\">Slett</button>"
+      },
+      {
+        "title": "Velg gode navn",
+        "code": "class=\"rod\"      ← beskriver utseendet (unngå)\nclass=\"advarsel\" ← beskriver betydningen (bedre)"
+      }
+    ]
   },
   {
     "id": "css-type-selector",
@@ -111,28 +152,36 @@
     "when": "Når en regel skal gjelde alle elementer av en bestemt type.",
     "mistakes": "h2 og .h2 betyr forskjellige ting. Et punktum endrer hva du velger.",
     "keywords": [
-      "h2",
-      "<h2>",
-      "element",
-      "selector",
-      "type",
-      "selector"
+      "elementvelger",
+      "typevelger",
+      "type selector",
+      "tag selector",
+      "style alle h2",
+      "velge alle p",
+      "element selector",
+      "css på tagg"
     ],
-    "aliases": [
-      "h2 <h2> element selector type selector"
-    ],
+    "aliases": [],
     "sortTitle": "Elementselektor: h2",
     "displayCode": "h2",
     "english": "",
     "related": [
       "css-class-selector"
     ],
-    "files": {
-      "html": "<section class=\"card-grid\">\n  <article class=\"card\">\n    <h2>Kort 1</h2>\n  </article>\n  <article class=\"card featured\">\n    <h2>Kort 2</h2>\n  </article>\n  <div>\n    <article class=\"card\">\n      <h2>Kort 3</h2>\n    </article>\n  </div>\n</section>",
-      "css": "h2 { color: #174f42; }",
-      "js": ""
-    },
-    "lesson": "#/css/intermediate/css-nested"
+    "lesson": "#/css/intermediate/css-nested",
+    "example": "examples/reference/elementvelgere",
+    "projectTitle": "Stil på alle elementer av en type",
+    "tryIt": "Regelen `h2` farger begge underoverskriftene, og `p` gjelder alle avsnittene. Legg til en ny `<h2>` i HTML. Den får stilen automatisk.",
+    "examples": [
+      {
+        "title": "Grunnstil for hele siden",
+        "code": "body { font-family: system-ui, sans-serif; }\na { color: #174f42; }\nimg { max-width: 100%; }"
+      },
+      {
+        "title": "Flere elementer i samme regel",
+        "code": "h1, h2, h3 { font-family: Georgia, serif; }"
+      }
+    ]
   },
   {
     "id": "css-class-selector",
@@ -145,24 +194,19 @@
     "when": "Når du vil style flere utvalgte elementer uten å endre alle av samme type.",
     "mistakes": "Ikke forvent at .h2 treffer alle h2-elementer. Klassen må finnes i HTML.",
     "keywords": [
-      "",
-      ".h2",
-      ".class",
-      "class",
-      "klasse",
-      "css",
-      "class",
+      "class selector",
+      "klassevelger",
       "punktum",
-      "class",
-      "style",
-      "class"
+      ".klasse",
+      "css class",
+      "style class",
+      "velge klasse",
+      "dot"
     ],
     "aliases": [
-      " .h2 .class class klasse css class punktum class style class",
       ".h2",
       "class",
       "klasse",
-      "css class",
       "style class"
     ],
     "sortTitle": "Class selector: .h2",
@@ -171,12 +215,21 @@
     "related": [
       "html-class"
     ],
-    "files": {
-      "html": "<h2>En h2 uten klasse</h2>\n<p class=\"h2\">Et avsnitt med klassen h2</p>",
-      "css": ".h2 { color: #174f42; }",
-      "js": ""
-    },
-    "lesson": "#/css/intermediate/css-nested"
+    "lesson": "#/css/intermediate/css-nested",
+    "example": "examples/reference/klasser",
+    "projectTitle": "Kort med klasser",
+    "tryIt": "Regelen `.kort` treffer alle tre kortene. `.pris` treffer alle prisene. Endre `border-radius` i `.kort` og se at alle endres samtidig.",
+    "examples": [
+      {
+        "title": "Punktum foran klassenavnet",
+        "code": ".kort { padding: 1rem; }"
+      },
+      {
+        "title": "Klasse bare på et bestemt element",
+        "code": "p.merke { font-style: italic; }",
+        "note": "Treffer bare `<p>` med klassen merke."
+      }
+    ]
   },
   {
     "id": "css-id-selector",
@@ -189,29 +242,38 @@
     "when": "Når du skal peke ut et unikt element. Klasser passer vanligvis bedre til gjenbrukbar styling.",
     "mistakes": "Ikke gi flere elementer samme id. Ikke skriv # i HTML-attributtet.",
     "keywords": [
-      "#id",
-      "id",
-      "identifikator",
-      "class",
-      "vs",
-      "id",
-      "unik"
+      "id selector",
+      "id velger",
+      "#",
+      "hash",
+      "emneknagg",
+      "style id",
+      "css id",
+      "velge med id",
+      "firkant"
     ],
-    "aliases": [
-      "#id id identifikator class vs id unik"
-    ],
+    "aliases": [],
     "sortTitle": "ID-selektor",
     "displayCode": "#menu { border: 2px solid #174f42; }",
     "english": "",
     "related": [
       "css-class-selector"
     ],
-    "files": {
-      "html": "<nav id=\"menu\">Meny</nav>",
-      "css": "#menu { border: 2px solid #174f42; }",
-      "js": ""
-    },
-    "lesson": "#/css/intermediate/css-nested"
+    "lesson": "#/css/intermediate/css-nested",
+    "example": "examples/reference/id-adresser",
+    "projectTitle": "id: ett element, én adresse",
+    "tryIt": "Regelen `#velkommen` treffer bare det ene avsnittet. Endre bakgrunnsfargen. Prøv så å gi et annet avsnitt samme stil med en klasse i stedet.",
+    "examples": [
+      {
+        "title": "Velg ett unikt element",
+        "code": "#hovedmeny { background: #174f42; }"
+      },
+      {
+        "title": "Høy spesifisitet kan lage trøbbel",
+        "code": "#meny a { color: white; }\n.lenke-aktiv { color: yellow; } /* taper mot #meny a */",
+        "note": "Mange foretrekker klasser i CSS og sparer id til lenker og JavaScript."
+      }
+    ]
   },
   {
     "id": "css-descendant",
@@ -224,38 +286,20 @@
     "when": "Når du vil style kortene i én bestemt gruppe.",
     "mistakes": "Et mellomrom betyr en relasjon mellom elementer, ikke to klasser på samme element.",
     "keywords": [
-      "class",
-      "inni",
-      "class",
-      "kort",
-      "inni",
-      "gruppe",
-      "ett",
-      "kort",
-      "i",
-      "gruppe",
-      "descendant",
-      "selector",
-      "nested",
-      "selector",
-      "style",
-      "ett",
-      "kort",
-      "i",
-      "en",
-      "gruppe"
+      "etterkommer",
+      "descendant selector",
+      "mellomrom i velger",
+      "class inni class",
+      "element inni element",
+      "nested selector",
+      "style ting inni",
+      "kort inni gruppe",
+      "nøstet"
     ],
     "aliases": [
-      "class inni class kort inni gruppe ett kort i gruppe descendant selector nested selector style ett kort i en gruppe",
       "class inni class",
       "kort inni gruppe",
       "ett kort i gruppe",
-      "style ett kort i en gruppe",
-      "descendant selector",
-      "class inni class",
-      "kort inni gruppe",
-      "ett kort i gruppe",
-      "style ett kort i en gruppe",
       "descendant selector"
     ],
     "sortTitle": "Etterkommer: .a .b",
@@ -264,12 +308,20 @@
     "related": [
       "css-child"
     ],
-    "files": {
-      "html": "<section class=\"card-grid\">\n  <article class=\"card\">\n    <h2>Kort 1</h2>\n  </article>\n  <article class=\"card featured\">\n    <h2>Kort 2</h2>\n  </article>\n  <div>\n    <article class=\"card\">\n      <h2>Kort 3</h2>\n    </article>\n  </div>\n</section>",
-      "css": ".card-grid .card { padding: 1rem; border: 2px solid #174f42; }",
-      "js": ""
-    },
-    "lesson": "#/css/intermediate/css-nested"
+    "lesson": "#/css/intermediate/css-nested",
+    "example": "examples/reference/meny-nivaer",
+    "projectTitle": "Meny med undermeny",
+    "tryIt": "`.meny a` treffer alle lenkene i menyen, også dem i undermenyen. I kortet treffer `.kort p` begge avsnittene. Fjern mellomrommet i `.meny a` og se at stilen forsvinner.",
+    "examples": [
+      {
+        "title": "Bare lenker i footeren",
+        "code": "footer a { color: white; }"
+      },
+      {
+        "title": "Bilder inni et kort",
+        "code": ".kort img { border-radius: 8px; }"
+      }
+    ]
   },
   {
     "id": "css-child",
@@ -282,20 +334,15 @@
     "when": "Når du vil begrense en regel til ett nivå i HTML-strukturen.",
     "mistakes": "Ikke forveksle > med et mellomrom. Endret nesting kan endre hvilke elementer som treffes.",
     "keywords": [
-      "child",
-      "selector",
-      "direkte",
-      "barn",
-      "class",
-      "inni",
-      "class",
-      "kort",
-      "inni",
-      "gruppe"
+      "barnevelger",
+      "child selector",
+      ">",
+      "direkte barn",
+      "bare første nivå",
+      "større enn tegn",
+      "child combinator"
     ],
     "aliases": [
-      "child selector direkte barn class inni class kort inni gruppe",
-      "child selector",
       "child selector"
     ],
     "sortTitle": "Direkte barn: .a > .b",
@@ -304,12 +351,20 @@
     "related": [
       "css-descendant"
     ],
-    "files": {
-      "html": "<section class=\"card-grid\">\n  <article class=\"card\">\n    <h2>Kort 1</h2>\n  </article>\n  <article class=\"card featured\">\n    <h2>Kort 2</h2>\n  </article>\n  <div>\n    <article class=\"card\">\n      <h2>Kort 3</h2>\n    </article>\n  </div>\n</section>",
-      "css": ".card-grid > .card { border: 3px solid #174f42; }",
-      "js": ""
-    },
-    "lesson": "#/css/intermediate/css-nested"
+    "lesson": "#/css/intermediate/css-nested",
+    "example": "examples/reference/meny-nivaer",
+    "projectTitle": "Meny med undermeny",
+    "tryIt": "`.kort > p` treffer bare avsnittet som ligger direkte i kortet. Det er det gule. Fjern `>` og se at begge avsnittene blir gule.",
+    "examples": [
+      {
+        "title": "Bare øverste nivå i en meny",
+        "code": ".meny > ul > li { display: inline-block; }"
+      },
+      {
+        "title": "Luft mellom alle direkte barn",
+        "code": ".stabel > * + * { margin-top: 1rem; }"
+      }
+    ]
   },
   {
     "id": "css-combined",
@@ -322,39 +377,40 @@
     "when": "Når ett kort i en gruppe trenger en særskilt stil.",
     "mistakes": "Ikke legg inn mellomrom mellom .card og .featured når de skal sitte på samme element.",
     "keywords": [
-      "ett",
-      "kort",
-      "i",
-      "gruppe",
-      "style",
-      "ett",
-      "kort",
-      "i",
-      "en",
-      "gruppe",
-      ".card.featured",
+      "kombinert velger",
+      "to klasser",
+      "flere klasser samme element",
       ".a.b",
-      "class",
-      "inni",
-      "class",
-      "ekstra",
-      "klasse"
+      "uten mellomrom",
+      "compound selector",
+      "begge klasser",
+      "variant"
     ],
-    "aliases": [
-      "ett kort i gruppe style ett kort i en gruppe .card.featured .a.b class inni class ekstra klasse"
-    ],
+    "aliases": [],
     "sortTitle": "Flere klasser: .a.b",
     "displayCode": ".card-grid .card.featured { border: 3px solid #b34524; }",
     "english": "",
     "related": [
       "css-descendant"
     ],
-    "files": {
-      "html": "<section class=\"card-grid\">\n  <article class=\"card\">\n    <h2>Kort 1</h2>\n  </article>\n  <article class=\"card featured\">\n    <h2>Kort 2</h2>\n  </article>\n  <div>\n    <article class=\"card\">\n      <h2>Kort 3</h2>\n    </article>\n  </div>\n</section>",
-      "css": ".card-grid .card.featured { border: 3px solid #b34524; }",
-      "js": ""
-    },
-    "lesson": "#/css/intermediate/css-nested"
+    "lesson": "#/css/intermediate/css-nested",
+    "example": "examples/reference/klasser",
+    "projectTitle": "Kort med klasser",
+    "tryIt": "`.kort.anbefalt` (uten mellomrom) treffer bare elementer som har begge klassene. Sett inn et mellomrom: `.kort .anbefalt`. Da treffer regelen ingenting, fordi det betyr «anbefalt inni kort».",
+    "examples": [
+      {
+        "title": "Variant av en komponent",
+        "code": ".knapp { padding: .5rem 1rem; }\n.knapp.fare { background: #b3261e; color: white; }"
+      },
+      {
+        "title": "Element og klasse sammen",
+        "code": "button.aktiv { outline: 3px solid gold; }"
+      },
+      {
+        "title": "Mellomrom endrer alt",
+        "code": ".kort.anbefalt   /* ett element med begge klassene */\n.kort .anbefalt  /* .anbefalt inni et .kort */"
+      }
+    ]
   },
   {
     "id": "css-hover",
@@ -368,8 +424,12 @@
     "mistakes": "Ikke legg viktig innhold bare bak hover.",
     "keywords": [
       "hover",
-      "mus",
-      "over",
+      "mus over",
+      "musepeker over",
+      "når man holder musen over",
+      "hover effekt",
+      "mouseover css",
+      "endre farge ved hover",
       "pseudoklasse"
     ],
     "aliases": [
@@ -381,12 +441,24 @@
     "related": [
       "css-class-selector"
     ],
-    "files": {
-      "html": "<button>Hold pekeren her</button>",
-      "css": "button:hover { background: #dce9d5; }",
-      "js": ""
-    },
-    "lesson": "#/css/intermediate/css-nested"
+    "lesson": "#/css/intermediate/css-nested",
+    "example": "examples/reference/knappetilstander",
+    "projectTitle": "Knapper og felt som svarer brukeren",
+    "tryIt": "Hold musen over knappen og lenken. Da bytter de farge med `:hover`. Endre fargen i hover-regelen. På mobil finnes det ikke hover, så viktige ting må ikke kreve det.",
+    "examples": [
+      {
+        "title": "Knapp som reagerer",
+        "code": "button:hover { background: #174f42; color: white; }"
+      },
+      {
+        "title": "Kort som løfter seg",
+        "code": ".kort { transition: transform .2s; }\n.kort:hover { transform: translateY(-4px); }"
+      },
+      {
+        "title": "Vis det samme for tastatur",
+        "code": "a:hover, a:focus-visible { text-decoration: underline; }"
+      }
+    ]
   },
   {
     "id": "css-box-model",
@@ -399,29 +471,36 @@
     "when": "Når du vil forstå hvor stor en boks er og hvor avstanden kommer fra.",
     "mistakes": "Margin farges ikke av boksens bakgrunn. Vertikale margins kan slå seg sammen i normal blokkflyt.",
     "keywords": [
-      "box",
-      "model",
-      "margin",
-      "padding",
-      "forskjell",
-      "luft",
-      "avstand"
+      "boksmodell",
+      "box model",
+      "margin padding border",
+      "innhold ramme luft",
+      "hvorfor er boksen bredere",
+      "boks størrelse",
+      "devtools boks"
     ],
-    "aliases": [
-      "box model margin padding forskjell luft avstand"
-    ],
+    "aliases": [],
     "sortTitle": "Boksmodellen",
     "displayCode": ".card { margin: 16px; border: 3px solid; padding: 24px; }",
     "english": "",
     "related": [
       "css-flexbox"
     ],
-    "files": {
-      "html": "<section class=\"card-grid\">\n  <article class=\"card\">\n    <h2>Kort 1</h2>\n  </article>\n  <article class=\"card featured\">\n    <h2>Kort 2</h2>\n  </article>\n  <div>\n    <article class=\"card\">\n      <h2>Kort 3</h2>\n    </article>\n  </div>\n</section>",
-      "css": ".card { margin: 16px; border: 3px solid; padding: 24px; }",
-      "js": ""
-    },
-    "lesson": "#/css/basic/css-spacing"
+    "lesson": "#/css/basic/css-spacing",
+    "example": "examples/reference/boksmodell",
+    "projectTitle": "Boksmodellen med skyveknapper",
+    "tryIt": "Dra i skyveknappene. Den stripete delen er margin, den grønne streken er border, og den lyse delen er padding. Se hvordan den totale bredden endres.",
+    "examples": [
+      {
+        "title": "Fire lag fra innsiden og ut",
+        "code": ".kort {\n  width: 300px;      /* innhold */\n  padding: 1rem;     /* luft inni */\n  border: 2px solid; /* ramme */\n  margin: 1rem;      /* luft utenfor */\n}"
+      },
+      {
+        "title": "Se boksmodellen i nettleseren",
+        "code": "Høyreklikk → Inspiser → fanen «Computed» / «Beregnet»",
+        "note": "Utviklerverktøyet tegner margin, border og padding med farger."
+      }
+    ]
   },
   {
     "id": "css-flexbox",
@@ -434,30 +513,42 @@
     "when": "Til en verktøylinje, meny eller en rad med kort.",
     "mistakes": "justify-content betyr ikke alltid vannrett: retningen følger flex-direction.",
     "keywords": [
-      "flex",
-      "display:",
-      "flex",
-      "fleksibel",
-      "layout",
       "flexbox",
-      "vs",
-      "grid"
+      "flex",
+      "ordne på rad",
+      "legge ved siden av hverandre",
+      "sentrere",
+      "layout",
+      "navbar",
+      "menylinje",
+      "kolonner side om side",
+      "flex layout"
     ],
-    "aliases": [
-      "flex display: flex fleksibel layout flexbox vs grid"
-    ],
+    "aliases": [],
     "sortTitle": "Flexbox",
     "displayCode": ".card-grid { display: flex; gap: 12px; flex-wrap: wrap; }",
     "english": "",
     "related": [
       "css-box-model"
     ],
-    "files": {
-      "html": "<section class=\"card-grid\">\n  <article class=\"card\">\n    <h2>Kort 1</h2>\n  </article>\n  <article class=\"card featured\">\n    <h2>Kort 2</h2>\n  </article>\n  <div>\n    <article class=\"card\">\n      <h2>Kort 3</h2>\n    </article>\n  </div>\n</section>",
-      "css": ".card-grid { display: flex; gap: 12px; flex-wrap: wrap; }",
-      "js": ""
-    },
-    "lesson": "#/css/intermediate/css-flex"
+    "lesson": "#/css/intermediate/css-flex",
+    "example": "examples/reference/flex-lekeplass",
+    "projectTitle": "Flexbox-lekeplass",
+    "tryIt": "Leke med alle valgene og se boksene flytte seg. Koden nederst viser CSS-en du ville skrevet selv. Flexbox ordner ting langs én linje: en rad eller en kolonne.",
+    "examples": [
+      {
+        "title": "Menylinje med logo til venstre og lenker til høyre",
+        "code": "header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}"
+      },
+      {
+        "title": "Sentrere noe midt i en boks",
+        "code": ".boks {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 300px;\n}"
+      },
+      {
+        "title": "Knapper på rad med luft",
+        "code": ".knapper { display: flex; gap: .5rem; }"
+      }
+    ]
   },
   {
     "id": "js-const",
@@ -473,25 +564,33 @@
       "const",
       "konstant",
       "variabel",
-      "let",
-      "vs",
-      "const"
+      "lagre verdi",
+      "kan ikke endres",
+      "assignment to constant",
+      "const vs let",
+      "deklarere"
     ],
-    "aliases": [
-      "const konstant variabel let vs const"
-    ],
+    "aliases": [],
     "sortTitle": "const",
     "displayCode": "const navn = \"Ada\";",
     "english": "",
     "related": [
       "js-function"
     ],
-    "files": {
-      "html": "<h1>Min filmside</h1>\n<p id=\"resultat\">Klar til å prøve.</p>\n<button type=\"button\">Trykk her</button>",
-      "css": ".featured { background: #e9f0e9; border: 2px solid #174f42; padding: 1rem; }",
-      "js": "const navn = \"Ada\";\ndocument.querySelector(\"#resultat\").textContent = navn;"
-    },
-    "lesson": "#/javascript/basic/js-const"
+    "lesson": "#/javascript/basic/js-const",
+    "example": "examples/reference/poengteller",
+    "projectTitle": "Poengteller for et spill",
+    "tryIt": "`lagnavn` og `poengPerSvar` er `const` og kan ikke byttes ut. Fjern `//` foran `poengPerSvar = 20;` nederst og se feilen i konsollen.",
+    "examples": [
+      {
+        "title": "Elementer du finner én gang",
+        "code": "const knapp = document.querySelector(\"#lagre\");"
+      },
+      {
+        "title": "Innholdet kan endres, men ikke byttes ut",
+        "code": "const liste = [\"melk\"];\nliste.push(\"egg\");   // OK\nliste = [];          // Feil!"
+      }
+    ]
   },
   {
     "id": "js-function",
@@ -506,28 +605,34 @@
     "keywords": [
       "function",
       "funksjon",
-      "parameter",
-      "return",
-      "function",
-      "declaration",
-      "arrow",
-      "function"
+      "gjenbruke kode",
+      "kalle funksjon",
+      "definere funksjon",
+      "metode",
+      "kodeblokk",
+      "lage funksjon"
     ],
-    "aliases": [
-      "function funksjon parameter return function declaration arrow function"
-    ],
+    "aliases": [],
     "sortTitle": "Funksjoner",
     "displayCode": "function dobbel(tall) {",
     "english": "",
     "related": [
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Min filmside</h1>\n<p id=\"resultat\">Klar til å prøve.</p>\n<button type=\"button\">Trykk her</button>",
-      "css": ".featured { background: #e9f0e9; border: 2px solid #174f42; padding: 1rem; }",
-      "js": "function dobbel(tall) {\n  return tall * 2;\n}\ndocument.querySelector(\"#resultat\").textContent = dobbel(4);"
-    },
-    "lesson": "#/javascript/basic/js-functions"
+    "lesson": "#/javascript/basic/js-functions",
+    "example": "examples/reference/tipskalkulator",
+    "projectTitle": "Tipskalkulator med funksjoner",
+    "tryIt": "Prosjektet har tre funksjoner: `beregnTips`, `delPa` og `visSvar`. Hver gjør én jobb. Lag en ny funksjon som runder svaret opp til nærmeste krone.",
+    "examples": [
+      {
+        "title": "Definer og kall",
+        "code": "function siHei(navn) {\n  return \"Hei, \" + navn + \"!\";\n}\nsiHei(\"Ada\"); // \"Hei, Ada!\""
+      },
+      {
+        "title": "Samme kode flere steder",
+        "code": "function oppdaterKurv() { … }\nleggTilKnapp.addEventListener(\"click\", oppdaterKurv);\nfjernKnapp.addEventListener(\"click\", oppdaterKurv);"
+      }
+    ]
   },
   {
     "id": "dom-queryselector",
@@ -541,17 +646,15 @@
     "mistakes": "Kontroller at elementet finnes og at koden kjøres etter at HTML er lest.",
     "keywords": [
       "querySelector",
-      "query",
-      "selector",
-      "finn",
-      "element",
-      "søk",
-      "dom",
-      "querySelectorAll"
+      "query selector",
+      "finn element",
+      "hente element",
+      "velge element javascript",
+      "document.querySelector",
+      "css velger i js",
+      "få tak i element"
     ],
     "aliases": [
-      "querySelector query selector finn element søk dom querySelectorAll",
-      "query selector",
       "query selector"
     ],
     "sortTitle": "querySelector()",
@@ -560,12 +663,20 @@
     "related": [
       "dom-textcontent"
     ],
-    "files": {
-      "html": "<h1>Min filmside</h1>\n<p id=\"resultat\">Klar til å prøve.</p>\n<button type=\"button\">Trykk her</button>",
-      "css": ".featured { background: #e9f0e9; border: 2px solid #174f42; padding: 1rem; }",
-      "js": "const knapp = document.querySelector(\"button\");\nknapp.textContent = \"Jeg er funnet\";"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-text"
+    "lesson": "#/javascript/intermediate/js-dom-text",
+    "example": "examples/reference/finn-elementer",
+    "projectTitle": "Finn elementer på siden",
+    "tryIt": "Se konsollen: `querySelector(\".elev\")` gir bare den første eleven. Prøv velgere i feltet, for eksempel `li`, `#elever li:last-child` eller `h1`.",
+    "examples": [
+      {
+        "title": "Samme velgere som i CSS",
+        "code": "document.querySelector(\"#meny\");        // id\ndocument.querySelector(\".kort\");        // første med klassen\ndocument.querySelector(\"nav a\");        // første lenke i nav\ndocument.querySelector(\"[name=epost]\"); // attributt"
+      },
+      {
+        "title": "Søk inni et element",
+        "code": "const kort = document.querySelector(\".kort\");\nconst knapp = kort.querySelector(\"button\");"
+      }
+    ]
   },
   {
     "id": "dom-listener",
@@ -579,27 +690,39 @@
     "mistakes": "Ikke skriv handler() hvis du mener å gi handler som funksjon. Da blir koden kjørt med en gang.",
     "keywords": [
       "addEventListener",
-      "event",
-      "listener",
+      "event listener",
       "lytter",
-      "knapp",
-      "klikk"
+      "hendelseslytter",
+      "reagere på klikk",
+      "onclick",
+      "når brukeren trykker",
+      "koble funksjon til knapp"
     ],
-    "aliases": [
-      "addEventListener event listener lytter knapp klikk"
-    ],
+    "aliases": [],
     "sortTitle": "addEventListener()",
     "displayCode": "document.querySelector(\"button\").addEventListener(\"click\", () => {",
     "english": "",
     "related": [
       "dom-event"
     ],
-    "files": {
-      "html": "<h1>Min filmside</h1>\n<p id=\"resultat\">Klar til å prøve.</p>\n<button type=\"button\">Trykk her</button>",
-      "css": ".featured { background: #e9f0e9; border: 2px solid #174f42; padding: 1rem; }",
-      "js": "document.querySelector(\"button\").addEventListener(\"click\", () => {\n  document.querySelector(\"#resultat\").textContent = \"Du trykket!\";\n});"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-text"
+    "lesson": "#/javascript/intermediate/js-dom-text",
+    "example": "examples/reference/klikkteller",
+    "projectTitle": "Klikkteller og like-knapp",
+    "tryIt": "Alle tre knappene/boksene bruker `addEventListener`. Den første lytter på `click`, og den siste på `dblclick`. Bytt `\"click\"` til `\"mouseenter\"` på den første og hold musen over den.",
+    "examples": [
+      {
+        "title": "Med en navngitt funksjon",
+        "code": "function lagre() { … }\nknapp.addEventListener(\"click\", lagre);  // uten () !"
+      },
+      {
+        "title": "Vanlige hendelser",
+        "code": "\"click\"    // klikk eller Enter/mellomrom på knapp\n\"input\"    // skriver i felt\n\"change\"   // ferdig med å velge\n\"submit\"   // skjema sendes\n\"keydown\"  // trykker en tast"
+      },
+      {
+        "title": "Fjerne en lytter",
+        "code": "knapp.removeEventListener(\"click\", lagre);"
+      }
+    ]
   },
   {
     "id": "dom-classlist",
@@ -613,10 +736,14 @@
     "mistakes": "Klassen heter \"featured\" her, uten punktum. Punktum brukes i CSS-selektorer.",
     "keywords": [
       "classList",
-      "klasse",
-      "endre",
-      "stil",
-      "toggle"
+      "legge til klasse",
+      "fjerne klasse",
+      "toggle",
+      "bytte klasse",
+      "add class javascript",
+      "contains",
+      "mørk modus",
+      "aktiv klasse"
     ],
     "aliases": [
       "classList klasse endre stil toggle"
@@ -627,12 +754,20 @@
     "related": [
       "html-class"
     ],
-    "files": {
-      "html": "<h1>Min filmside</h1>\n<p id=\"resultat\">Klar til å prøve.</p>\n<button type=\"button\">Trykk her</button>",
-      "css": ".featured { background: #e9f0e9; border: 2px solid #174f42; padding: 1rem; }",
-      "js": "document.querySelector(\"button\").addEventListener(\"click\", () => {\n  document.querySelector(\"#resultat\").classList.toggle(\"featured\");\n});"
-    },
-    "lesson": "#/javascript/intermediate/js-classes"
+    "lesson": "#/javascript/intermediate/js-classes",
+    "example": "examples/reference/mork-modus",
+    "projectTitle": "Mørk modus med classList",
+    "tryIt": "Trykk på temaknappen. `classList.toggle(\"mork\")` slår klassen av og på, og CSS gjør resten. Klikk på avsnittet for å se `add`, `remove` og `contains`.",
+    "examples": [
+      {
+        "title": "De fire viktigste",
+        "code": "el.classList.add(\"aktiv\");\nel.classList.remove(\"aktiv\");\nel.classList.toggle(\"aktiv\");\nel.classList.contains(\"aktiv\"); // true/false"
+      },
+      {
+        "title": "Marker valgt fane",
+        "code": "for (const fane of faner) fane.classList.remove(\"valgt\");\nklikketFane.classList.add(\"valgt\");"
+      }
+    ]
   },
   {
     "id": "dom",
@@ -646,15 +781,16 @@
     "mistakes": "HTML-kilde og levende DOM kan være forskjellige etter at JavaScript har kjørt.",
     "keywords": [
       "dom",
+      "document object model",
+      "dom tre",
       "document",
-      "object",
-      "model",
-      "dokument",
-      "tre",
-      "struktur"
+      "elementtre",
+      "hva er dom",
+      "nettleserens modell",
+      "node",
+      "foreldre barn"
     ],
     "aliases": [
-      "dom document object model dokument tre struktur",
       "dom",
       "hva er dom",
       "hva står dom for",
@@ -666,13 +802,26 @@
     "related": [
       "dom-queryselector"
     ],
-    "files": {
-      "html": "<h1>Min filmside</h1>\n<p id=\"resultat\">Klar til å prøve.</p>\n<button type=\"button\">Trykk her</button>",
-      "css": ".featured { background: #e9f0e9; border: 2px solid #174f42; padding: 1rem; }",
-      "js": "document.querySelector(\"h1\").textContent = \"Min nye overskrift\";"
-    },
     "lesson": "#/javascript/intermediate/js-dom-text",
-    "overviewFor": "dom"
+    "overviewFor": "dom",
+    "example": "examples/reference/dom-tre",
+    "projectTitle": "Se DOM-treet",
+    "tryIt": "Treet nederst viser hvordan nettleseren ser HTML-en: elementer inni elementer. Trykk på knappen. JavaScript endrer DOM-en, og både siden og treet oppdateres. Legg til flere elementer i HTML-fanen.",
+    "examples": [
+      {
+        "title": "Gå rundt i treet",
+        "code": "const liste = document.querySelector(\"ul\");\nliste.children;          // alle <li>\nliste.parentElement;     // <main>\nliste.firstElementChild; // første <li>"
+      },
+      {
+        "title": "Endre DOM = endre siden",
+        "code": "document.querySelector(\"h1\").textContent = \"Ny tittel\";"
+      },
+      {
+        "title": "Se DOM-en i nettleseren",
+        "code": "F12 → fanen «Elements» / «Elementer»",
+        "note": "Der ser du DOM-en slik den er nå, også endringer gjort av JavaScript."
+      }
+    ]
   },
   {
     "id": "dom-event",
@@ -687,26 +836,36 @@
     "keywords": [
       "event",
       "hendelse",
-      "click",
-      "input",
-      "change",
-      "submit"
+      "event objekt",
+      "event.target",
+      "event.key",
+      "hvilken tast",
+      "museposisjon",
+      "e",
+      "hendelsesobjekt",
+      "keydown"
     ],
-    "aliases": [
-      "event hendelse click input change submit"
-    ],
+    "aliases": [],
     "sortTitle": "Hendelser (events)",
     "displayCode": "document.querySelector(\"button\").addEventListener(\"click\", event => {",
     "english": "",
     "related": [
       "dom-listener"
     ],
-    "files": {
-      "html": "<h1>Min filmside</h1>\n<p id=\"resultat\">Klar til å prøve.</p>\n<button type=\"button\">Trykk her</button>",
-      "css": ".featured { background: #e9f0e9; border: 2px solid #174f42; padding: 1rem; }",
-      "js": "document.querySelector(\"button\").addEventListener(\"click\", event => {\n  document.querySelector(\"#resultat\").textContent = event.type;\n});"
-    },
-    "lesson": "#/javascript/intermediate/js-events"
+    "lesson": "#/javascript/intermediate/js-events",
+    "example": "examples/reference/hendelsesinfo",
+    "projectTitle": "Hva vet en hendelse?",
+    "tryIt": "Klikk på den grønne flaten og skriv i feltet. Event-objektet forteller hvor du klikket, hvilken tast du trykket og hvilket element det skjedde på. Legg til `event.timeStamp` i utskriften.",
+    "examples": [
+      {
+        "title": "Hvilket element ble klikket?",
+        "code": "liste.addEventListener(\"click\", event => {\n  console.log(event.target);\n});"
+      },
+      {
+        "title": "Hurtigtast",
+        "code": "document.addEventListener(\"keydown\", event => {\n  if (event.key === \"Escape\") lukkMeny();\n});"
+      }
+    ]
   },
   {
     "id": "dom-storage",
@@ -720,10 +879,16 @@
     "mistakes": "Ikke lagre passord eller hemmeligheter. Ikke forvent at verdier deles mellom nettsteder.",
     "keywords": [
       "localStorage",
-      "lokal",
-      "lagring",
-      "husk",
-      "innstilling"
+      "lagre",
+      "lagre data",
+      "huske data",
+      "lagre i nettleseren",
+      "sessionStorage",
+      "setItem",
+      "getItem",
+      "data forsvinner ved refresh",
+      "lagre mellom besøk",
+      "web storage"
     ],
     "aliases": [
       "localStorage lokal lagring husk innstilling"
@@ -734,12 +899,24 @@
     "related": [
       "js-const"
     ],
-    "files": {
-      "html": "<h1>Min filmside</h1>\n<p id=\"resultat\">Klar til å prøve.</p>\n<button type=\"button\">Trykk her</button>",
-      "css": ".featured { background: #e9f0e9; border: 2px solid #174f42; padding: 1rem; }",
-      "js": "localStorage.setItem(\"tema\", \"mørkt\");\ndocument.querySelector(\"#resultat\").textContent = localStorage.getItem(\"tema\");"
-    },
-    "lesson": "#/javascript/advanced/js-storage"
+    "lesson": "#/javascript/advanced/js-storage",
+    "example": "examples/reference/huskelapp",
+    "projectTitle": "Huskelapp som husker",
+    "tryIt": "Skriv noe på lappen og trykk «Vis det som er lagret». Teksten hentes fra `localStorage`, ikke fra tekstboksen. Verkstedet tømmer lagringen når koden kjøres på nytt. På en ekte nettside husker nettleseren teksten til neste besøk.",
+    "examples": [
+      {
+        "title": "Lagre og lese tekst",
+        "code": "localStorage.setItem(\"navn\", \"Ada\");\nconst navn = localStorage.getItem(\"navn\"); // \"Ada\""
+      },
+      {
+        "title": "Lagre lister og objekter som JSON",
+        "code": "localStorage.setItem(\"oppgaver\", JSON.stringify(oppgaver));\nconst oppgaver = JSON.parse(localStorage.getItem(\"oppgaver\")) ?? [];"
+      },
+      {
+        "title": "Husk valgt tema",
+        "code": "document.body.classList.toggle(\"mork\", localStorage.getItem(\"tema\") === \"mork\");"
+      }
+    ]
   },
   {
     "id": "dom-fetch",
@@ -753,29 +930,42 @@
     "mistakes": "HTTP 404 avviser ikke automatisk Promise. Sjekk response.ok og håndter feil.",
     "keywords": [
       "fetch",
-      "hente",
-      "json",
-      "data",
+      "hente data",
       "api",
-      "asynkron",
-      "await",
-      "promise"
+      "hente json",
+      "http",
+      "ajax",
+      "laste data fra server",
+      "get request",
+      "rest api",
+      "hente fra fil"
     ],
-    "aliases": [
-      "fetch hente json data api asynkron await promise"
-    ],
+    "aliases": [],
     "sortTitle": "fetch()",
     "displayCode": "const response = await fetch(\"data:application/json,%7B%22navn%22%3A%22Ada%22%7D\");",
     "english": "",
     "related": [
       "js-function"
     ],
-    "files": {
-      "html": "<h1>Min filmside</h1>\n<p id=\"resultat\">Klar til å prøve.</p>\n<button type=\"button\">Trykk her</button>",
-      "css": ".featured { background: #e9f0e9; border: 2px solid #174f42; padding: 1rem; }",
-      "js": "const response = await fetch(\"data:application/json,%7B%22navn%22%3A%22Ada%22%7D\");\nif (!response.ok) throw new Error(\"Kunne ikke hente data\");\nconst data = await response.json();\ndocument.querySelector(\"#resultat\").textContent = data.navn;"
-    },
-    "lesson": "#/javascript/advanced/js-async"
+    "lesson": "#/javascript/advanced/js-async",
+    "example": "examples/reference/vaermelding",
+    "projectTitle": "Værmelding som hentes med fetch",
+    "tryIt": "Trykk «Hent værmelding». `fetch` henter JSON, og `svar.json()` gjør det om til et objekt. I verkstedet er adressen en data-URL. Endre temperaturen i adressen og hent på nytt.",
+    "examples": [
+      {
+        "title": "Hent en JSON-fil fra din egen side",
+        "code": "const svar = await fetch(\"data/filmer.json\");\nconst filmer = await svar.json();"
+      },
+      {
+        "title": "Sjekk at det gikk bra",
+        "code": "const svar = await fetch(url);\nif (!svar.ok) throw new Error(\"Status \" + svar.status);",
+        "note": "404 regnes ikke som en feil av fetch. Du må sjekke `svar.ok` selv."
+      },
+      {
+        "title": "Sende data (POST)",
+        "code": "await fetch(\"/api/meldinger\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ tekst: \"Hei\" }),\n});"
+      }
+    ]
   },
   {
     "id": "dom-textcontent",
@@ -789,15 +979,16 @@
     "mistakes": "Tilordningen erstatter også barn som allerede ligger i elementet.",
     "keywords": [
       "textContent",
-      "endre",
-      "tekst",
-      "javascript",
-      "innerHTML",
-      "tekstinnhold"
+      "endre tekst",
+      "endre tekst javascript",
+      "sette tekst",
+      "bytte tekst",
+      "tekstinnhold",
+      "innerText",
+      "skrive til siden",
+      "vise resultat"
     ],
     "aliases": [
-      "textContent endre tekst javascript innerHTML tekstinnhold",
-      "endre tekst javascript",
       "endre tekst javascript"
     ],
     "sortTitle": "textContent",
@@ -806,11 +997,23 @@
     "related": [
       "dom-queryselector"
     ],
-    "files": {
-      "html": "<h1>Min filmside</h1>\n<p id=\"resultat\">Klar til å prøve.</p>\n<button type=\"button\">Trykk her</button>",
-      "css": ".featured { background: #e9f0e9; border: 2px solid #174f42; padding: 1rem; }",
-      "js": "document.querySelector(\"#resultat\").textContent = \"Hei, Ada!\";"
-    },
-    "lesson": "#/javascript/intermediate/js-dom-text"
+    "lesson": "#/javascript/intermediate/js-dom-text",
+    "example": "examples/reference/endre-tekst",
+    "projectTitle": "Endre tekst trygt",
+    "tryIt": "Trykk «Vis med textContent». `<b>` vises som tegn, ikke som fet skrift. Det er trygt, fordi brukerens tekst aldri blir til HTML. Skriv ditt eget navn og prøv igjen.",
+    "examples": [
+      {
+        "title": "Vis et resultat",
+        "code": "document.querySelector(\"#sum\").textContent = 42;"
+      },
+      {
+        "title": "Les tekst",
+        "code": "const tittel = document.querySelector(\"h1\").textContent;"
+      },
+      {
+        "title": "Tøm et element",
+        "code": "liste.textContent = \"\";"
+      }
+    ]
   }
 ]

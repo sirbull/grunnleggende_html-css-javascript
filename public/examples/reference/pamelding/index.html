@@ -1,0 +1,24 @@
+<h1>Påmelding til fotballskolen</h1>
+
+<form id="skjema">
+  <label for="navn">Navn på barnet</label>
+  <input type="text" id="navn" name="navn" placeholder="For eksempel Nora Hansen" required>
+
+  <label for="alder">Alder</label>
+  <input type="number" id="alder" name="alder" min="6" max="14" required>
+
+  <label for="epost">E-post til foresatt</label>
+  <input type="email" id="epost" name="epost" placeholder="navn@eksempel.no" required>
+
+  <label for="telefon">Telefon (valgfritt)</label>
+  <input type="tel" id="telefon" name="telefon">
+
+  <label for="dato">Første dag</label>
+  <input type="date" id="dato" name="dato">
+
+  <label for="farge">Favorittfarge på drakt</label>
+  <input type="color" id="farge" name="farge" value="#174f42">
+
+  <button type="submit">Meld på</button>
+</form>
+<p id="melding" role="status"></p>

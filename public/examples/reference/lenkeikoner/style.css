@@ -1,0 +1,16 @@
+/* [href^="https"] : href STARTER med https */
+a[href^="https"]::after { content: " ↗"; }
+
+/* [href^="mailto:"] : e-postlenker */
+a[href^="mailto:"]::before { content: "✉ "; }
+
+/* [href$=".pdf"] : href SLUTTER på .pdf */
+a[href$=".pdf"]::after { content: " (PDF)"; color: #a13e1d; font-size: .85em; }
+
+/* [required] : alle felt som har attributtet required */
+input[required] { border: 2px solid #174f42; }
+
+/* [type="email"] : bestemt verdi */
+input[type="email"] { background: #f3f1ea; }
+
+label { display: block; margin-top: .6rem; }

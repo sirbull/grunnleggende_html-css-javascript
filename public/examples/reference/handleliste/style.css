@@ -1,0 +1,4 @@
+ul#handleliste { list-style: "🛒 "; }
+ol li { margin-bottom: .4rem; }
+ol li::marker { color: #174f42; font-weight: bold; }
+label { display: block; }

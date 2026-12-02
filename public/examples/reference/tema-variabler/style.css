@@ -1,0 +1,16 @@
+/* Variablene defineres ett sted … */
+:root {
+  --hovedfarge: #174f42;
+  --bakgrunn: #e9f0e9;
+  --avrunding: 12px;
+}
+/* … og temaene endrer bare verdiene */
+.hav { --hovedfarge: #0b3d5c; --bakgrunn: #dcecf5; }
+.solnedgang { --hovedfarge: #a13e1d; --bakgrunn: #fbe3c4; --avrunding: 0; }
+
+/* … og brukes overalt med var() */
+body { background: var(--bakgrunn); transition: background .3s; }
+.kort { background: white; border-top: 6px solid var(--hovedfarge); border-radius: var(--avrunding); padding: 1rem; }
+h2 { color: var(--hovedfarge); }
+.hoved { background: var(--hovedfarge); color: white; border: 0; padding: .5rem 1rem; border-radius: var(--avrunding); }
+.velger { margin-bottom: 1rem; }
